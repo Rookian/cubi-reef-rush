@@ -89,6 +89,7 @@ function renderGallery() {
       ITEMS.filter(d => d.group === g).map(d => `<button class="card" data-i="${d.no - 1}"><span class="pic">${thumbs[d.no] ? `<img src="${thumbs[d.no]}" alt="">` : '<i class="wait"></i>'}</span><span class="st">${badge(d) === '▫️' ? '' : badge(d)}</span><span class="no">${d.no}</span><b>${d.en}</b><small>${d.de}</small></button>`).join('') + '</div></section>').join('');
 }
 function openGallery(on) {
+  if (!on) stopHover();
   galOpen = on; document.body.classList.toggle('galOn', on);
   if (on) { renderGallery(); makeThumbs(); }
   try { history.replaceState(null, '', on ? '?gallery' : '?i=' + (idx + 1)); } catch (e) {}
@@ -113,6 +114,26 @@ async function makeThumbs() {
   }
   thumbBusy = false;
 }
+// hover preview: while the pointer rests on a card, that design plays its animation live in the card
+let hov = null;
+function camFor(d, tc) {
+  if (d.cam) tc.position.set(...d.cam); else if (d.flat) tc.position.set(-1.7, 2.4, -1.7); else tc.position.set(-1.6, 0.35, -2.6);
+  const tg = new THREE.Vector3(...(d.target || [0, 0, 0])); tc.position.sub(tg).multiplyScalar(d.make.length === 0 && FISH3D.some(f => f.en === d.en) ? 0.68 : 0.95).add(tg); tc.lookAt(tg);
+}
+function startHover(card) {
+  stopHover(); const d = ITEMS[+card.dataset.i]; if (!d) return;
+  if (!hov) { const cv = document.createElement('canvas'); cv.className = 'live'; const r = makeRenderer(cv, 1); r.setSize(320, 240, false);
+    hov = { r, cv, cam: new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100), scene: setupScene(r, { fogNear: 30, fogFar: 120 }).scene }; }
+  const m = d.make(); hov.scene.add(m); camFor(d, hov.cam);
+  const pic = card.querySelector('.pic'); pic.appendChild(hov.cv);
+  hov.m = m; hov.d = d; hov.card = card; hov.last = performance.now(); hov.t0 = hov.last;
+  const loop = (now) => { if (!hov || hov.m !== m) return; const dt = Math.min(0.05, (now - hov.last) / 1000); hov.last = now;
+    if (d.anim) d.anim(m, dt); hov.r.render(hov.scene, hov.cam); hov.raf = requestAnimationFrame(loop); };
+  hov.raf = requestAnimationFrame(loop);
+}
+function stopHover() { if (!hov || !hov.m) return; cancelAnimationFrame(hov.raf); hov.scene.remove(hov.m); hov.m = null; hov.cv.remove(); }
+$('gallery').addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const c = e.target.closest('.card'); if (c && (!hov || hov.card !== c || !hov.m)) startHover(c); });
+$('gallery').addEventListener('pointerout', (e) => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { stopHover(); if (hov) hov.card = null; } });
 $('list').onclick = (e) => { if (e.target.closest('#galBtn')) return openGallery(true); const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); };
 $('galTop').onclick = () => openGallery(true);
 $('prev').onclick = () => show(idx - 1); $('next').onclick = () => show(idx + 1);
