@@ -173,6 +173,19 @@ $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copied! Paste it into the chat'; } catch (e) { prompt('Copy this into the chat:', txt); }
   setTimeout(() => { $('copy').textContent = 'Copy my feedback'; }, 2500);
 };
+// ---- send feedback to Claude: opens a pre-filled GitHub issue (you only press "Submit"); the Claude GitHub Action picks it up
+const REPO = 'https://github.com/Rookian/cubi-reef-rush';
+function issueUrl(title, lines) {
+  const body = ['@claude please rework these review items (see CLAUDE.md).', '', ...lines, '', `Review page: ${location.origin}${location.pathname}`].join('\n');
+  return `${REPO}/issues/new?labels=review&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+const itemLine = (d, n) => `- **#${d.no} ${d.en}**${d.poses ? ` (pose: ${d.poses[d.pose || 0].label})` : ''}: ${n.note || '(no note — please improve)'}  \n  ${location.origin}${location.pathname}?i=${d.no}`;
+$('send').onclick = () => { const d = ITEMS[idx], n = notes[d.en] || {}; if (!n.note) { $('note').focus(); $('note').placeholder = 'Write what should change, then send'; return; }
+  window.open(issueUrl(`Review: #${d.no} ${d.en}`, [itemLine(d, n)]), '_blank'); notes[d.en] = { ...n, sent: Date.now() }; save(); };
+$('sendAll').onclick = () => { const todo = ITEMS.filter(d => { const n = notes[d.en]; return n && n.ok === false && n.note && !n.sent; });
+  if (!todo.length) { $('sendAll').textContent = 'Nothing new to send'; setTimeout(() => { $('sendAll').textContent = 'Send all notes to Claude'; }, 2000); return; }
+  window.open(issueUrl(`Review: ${todo.length} item${todo.length > 1 ? 's' : ''} to change`, todo.map(d => itemLine(d, notes[d.en]))), '_blank');
+  todo.forEach(d => { notes[d.en].sent = Date.now(); }); save(); };
 addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA') return; if (e.key === 'Escape') openGallery(!galOpen); if (galOpen) return; if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
 function resize() { const w = $('c').clientWidth, h = $('c').clientHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
