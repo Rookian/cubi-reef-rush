@@ -37,6 +37,26 @@ const GROUPS = [
 const FISH_GROUP = { open: ['Needlefish', 'Trumpetfish', 'Lunar fusilier', 'Silversides', 'Bigfin reef squid', 'Dolphin', 'Mola mola (ocean sunfish)'],
   sharks: ['Blacktip reef shark', 'Whitetip reef shark', 'Coral catshark', 'Blue-spotted stingray', 'Bluespotted stingray', 'Manta ray'],
   bottom: ['Moray eel', 'Banded snake eel', 'Scorpionfish', 'Lionfish', 'Crocodilefish', 'Peacock flounder'] };
+// ---- one animal, several poses or forms: shown as ONE item with a pose switch (in the 3D view and on its gallery card)
+function withPoses(d, poses) {   // poses: [{ label, make, anim }]
+  d.poses = poses; d.pose = 0;
+  d.make = () => { const p = d.poses[d.pose] || d.poses[0], m = p.make(); m.userData.poseAnim = p.anim; return m; };
+  d.anim = (m, dt) => m.userData.poseAnim && m.userData.poseAnim(m, dt);
+  return d;
+}
+const fishPose = (label, en) => { const f = FISH3D.find(x => x.en === en); return { label, make: () => makeFish3D(f, 1), anim: animateFish3D }; };
+const legPose = (label, make, anim) => ({ label, make: () => fitted(make), anim: anim ? (m, dt) => anim(m.userData.inner, dt) : null });
+function mergeInto(firstEn, otherEn, poses) {
+  const a = ITEMS.find(d => d.en === firstEn), bi = ITEMS.findIndex(d => d.en === otherEn);
+  if (!a) return; withPoses(a, poses); if (bi >= 0) ITEMS.splice(bi, 1);
+}
+mergeInto('Blackspotted puffer (yellow)', 'Blackspotted puffer, puffed up', [fishPose('Normal', 'Blackspotted puffer (yellow)'), fishPose('Puffed up', 'Blackspotted puffer, puffed up')]);
+const moray = (home) => (m, dt) => { m.userData.rt = (m.userData.rt || 0) + dt; const k = Math.max(0, Math.sin(m.userData.rt * 0.7)); RF.setMoray(m, 0.15 + 0.85 * k, k > 0.6 ? 1 : 0.1); };
+mergeInto('Moray eel in its rock (game)', 'Moray eel in its tube (game)', [legPose('In its rock', () => RF.makeMoray('rock'), moray()), legPose('In its tube', () => RF.makeMoray('tube'), moray())]);
+{ const d = ITEMS.find(x => x.en === 'Seahorse'); if (d) withPoses(d, [['Common, yellow', 'kuda'], ['Common, dusky', 'dusky'], ['Thorny', 'thorny']].map(([l, k]) => legPose(l, () => KO.makeSeahorse3D(k), KO.animateSeahorse3D))); }
+{ const d = ITEMS.find(x => x.en === 'Crab'); if (d) withPoses(d, [['Orangutan crab', 'orangutan'], ['Red-spotted guard crab', 'guard']].map(([l, k]) => legPose(l, () => KO.makeKomodoCrab(k), KO.animateKomodoCrab))); }
+{ const d = ITEMS.find(x => x.en === 'Nudibranchs (6 kinds)'); if (d) withPoses(d, ['Nembrotha kubaryana', 'Chromodoris annae', 'Phyllidia varicosa', 'Hypselodoris bullocki', 'Coryphellina exoptata', 'Thecacera pacifica'].map((l, i) => legPose(l, () => KO.makeNudi3D(i), KO.animateNudi3D))); }
+{ const d = ITEMS.find(x => x.en === 'Jellyfish'); if (d) withPoses(d, ['Violet', 'Pink-orange', 'Blue'].map((l, i) => legPose(l, () => KO.makeMoonJelly(i), KO.animateMoonJelly))); }
 ITEMS.forEach((d, i) => { d.no = i + 1;
   d.group = d.legacy ? 'legacy' : CRITTERS3D.includes(d) ? 'critters' : CORALS3D.includes(d) ? 'hard' : SOFT3D.includes(d) ? 'soft' : Object.keys(FISH_GROUP).find(k => FISH_GROUP[k].includes(d.en)) || 'reef'; });
 import { makeComposer } from './post.js';
@@ -67,7 +87,8 @@ function show(i) {
   const d = ITEMS[idx]; cur = d.make(); scene.add(cur);
   ctl.target.set(...(d.target || [0, 0, 0]));
   if (d.cam) cam.position.set(...d.cam); else if (d.flat) cam.position.set(-1.7, 2.4, -1.7); else cam.position.set(-1.6, 0.35, -2.6);
-  $('name').textContent = d.en; $('de').textContent = d.de; $('count').textContent = `${idx + 1} / ${ITEMS.length}`;
+  $('name').textContent = d.en; $('de').textContent = d.de;
+  $('poses').innerHTML = d.poses ? d.poses.map((p, k) => `<button class="pose${k === d.pose ? ' on' : ''}" data-p="${k}">${p.label}</button>`).join('') : ''; $('count').textContent = `${idx + 1} / ${ITEMS.length}`;
   const n = notes[d.en] || {};
   $('note').value = n.note || ''; $('ok').setAttribute('aria-pressed', String(n.ok === true)); $('no').setAttribute('aria-pressed', String(n.ok === false));
   renderList();
@@ -82,60 +103,62 @@ function renderList() {
 // ---- gallery: every design as a still picture, grouped; click one to open it in 3D
 let galOpen = false;
 const thumbs = {};
+const tkey = (d) => d.no + ':' + (d.pose || 0);
 function renderGallery() {
   $('gallery').innerHTML = `<div class="ghead"><h1>Cubi's Reef Rush · Designs</h1><button class="b" id="galClose">✕ Close</button></div>` +
     `<nav class="chips">${GROUPS.map(([g, en]) => `<a href="#g-${g}">${en} <b>${tally(g)}</b></a>`).join('')}</nav>` +
     GROUPS.map(([g, en, de]) => `<section id="g-${g}"><h2>${en} <small>${de}</small></h2><div class="grid">` +
-      ITEMS.filter(d => d.group === g).map(d => `<button class="card" data-i="${d.no - 1}"><span class="pic">${thumbs[d.no] ? `<img src="${thumbs[d.no]}" alt="">` : '<i class="wait"></i>'}</span><span class="st">${badge(d) === '▫️' ? '' : badge(d)}</span><span class="no">${d.no}</span><b>${d.en}</b><small>${d.de}</small></button>`).join('') + '</div></section>').join('');
+      ITEMS.filter(d => d.group === g).map(d => `<button class="card" data-i="${d.no - 1}"><span class="pic"><canvas class="live2d" width="320" height="240"></canvas><i class="wait"></i>${d.poses ? `<span class="pchips">${d.poses.map((p, k) => `<b data-p="${k}" class="${k === d.pose ? 'on' : ''}" title="${p.label}">${p.label}</b>`).join('')}</span>` : ''}</span><span class="st">${badge(d) === '▫️' ? '' : badge(d)}</span><span class="no">${d.no}</span><b>${d.en}</b><small>${d.de}</small></button>`).join('') + '</div></section>').join('');
 }
 function openGallery(on) {
-  if (!on) stopHover();
   galOpen = on; document.body.classList.toggle('galOn', on);
-  if (on) { renderGallery(); makeThumbs(); }
+  if (on) { renderGallery(); startLiveWall(); } else stopLiveWall();
   try { history.replaceState(null, '', on ? '?gallery' : '?i=' + (idx + 1)); } catch (e) {}
 }
-$('gallery').onclick = (e) => { if (e.target.closest('#galClose')) return openGallery(false); const c = e.target.closest('.card'); if (c) { openGallery(false); show(+c.dataset.i); } };
-// thumbnails: a small second renderer draws each design once (textures need a moment to load)
-let thumbR = null, thumbBusy = false;
-async function makeThumbs() {
-  if (thumbBusy) return; thumbBusy = true;
-  if (!thumbR) { const cv = document.createElement('canvas'); thumbR = { r: makeRenderer(cv, 1), cam: new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100) }; thumbR.r.setSize(320, 240, false); thumbR.scene = setupScene(thumbR.r, { fogNear: 30, fogFar: 120 }).scene; }
-  const { r, cam: tc, scene: ts } = thumbR, wait = (ms) => new Promise(res => setTimeout(res, ms));
-  for (const d of ITEMS) {
-    if (thumbs[d.no]) continue;
-    const m = d.make(); ts.add(m);
-    if (d.anim) d.anim(m, 0.4);
-    await wait(160);
-    if (d.cam) tc.position.set(...d.cam); else if (d.flat) tc.position.set(-1.7, 2.4, -1.7); else tc.position.set(-1.6, 0.35, -2.6);
-    const tg = new THREE.Vector3(...(d.target || [0, 0, 0])); tc.position.sub(tg).multiplyScalar(d.make.length === 0 && FISH3D.some(f => f.en === d.en) ? 0.68 : 0.95).add(tg); tc.lookAt(tg);
-    r.render(ts, tc); thumbs[d.no] = r.domElement.toDataURL('image/jpeg', 0.82); ts.remove(m);
-    const img = $('gallery').querySelector(`.card[data-i="${d.no - 1}"] .pic`); if (img) img.innerHTML = `<img src="${thumbs[d.no]}" alt="">`;
-    await wait(0);
-  }
-  thumbBusy = false;
-}
-// hover preview: while the pointer rests on a card, that design plays its animation live in the card
-let hov = null;
+$('gallery').onclick = (e) => { if (e.target.closest('#galClose')) return openGallery(false);
+  const chip = e.target.closest('.pchips [data-p]');
+  if (chip) { const card = chip.closest('.card'), d = ITEMS[+card.dataset.i]; d.pose = +chip.dataset.p;
+    card.querySelectorAll('.pchips b').forEach(b => b.classList.toggle('on', +b.dataset.p === d.pose)); return; } const c = e.target.closest('.card'); if (c) { openGallery(false); show(+c.dataset.i); } };
+// ---- live gallery: every card on screen plays its animation. One shared renderer draws the visible cards in turns
+// (a few per frame, the card under the pointer every frame) into each card's own little canvas.
 function camFor(d, tc) {
   if (d.cam) tc.position.set(...d.cam); else if (d.flat) tc.position.set(-1.7, 2.4, -1.7); else tc.position.set(-1.6, 0.35, -2.6);
   const tg = new THREE.Vector3(...(d.target || [0, 0, 0])); tc.position.sub(tg).multiplyScalar(d.make.length === 0 && FISH3D.some(f => f.en === d.en) ? 0.68 : 0.95).add(tg); tc.lookAt(tg);
 }
-function startHover(card) {
-  stopHover(); const d = ITEMS[+card.dataset.i]; if (!d) return;
-  if (!hov) { const cv = document.createElement('canvas'); cv.className = 'live'; const r = makeRenderer(cv, 1); r.setSize(320, 240, false);
-    hov = { r, cv, cam: new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100), scene: setupScene(r, { fogNear: 30, fogFar: 120 }).scene }; }
-  const m = d.make(); hov.scene.add(m); camFor(d, hov.cam);
-  const pic = card.querySelector('.pic'); pic.appendChild(hov.cv);
-  hov.m = m; hov.d = d; hov.card = card; hov.last = performance.now(); hov.t0 = hov.last;
-  const loop = (now) => { if (!hov || hov.m !== m) return; const dt = Math.min(0.05, (now - hov.last) / 1000); hov.last = now;
-    if (d.anim) d.anim(m, dt); hov.r.render(hov.scene, hov.cam); hov.raf = requestAnimationFrame(loop); };
-  hov.raf = requestAnimationFrame(loop);
+let wall = null;
+function startLiveWall() {
+  if (!wall) { const cv = document.createElement('canvas'), r = makeRenderer(cv, 1); r.setSize(320, 240, false);
+    wall = { r, cam: new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100), scene: setupScene(r, { fogNear: 30, fogFar: 120 }).scene, vis: new Set(), live: new Map(), rr: 0, hover: null };
+    wall.io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) wall.vis.add(en.target); else { wall.vis.delete(en.target); drop(en.target); } }), { root: $('gallery'), rootMargin: '150px' }); }
+  wall.io.disconnect(); wall.vis.clear(); wall.live.clear();
+  $('gallery').querySelectorAll('.card').forEach(c => wall.io.observe(c));
+  wall.on = true; wall.last = performance.now(); cancelAnimationFrame(wall.raf); wall.raf = requestAnimationFrame(wallLoop);
 }
-function stopHover() { if (!hov || !hov.m) return; cancelAnimationFrame(hov.raf); hov.scene.remove(hov.m); hov.m = null; hov.cv.remove(); }
-$('gallery').addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const c = e.target.closest('.card'); if (c && (!hov || hov.card !== c || !hov.m)) startHover(c); });
-$('gallery').addEventListener('pointerout', (e) => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { stopHover(); if (hov) hov.card = null; } });
+function stopLiveWall() { if (!wall) return; wall.on = false; cancelAnimationFrame(wall.raf); wall.live.clear(); }
+function drop(card) { wall.live.delete(card); }
+function drawCard(card, e, now) {
+  const dt = Math.min(0.1, (now - e.last) / 1000); e.last = now;
+  if (e.d.anim) e.d.anim(e.m, dt);
+  wall.scene.add(e.m); camFor(e.d, wall.cam); wall.r.render(wall.scene, wall.cam); wall.scene.remove(e.m);
+  e.ctx.drawImage(wall.r.domElement, 0, 0); if (!e.shown) { e.shown = true; const w = card.querySelector('.wait'); if (w) w.remove(); }
+}
+function wallLoop(now) {
+  if (!wall.on) return; wall.raf = requestAnimationFrame(wallLoop);
+  const t0 = performance.now();
+  // build the model of at most one newly visible (or re-posed) card per frame, so scrolling stays smooth
+  for (const card of wall.vis) { const d = ITEMS[+card.dataset.i], e = wall.live.get(card);
+    if (!e || e.key !== tkey(d)) { const m = d.make(); if (d.anim) d.anim(m, 0.3); const cv = card.querySelector('canvas.live2d');
+      wall.live.set(card, { d, m, key: tkey(d), ctx: cv.getContext('2d'), last: now, shown: false }); break; } }
+  const cards = [...wall.live.keys()].filter(c => wall.vis.has(c)); if (!cards.length) return;
+  if (wall.hover && wall.live.has(wall.hover)) drawCard(wall.hover, wall.live.get(wall.hover), now);
+  // round-robin the rest within a small time budget (~6 ms)
+  for (let k = 0; k < cards.length && performance.now() - t0 < 6; k++) { wall.rr = (wall.rr + 1) % cards.length; const c = cards[wall.rr]; if (c !== wall.hover) drawCard(c, wall.live.get(c), now); }
+}
+$('gallery').addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); if (wall) wall.hover = c || null; });
+$('gallery').addEventListener('pointerleave', () => { if (wall) wall.hover = null; });
 $('list').onclick = (e) => { if (e.target.closest('#galBtn')) return openGallery(true); const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); };
 $('galTop').onclick = () => openGallery(true);
+$('poses').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; ITEMS[idx].pose = +b.dataset.p; show(idx); };
 $('prev').onclick = () => show(idx - 1); $('next').onclick = () => show(idx + 1);
 const mark = (ok) => { const d = ITEMS[idx]; notes[d.en] = { ...(notes[d.en] || {}), ok, note: $('note').value.trim() }; save(); if (ok) show(idx + 1); else { show(idx); $('note').focus(); } };
 $('ok').onclick = () => mark(true); $('no').onclick = () => mark(false);

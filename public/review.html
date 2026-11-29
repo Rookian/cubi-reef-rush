@@ -33,19 +33,24 @@ body.galOn #gallery { display: block; } body.galOn #wrap { visibility: hidden; }
 .card { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; font-family: Fredoka, sans-serif; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 0 0 10px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 0 var(--ink); transition: transform .12s; }
 .card:hover, .card:focus-visible { transform: translateY(-3px); outline: none; } .card:focus-visible { border-color: #FF8A00; }
 .card .pic { display: block; aspect-ratio: 4 / 3; background: linear-gradient(#9AF0FF, #1A7EC2); border-bottom: 3px solid var(--ink); }
-.card .pic { position: relative; overflow: hidden; } .card .pic img, .card .pic canvas.live { width: 100%; height: 100%; display: block; object-fit: cover; }
-.card .pic canvas.live { position: absolute; inset: 0; }
+.card .pic { position: relative; overflow: hidden; } .card .pic canvas.live2d { width: 100%; height: 100%; display: block; }
+.card .pic .wait { position: absolute; left: 50%; top: 34%; margin: 0 0 0 -13px; }
 .card .wait { display: block; width: 26px; height: 26px; margin: 34% auto 0; border: 4px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .card b { font-size: 16px; padding: 8px 10px 0; line-height: 1.15; } .card small { font-size: 13px; color: #3D5A70; padding: 2px 10px 0; }
 .card .no { position: absolute; top: 8px; left: 8px; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 13px; padding: 1px 8px; }
 .card .st { position: absolute; top: 6px; right: 8px; font-size: 18px; }
+#poses { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; pointer-events: auto; }
+button.pose, .pchips b { font: 600 13px Fredoka, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+button.pose.on, .pchips b.on { background: var(--sun); }
+.pchips { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; z-index: 2; }
+.pchips b { font-size: 11px; padding: 1px 7px; }
 @media (max-width: 760px) { #wrap { grid-template-columns: 1fr; grid-template-rows: 1fr; } #list { display: none; } #name { font-size: 26px; } }
 </style></head><body>
 <div id="wrap"><nav id="list" aria-label="All designs"></nav>
 <main id="stage"><canvas id="c"></canvas>
   <button id="galTop">▦ Gallery</button>
-  <div id="top"><h1 id="name"></h1><div id="de"></div></div>
+  <div id="top"><h1 id="name"></h1><div id="de"></div><div id="poses"></div></div>
   <div id="bar">
     <div class="row"><button class="b" id="prev" aria-label="Previous">◀</button><span id="count"></span><button class="b" id="next" aria-label="Next">▶</button>
       <button class="b" id="ok" aria-pressed="false">👍 Accept</button><button class="b" id="no" aria-pressed="false">✏️ Needs changes</button></div>
@@ -54,4 +59,4 @@ body.galOn #gallery { display: block; } body.galOn #wrap { visibility: hidden; }
     <div class="hint">Drag to look around, scroll to zoom. Your notes are saved in this browser.</div>
   </div></main></div>
 <div id="gallery" aria-label="All designs as pictures"></div>
-<script src="review.js?v=mx1ft6zu"></script></body></html>
+<script src="review.js?v=mx1fwcfj"></script></body></html>
