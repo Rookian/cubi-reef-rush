@@ -117,7 +117,7 @@ function openGallery(on) {
 }
 $('gallery').onclick = (e) => { if (e.target.closest('#galClose')) return openGallery(false);
   const chip = e.target.closest('.pchips [data-p]');
-  if (chip) { const card = chip.closest('.card'), d = ITEMS[+card.dataset.i]; d.pose = +chip.dataset.p;
+  if (chip) { const card = chip.closest('.card'), d = ITEMS[+card.dataset.i]; d.pose = (+chip.dataset.p + 1) % d.poses.length;   // the label shown is the current pose: clicking steps to the next
     card.querySelectorAll('.pchips b').forEach(b => b.classList.toggle('on', +b.dataset.p === d.pose));
     const e2 = wall && wall.live.get(card); if (e2) e2.swap = performance.now() + 7000; return; } const c = e.target.closest('.card'); if (c) { openGallery(false); show(+c.dataset.i); } };
 // ---- live gallery: every card on screen plays its animation. One shared renderer draws the visible cards in turns

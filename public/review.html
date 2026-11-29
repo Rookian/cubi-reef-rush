@@ -45,6 +45,7 @@ button.pose, .pchips b { font: 600 13px Fredoka, sans-serif; color: var(--ink); 
 button.pose.on, .pchips b.on { background: var(--sun); }
 .pchips { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; z-index: 2; }
 .pchips b { font-size: 11px; padding: 1px 7px; }
+.pchips b:not(.on) { display: none; }   /* only the pose that is playing; click it to step to the next */
 @media (max-width: 760px) { #wrap { grid-template-columns: 1fr; grid-template-rows: 1fr; } #list { display: none; } #name { font-size: 26px; } }
 </style></head><body>
 <div id="wrap"><nav id="list" aria-label="All designs"></nav>
@@ -59,4 +60,4 @@ button.pose.on, .pchips b.on { background: var(--sun); }
     <div class="hint">Drag to look around, scroll to zoom. Your notes are saved in this browser.</div>
   </div></main></div>
 <div id="gallery" aria-label="All designs as pictures"></div>
-<script src="review.js?v=mx1g0ozq"></script></body></html>
+<script src="review.js?v=mx1g2l81"></script></body></html>
