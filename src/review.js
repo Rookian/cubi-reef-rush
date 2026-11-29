@@ -118,7 +118,8 @@ function openGallery(on) {
 $('gallery').onclick = (e) => { if (e.target.closest('#galClose')) return openGallery(false);
   const chip = e.target.closest('.pchips [data-p]');
   if (chip) { const card = chip.closest('.card'), d = ITEMS[+card.dataset.i]; d.pose = +chip.dataset.p;
-    card.querySelectorAll('.pchips b').forEach(b => b.classList.toggle('on', +b.dataset.p === d.pose)); return; } const c = e.target.closest('.card'); if (c) { openGallery(false); show(+c.dataset.i); } };
+    card.querySelectorAll('.pchips b').forEach(b => b.classList.toggle('on', +b.dataset.p === d.pose));
+    const e2 = wall && wall.live.get(card); if (e2) e2.swap = performance.now() + 7000; return; } const c = e.target.closest('.card'); if (c) { openGallery(false); show(+c.dataset.i); } };
 // ---- live gallery: every card on screen plays its animation. One shared renderer draws the visible cards in turns
 // (a few per frame, the card under the pointer every frame) into each card's own little canvas.
 function camFor(d, tc) {
@@ -148,7 +149,11 @@ function wallLoop(now) {
   // build the model of at most one newly visible (or re-posed) card per frame, so scrolling stays smooth
   for (const card of wall.vis) { const d = ITEMS[+card.dataset.i], e = wall.live.get(card);
     if (!e || e.key !== tkey(d)) { const m = d.make(); if (d.anim) d.anim(m, 0.3); const cv = card.querySelector('canvas.live2d');
-      wall.live.set(card, { d, m, key: tkey(d), ctx: cv.getContext('2d'), last: now, shown: false }); break; } }
+      wall.live.set(card, { d, m, key: tkey(d), ctx: cv.getContext('2d'), last: now, shown: false, swap: e ? e.swap : undefined }); if (e && e.shown) wall.live.get(card).shown = true; break; } }
+  // animals with several poses shuffle through them on their card, endlessly (about every 4 s)
+  for (const [card, e] of wall.live) { const d = e.d; if (!d.poses || !wall.vis.has(card)) continue;
+    e.swap ??= now + 2500 + Math.random() * 2000;
+    if (now > e.swap) { d.pose = (d.pose + 1) % d.poses.length; e.swap = now + 4000; card.querySelectorAll('.pchips b').forEach(b => b.classList.toggle('on', +b.dataset.p === d.pose)); } }
   const cards = [...wall.live.keys()].filter(c => wall.vis.has(c)); if (!cards.length) return;
   if (wall.hover && wall.live.has(wall.hover)) drawCard(wall.hover, wall.live.get(wall.hover), now);
   // round-robin the rest within a small time budget (~6 ms)
