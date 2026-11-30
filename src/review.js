@@ -81,9 +81,12 @@ const KEY = 'cubi_review_v1';
 let notes = {}; try { notes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} };
 let idx = Math.max(0, Math.min(ITEMS.length - 1, (+new URLSearchParams(location.search).get('i') || 1) - 1)), cur = null;
+// free the GPU memory of a model we no longer show (phones run out of memory otherwise and the page freezes);
+// shared geometries/textures are simply uploaded again if another model still uses them
+function dispose(m) { if (!m) return; m.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(mt => { for (const k in mt) if (mt[k] && mt[k].isTexture) mt[k].dispose(); mt.dispose(); }); }); }
 function show(i) {
   idx = (i + ITEMS.length) % ITEMS.length;
-  if (cur) scene.remove(cur);
+  if (cur) { scene.remove(cur); dispose(cur); }
   const d = ITEMS[idx]; cur = d.make(); scene.add(cur);
   ctl.target.set(...(d.target || [0, 0, 0]));
   if (d.cam) cam.position.set(...d.cam); else if (d.flat) cam.position.set(-1.7, 2.4, -1.7); else cam.position.set(-1.6, 0.35, -2.6);
@@ -131,15 +134,15 @@ function startLiveWall() {
   if (!wall) { const cv = document.createElement('canvas'), r = makeRenderer(cv, 1); r.setSize(320, 240, false);
     wall = { r, cam: new THREE.PerspectiveCamera(32, 4 / 3, 0.1, 100), scene: setupScene(r, { fogNear: 30, fogFar: 120 }).scene, vis: new Set(), live: new Map(), rr: 0, hover: null };
     wall.io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) wall.vis.add(en.target); else { wall.vis.delete(en.target); drop(en.target); } }), { root: $('gallery'), rootMargin: '150px' }); }
-  wall.io.disconnect(); wall.vis.clear(); wall.live.clear();
+  wall.io.disconnect(); wall.vis.clear(); wall.live.forEach(e => dispose(e.m)); wall.live.clear();
   $('gallery').querySelectorAll('.card').forEach(c => wall.io.observe(c));
   wall.on = true; wall.last = performance.now(); cancelAnimationFrame(wall.raf); wall.raf = requestAnimationFrame(wallLoop);
 }
-function stopLiveWall() { if (!wall) return; wall.on = false; cancelAnimationFrame(wall.raf); wall.live.clear(); }
-function drop(card) { wall.live.delete(card); }
+function stopLiveWall() { if (!wall) return; wall.on = false; cancelAnimationFrame(wall.raf); wall.live.forEach(e => dispose(e.m)); wall.live.clear(); }
+function drop(card) { const e = wall.live.get(card); if (e) dispose(e.m); wall.live.delete(card); }
 function drawCard(card, e, now) {
   const dt = Math.min(0.1, (now - e.last) / 1000); e.last = now;
-  if (e.d.anim) e.d.anim(e.m, dt);
+  try { if (e.d.anim) e.d.anim(e.m, dt); } catch (err) { if (!e.err) console.error(e.d.en, err); e.err = true; }
   wall.scene.add(e.m); camFor(e.d, wall.cam); wall.r.render(wall.scene, wall.cam); wall.scene.remove(e.m);
   e.ctx.drawImage(wall.r.domElement, 0, 0); if (!e.shown) { e.shown = true; const w = card.querySelector('.wait'); if (w) w.remove(); }
 }
@@ -148,7 +151,8 @@ function wallLoop(now) {
   const t0 = performance.now();
   // build the model of at most one newly visible (or re-posed) card per frame, so scrolling stays smooth
   for (const card of wall.vis) { const d = ITEMS[+card.dataset.i], e = wall.live.get(card);
-    if (!e || e.key !== tkey(d)) { const m = d.make(); if (d.anim) d.anim(m, 0.3); const cv = card.querySelector('canvas.live2d');
+    if (!e || e.key !== tkey(d)) { let m; try { m = d.make(); if (d.anim) d.anim(m, 0.3); } catch (err) { console.error(d.en, err); wall.vis.delete(card); break; }
+      if (e) dispose(e.m); const cv = card.querySelector('canvas.live2d');
       wall.live.set(card, { d, m, key: tkey(d), ctx: cv.getContext('2d'), last: now, shown: false, swap: e ? e.swap : undefined }); if (e && e.shown) wall.live.get(card).shown = true; break; } }
   // animals with several poses shuffle through them on their card, endlessly (about every 4 s)
   for (const [card, e] of wall.live) { const d = e.d; if (!d.poses || !wall.vis.has(card)) continue;
@@ -183,7 +187,7 @@ const itemLine = (d, n) => `- **#${d.no} ${d.en}**${d.poses ? ` (pose: ${d.poses
 $('send').onclick = () => { const d = ITEMS[idx], n = notes[d.en] || {}; if (!n.note) { $('note').focus(); $('note').placeholder = 'Write what should change, then send'; return; }
   window.open(issueUrl(`Review: #${d.no} ${d.en}`, [itemLine(d, n)]), '_blank'); notes[d.en] = { ...n, sent: Date.now() }; save(); };
 $('sendAll').onclick = () => { const todo = ITEMS.filter(d => { const n = notes[d.en]; return n && n.ok === false && n.note && !n.sent; });
-  if (!todo.length) { $('sendAll').textContent = 'Nothing new to send'; setTimeout(() => { $('sendAll').textContent = 'Send all notes to Claude'; }, 2000); return; }
+  if (!todo.length) { $('sendAll').textContent = 'Nothing new to send'; setTimeout(() => { $('sendAll').innerHTML = 'Send all<span class="full"> notes</span> to Claude'; }, 2000); return; }
   window.open(issueUrl(`Review: ${todo.length} item${todo.length > 1 ? 's' : ''} to change`, todo.map(d => itemLine(d, notes[d.en]))), '_blank');
   todo.forEach(d => { notes[d.en].sent = Date.now(); }); save(); };
 addEventListener('keydown', (e) => { if (e.target.tagName === 'TEXTAREA') return; if (e.key === 'Escape') openGallery(!galOpen); if (galOpen) return; if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
@@ -192,6 +196,9 @@ addEventListener('resize', resize); resize();
 show(idx);
 if (!new URLSearchParams(location.search).has('i') && !/[?&]still/.test(location.search)) openGallery(true);
 let last = performance.now();
-function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (galOpen) { requestAnimationFrame(frame); return; } if (cur) ITEMS[idx].anim(cur, dt); bub.rotation.y += dt * 0.02; ctl.update(); composer.render(); requestAnimationFrame(frame); }
-window.__review = { items: ITEMS, renderer, composer, scene, get cur() { return cur; }, show, tick: (n = 1) => { for (let i = 0; i < n; i++) if (cur) ITEMS[idx].anim(cur, 1 / 30); ctl.update(); composer.render(); }, cam, ctl, count: ITEMS.length };
+// the loop asks for the next frame FIRST, so an error in one model's animation can never freeze the page
+function frame(now) { requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (galOpen || document.hidden) return;
+  try { const a = ITEMS[idx].anim; if (cur && a) a(cur, dt); } catch (e) { if (!frame.err) console.error(ITEMS[idx].en, e); frame.err = true; }
+  bub.rotation.y += dt * 0.02; ctl.update(); composer.render(); }
+window.__review = { items: ITEMS, renderer, composer, scene, get cur() { return cur; }, show, tick: (n = 1) => { for (let i = 0; i < n; i++) if (cur && ITEMS[idx].anim) ITEMS[idx].anim(cur, 1 / 30); ctl.update(); composer.render(); }, cam, ctl, count: ITEMS.length };
 if (!/[?&]still/.test(location.search)) requestAnimationFrame(frame);

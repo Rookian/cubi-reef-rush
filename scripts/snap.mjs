@@ -4,6 +4,7 @@
 //   npm run snap                        -> everything into snap-out/
 //   npm run snap -- --only 12,64        -> just review items #12 and #64 (fast; use after changing a design)
 //   npm run snap -- --no-game           -> skip the game run
+//   npm run snap -- --game-only         -> only the game run
 //   npm run snap -- --out dir           -> other output folder
 //   node scripts/snap.mjs --compare base-dir head-dir --out diff-dir   -> before/after pictures of what changed
 //
@@ -136,13 +137,15 @@ async function snapGame(browser, url) {
           const inf = G.info(); maxTris = Math.max(maxTris, inf.tris); maxCalls = Math.max(maxCalls, inf.calls);
           for (const o of G.objs) {
             const p = o.mesh && o.mesh.position; if (p && !(Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z))) bad.add(o.kind + ': NaN position');
-            if ((o.stuckT || 0) > 1) { const t = (stuck.get(o) || 0) + 1; stuck.set(o, t); if (t >= stuckSec) worst[o.kind] = Math.max(worst[o.kind] || 0, t); } else stuck.delete(o);
+            // stuck = pressed against rock/ground AND hardly moving sideways/up-down for a whole second (sliding over a rock is fine)
+            const moved = o.lx === undefined ? 9 : Math.abs(o.x - o.lx) + Math.abs(o.y - o.ly); o.lx = o.x; o.ly = o.y;
+            if ((o.stuckT || 0) > 1 && moved < 0.35) { const t = (stuck.get(o) || 0) + 1; stuck.set(o, t); if (t >= stuckSec) worst[o.kind] = Math.max(worst[o.kind] || 0, t); } else stuck.delete(o);
           }
           if (sec === 8 || sec === 20) { const c = document.getElementById('c'); shots.push(c.toDataURL('image/jpeg', 0.8)); }
           if (G.mode !== 'play') break;
         }
       } catch (e) { err = String(e && e.stack || e); }
-      Object.entries(worst).forEach(([k, t]) => bad.add(`${k} kept pressing against rock/ground for ${t}s`));
+      Object.entries(worst).forEach(([k, t]) => bad.add(`${k} stuck against rock/ground for ${t}s`));
       return { level: L + 1, err, bad: [...bad], maxTris, maxCalls, mode: G.mode, shots };
     }, [L, LIMIT.stuckSec]);
     r.files = r.shots.map((s, k) => { const f = `game/level${L + 1}-${k}.jpg`; fs.writeFileSync(path.join(OUT, f), Buffer.from(s.split(',')[1], 'base64')); return f; }); delete r.shots;
@@ -239,7 +242,7 @@ async function main() {
   const { srv, url } = await serve(ROOT);
   const browser = await chromium.launch(LAUNCH);
   const t0 = Date.now();
-  const items = await snapReview(browser, url, only);
+  const items = has('--game-only') ? [] : await snapReview(browser, url, only);
   const game = (has('--no-game') || only) ? [] : await snapGame(browser, url);
   await browser.close(); srv.close();
   const rep = { when: new Date().toISOString(), secs: Math.round((Date.now() - t0) / 1000), limits: LIMIT, items, game };

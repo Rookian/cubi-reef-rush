@@ -32,7 +32,7 @@ review items (every pose) into `snap-out/items/NNN[-pose].png` and runs the chec
 them with the request and with real photos you know of the species**; fix and re-render until it looks right.
 `npm run snap` (no `--only`) renders everything and simulates the game levels (~5 min) — run it once at the end for bigger
 changes. Checks that fail: script errors, NaN/huge geometry, black specks. Warnings: invisible model, triangle budget,
-animals pressing against rock in the game. Every pull request also gets an automatic comment with before/after pictures.
+animals stuck on rocks in the game. Every pull request also gets an automatic comment with before/after pictures.
 Don't commit `snap-out/`.
 
 ## Before you finish

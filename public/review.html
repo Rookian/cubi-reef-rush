@@ -46,7 +46,25 @@ button.pose.on, .pchips b.on { background: var(--sun); }
 .pchips { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; z-index: 2; }
 .pchips b { font-size: 11px; padding: 1px 7px; }
 .pchips b:not(.on) { display: none; }   /* only the pose that is playing; click it to step to the next */
-@media (max-width: 760px) { #wrap { grid-template-columns: 1fr; grid-template-rows: 1fr; } #list { display: none; } #name { font-size: 26px; } }
+.short { display: none; }
+@media (max-width: 760px) {
+  /* phone: the animal on top, a compact feedback sheet below it (never on top of the animal) */
+  html, body { height: 100%; height: 100dvh; }
+  #wrap { grid-template-columns: 1fr; grid-template-rows: 1fr; height: 100dvh; } #list { display: none; }
+  #stage { display: flex; flex-direction: column; height: 100dvh; } #stage canvas { flex: 1; min-height: 0; height: auto; }
+  #galTop { top: 8px; left: 8px; font-size: 13px; padding: 5px 9px; }
+  #top { top: 48px; padding: 0 8px; } #name { font-size: 22px; -webkit-text-stroke: 5px var(--ink); } #de { font-size: 14px; -webkit-text-stroke: 3px var(--ink); }
+  #bar { position: static; transform: none; width: 100%; border-width: 3px 0 0; border-radius: 18px 18px 0 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
+  .row { gap: 6px; flex-wrap: nowrap; } button.b { font-size: 14px; padding: 5px 10px; min-height: 40px; box-shadow: 0 2px 0 var(--ink); border-width: 2px; }
+  #prev, #next { padding: 5px 12px; } #count { min-width: 44px; font-size: 14px; } #ok, #no { flex: 1; white-space: nowrap; }
+  textarea { min-height: 42px; height: 42px; font-size: 16px; padding: 6px 10px; border-width: 2px; } #send, #sendAll { flex: 1; }
+  #copy.ghost, .hint, .full { display: none; } .short { display: inline; } #bar label { display: block; min-width: 0; } .row > * { min-width: 0; }
+  #gallery { padding: 10px 10px 30px; } .ghead h1 { font-size: 20px; -webkit-text-stroke: 4px var(--ink); } #galClose { font-size: 14px; padding: 4px 12px; min-height: 36px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 10px -10px 2px; padding: 8px 10px; top: -10px; gap: 6px; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; }
+  .chips a { white-space: nowrap; font-size: 13px; padding: 4px 10px; border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
+  #gallery h2 { font-size: 19px; margin: 16px 0 8px; -webkit-text-stroke: 4px var(--ink); } #gallery h2 small { font-size: 13px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .card { border-radius: 14px; border-width: 2px; } .card b { font-size: 14px; padding: 6px 8px 0; } .card small { font-size: 11px; padding: 1px 8px 0; }
+}
 </style></head><body>
 <div id="wrap"><nav id="list" aria-label="All designs"></nav>
 <main id="stage"><canvas id="c"></canvas>
@@ -54,11 +72,11 @@ button.pose.on, .pchips b.on { background: var(--sun); }
   <div id="top"><h1 id="name"></h1><div id="de"></div><div id="poses"></div></div>
   <div id="bar">
     <div class="row"><button class="b" id="prev" aria-label="Previous">◀</button><span id="count"></span><button class="b" id="next" aria-label="Next">▶</button>
-      <button class="b" id="ok" aria-pressed="false">👍 Accept</button><button class="b" id="no" aria-pressed="false">✏️ Needs changes</button></div>
+      <button class="b" id="ok" aria-pressed="false">👍 Accept</button><button class="b" id="no" aria-pressed="false">✏️ <span class="full">Needs changes</span><span class="short">Change</span></button></div>
     <label><textarea id="note" placeholder="What should change? (shape, colours, face, movement …)" aria-label="Feedback for this design"></textarea></label>
-    <div class="row"><button class="b" id="send">Send to Claude</button><button class="b" id="sendAll">Send all notes to Claude</button></div>
+    <div class="row"><button class="b" id="send">Send to Claude</button><button class="b" id="sendAll">Send all<span class="full"> notes</span> to Claude</button></div>
     <div class="row"><button class="b ghost" id="copy">Copy my feedback</button></div>
     <div class="hint">Drag to look around, scroll to zoom. Your notes are saved in this browser.</div>
   </div></main></div>
 <div id="gallery" aria-label="All designs as pictures"></div>
-<script src="review.js?v=mx2ktyap"></script></body></html>
+<script src="review.js?v=mx2mex69"></script></body></html>

@@ -431,12 +431,32 @@ function pushOut(w, rad, out) {
 const fishEnv = { threat: new THREE.Vector3(0, -99, 0), r: 2.8, push: pushOut };
 // big swimmers: body radius for keeping them out of the reef
 const BIG_SWIM = { blacktip: 0.75, whitetip: 0.75, hammer: 0.8, whaleshark: 1.8, manta: 1.0, turtle: 0.8, babyturtle: 0.3, dolphin: 0.7, whale: 2.5, squid: 0.3, lionfish: 0.35 };
+const _pa = new THREE.Vector3();
 function keepOut(o, dt) {
-  const rad = BIG_SWIM[o.kind] * (o.s || 1) / (o.kind === 'whaleshark' ? 2.4 : 1), dd = curD - o.z;
+  let rad = BIG_SWIM[o.kind] * (o.s || 1) / (o.kind === 'whaleshark' ? 2.4 : 1); const dd = curD - o.z;
+  if (o.woke !== undefined && o.woke < 1.6) {   // a resting whitetip just lifted off the sand: rise gently, body clearance grows as it goes
+    o.woke += dt; const k = o.woke / 1.6; o.y += dt * (1.3 - k * 0.8) * (_pa.y < -0.01 ? 0 : 1); rad = THREE.MathUtils.lerp(0.1 * (o.s || 1), rad, k * k);
+    _pw.set(o.x + relX(dd), o.y + relY(dd), o.z); pushOut(_pw, rad, _po); if (_po.y > 0) o.y += _po.y * Math.min(1, dt * 4); o.stuckT = 0; return; }
+  if (o.mood === 'rest') {   // resting whitetips lie ON the sand: settle the belly onto the ground, never count as stuck
+    _pw.set(o.x + relX(dd), o.y + relY(dd), o.z); pushOut(_pw, 0.1 * (o.s || 1), _po);
+    if (_po.y > 0) o.y += Math.min(_po.y, dt * 2 + 0.02); o.stuckT = 0; return; }
+  // look ahead along the swim direction: rise over / veer around a rock before touching it (like a real shark gliding over the reef)
+  const fx = o.swim ? o.swim[0] : o.hd !== undefined ? -Math.sin(o.hd) * (o.spd || 2) : 0, fz = o.swim ? o.swim[1] : o.hd !== undefined ? -Math.cos(o.hd) * (o.spd || 2) : 0, fl = Math.hypot(fx, fz);
+  if (fl > 0.3) {
+    const ahead = rad * 1.5 + Math.min(fl, 4) * 0.55;
+    _pw.set(o.x + relX(dd) + fx / fl * ahead, o.y + relY(dd), o.z + fz / fl * ahead); pushOut(_pw, rad * 1.15, _pa);
+    if (_pa.lengthSq() > 1e-4) {
+      o.y += THREE.MathUtils.clamp(_pa.y, -1.2, 1.2) * dt * 1.6;                               // ease over it (or under a ledge)
+      const side = Math.abs(_pa.x) > 0.01 ? Math.sign(_pa.x) : (o.x >= 0 ? 1 : -1);
+      if (o.swim && (o.mood === 'patrol' || o.mood === undefined)) o.swim[0] = THREE.MathUtils.clamp(o.swim[0] + side * Math.min(1, Math.hypot(_pa.x, _pa.z) + 0.2) * dt * 1.4, -4, 4);
+      else if (o.hd !== undefined) o.hd += side * -Math.sign(Math.cos(o.hd) || 1) * 0.5 * dt;   // gentle turn away (gliders keep their arc)
+    }
+  }
   _pw.set(o.x + relX(dd), o.y + relY(dd), o.z); pushOut(_pw, rad, _po);
   // stuck guard: pressed against something for a while -> rise over it; still stuck far ahead -> it quietly leaves
   if (_po.lengthSq() > 4e-4) o.stuckT = (o.stuckT || 0) + dt; else o.stuckT = Math.max(0, (o.stuckT || 0) - dt * 0.5);
-  if (o.stuckT > 1) { o.y += dt * 1.4; if (o.hd !== undefined) o.hd += dt * 0.8 * (o.ph > 3 ? 1 : -1); }
+  if (o.stuckT > 1) { o.y += dt * 1.4 * (_po.y < -0.01 ? -1 : 1);   // free itself the way it is being pushed (down from under a ledge)
+    if (o.hd !== undefined) o.hd += dt * 0.8 * (o.ph > 3 ? 1 : -1); }
   if (o.stuckT > 5 && o.z < -14 && o !== hungry) o.gone = true;
   if (_po.lengthSq() > 1e-6) { const k = Math.min(1, dt * 4); o.x += _po.x * k; o.y += _po.y * k; if (o.swim || o.mood) o.z += _po.z * k * 0.5;
     if (o.hd !== undefined && Math.hypot(_po.x, _po.z) > 0.02) {   // gliders (sharks) turn away from what they brushed instead of sliding along it
@@ -1817,9 +1837,14 @@ function updateMood(o, dt) {
   const move = (mode === 'play' || mode === 'caught') ? speed * dt : 0;
   if ((o.mood === 'patrol' || o.mood === 'rest') && o !== hungry && mode === 'play') {   // reef sharks keep their distance from divers unless they mean business
     const dx = o.mesh.position.x - cubi.position.x, dz = o.mesh.position.z, d = Math.hypot(dx, o.mesh.position.y - cubi.position.y, dz * 0.5);
-    if (d < 4.5) { if (o.mood === 'rest') { o.mood = 'patrol'; o.swim = [Math.sign(dx || 1) * 1.6, -0.6]; }
-      else { const sd = Math.sign(dx || 1); o.swim[0] += (sd * 2.0 - o.swim[0]) * Math.min(1, dt * 1.2); } } }
-  if (o.mood === 'patrol') { o.mesh.rotation.y = Math.atan2(-o.swim[0], -o.swim[1]) + Math.sin(t * 0.6 + o.ph) * 0.06; o.tail = 0.9; return; }
+    // disturbed resting whitetips lift off and glide away ahead along the lane (not into the reef wall beside them)
+    if (d < 4.5) { if (o.mood === 'rest') { o.mood = 'patrol'; o.woke = 0; o.swim = [-Math.sign(o.x || 1) * 0.45, -2.4]; }
+      else { const sd = Math.sign(dx || 1);
+        if (sd === Math.sign(o.x) && Math.abs(o.x) > 3.5) o.swim[1] = Math.max(-4, o.swim[1] - dt * 1.5);   // the reef is on that side: speed up ahead instead
+        else o.swim[0] += (sd * 2.0 - o.swim[0]) * Math.min(1, dt * 1.2); } } }
+  if (o.mood === 'patrol') {   // body turns smoothly toward its swim direction (no snapping, e.g. when a resting shark wakes up)
+    const want = Math.atan2(-o.swim[0], -o.swim[1]) + Math.sin(t * 0.6 + o.ph) * 0.06, r = o.mesh.rotation.y, dh = Math.atan2(Math.sin(want - r), Math.cos(want - r));
+    o.mesh.rotation.y = r + THREE.MathUtils.clamp(dh, -2.2 * dt, 2.2 * dt); o.tail = o.woke !== undefined && o.woke < 1.6 ? 1.3 : 0.9; return; }
   if (o.mood === 'rest') { o.mesh.rotation.z = Math.sin(t * 0.8 + o.ph) * 0.03; o.tail = 0.25; return; }
   if (o.mood === 'curious') {                                                           // glides in, passes alongside, peels away
     if (o.phase === 'in') { if (glide(o, o.side * 3.2, Math.max(1.6, P.y + 0.4), 2, 3.4, 0.7, dt, 0) < 2 || o.z > 0.5) o.phase = 'out'; }
