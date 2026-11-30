@@ -108,7 +108,7 @@ let galOpen = false;
 const thumbs = {};
 const tkey = (d) => d.no + ':' + (d.pose || 0);
 function renderGallery() {
-  $('gallery').innerHTML = `<div class="ghead"><h1>Cubi's Reef Rush · Designs</h1><button class="b" id="galClose">✕ Close</button></div>` +
+  $('gallery').innerHTML = `<div class="ghead"><h1>Cubi's Reef Rush · Designs</h1><span><a class="b" href="index.html?sandbox" style="text-decoration:none;display:inline-block;margin-right:6px">🧪 Sandbox</a><button class="b" id="galClose">✕ Close</button></span></div>` +
     `<nav class="chips">${GROUPS.map(([g, en]) => `<a href="#g-${g}">${en} <b>${tally(g)}</b></a>`).join('')}</nav>` +
     GROUPS.map(([g, en, de]) => `<section id="g-${g}"><h2>${en} <small>${de}</small></h2><div class="grid">` +
       ITEMS.filter(d => d.group === g).map(d => `<button class="card" data-i="${d.no - 1}"><span class="pic"><canvas class="live2d" width="320" height="240"></canvas><i class="wait"></i>${d.poses ? `<span class="pchips">${d.poses.map((p, k) => `<b data-p="${k}" class="${k === d.pose ? 'on' : ''}" title="${p.label}">${p.label}</b>`).join('')}</span>` : ''}</span><span class="st">${badge(d) === '▫️' ? '' : badge(d)}</span><span class="no">${d.no}</span><b>${d.en}</b><small>${d.de}</small></button>`).join('') + '</div></section>').join('');

@@ -13,13 +13,14 @@
 #de { font-size: 19px; font-weight: 600; color: #fff; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
 #bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(680px, 94%); background: rgba(255,255,255,.93); border: 4px solid var(--ink); border-radius: 22px; padding: 12px; display: grid; gap: 8px; }
 .row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
-button.b { font: 700 17px Fredoka, sans-serif; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 18px; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+button.b, a.b { font: 700 17px Fredoka, sans-serif; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 18px; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
 #ok[aria-pressed="true"] { background: #8EDB7A; } #no[aria-pressed="true"] { background: #FFB36B; } #send, #sendAll { background: var(--sun); } #copy.ghost { background: #fff; font-size: 13px; padding: 4px 10px; }
 textarea { width: 100%; font: 500 16px Fredoka, sans-serif; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; min-height: 52px; resize: vertical; color: var(--ink); }
 #count { font-weight: 700; min-width: 70px; text-align: center; } .hint { font-size: 14px; text-align: center; color: #3D5A70; }
 #list h2 { margin: 12px 4px 2px; font-size: 16px; } #list h2 small { display: block; font-size: 12px; font-weight: 500; color: #3D5A70; }
 #list button.gal, #galTop { font: 700 15px Fredoka, sans-serif; background: var(--sun); border: 3px solid var(--ink); border-radius: 12px; padding: 8px; box-shadow: 0 3px 0 var(--ink); cursor: pointer; color: var(--ink); }
 #galTop { position: absolute; top: 14px; left: 14px; z-index: 2; }
+#sbLink { position: absolute; top: 14px; right: 14px; z-index: 2; font: 700 15px Fredoka, sans-serif; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 8px; box-shadow: 0 3px 0 var(--ink); color: var(--ink); text-decoration: none; }
 #gallery { display: none; position: fixed; inset: 0; overflow-y: auto; background: linear-gradient(#8EE4F8, #2C93C4 420px, #1F6FA8); z-index: 10; padding: 18px 22px 40px; }
 body.galOn #gallery { display: block; } body.galOn #wrap { visibility: hidden; }
 .ghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -52,14 +53,14 @@ button.pose.on, .pchips b.on { background: var(--sun); }
   html, body { height: 100%; height: 100dvh; }
   #wrap { grid-template-columns: 1fr; grid-template-rows: 1fr; height: 100dvh; } #list { display: none; }
   #stage { display: flex; flex-direction: column; height: 100dvh; } #stage canvas { flex: 1; min-height: 0; height: auto; }
-  #galTop { top: 8px; left: 8px; font-size: 13px; padding: 5px 9px; }
+  #galTop { top: 8px; left: 8px; font-size: 13px; padding: 5px 9px; } #sbLink { top: 8px; right: 8px; font-size: 13px; padding: 5px 9px; border-width: 2px; }
   #top { top: 48px; padding: 0 8px; } #name { font-size: 22px; -webkit-text-stroke: 5px var(--ink); } #de { font-size: 14px; -webkit-text-stroke: 3px var(--ink); }
   #bar { position: static; transform: none; width: 100%; border-width: 3px 0 0; border-radius: 18px 18px 0 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
-  .row { gap: 6px; flex-wrap: nowrap; } button.b { font-size: 14px; padding: 5px 10px; min-height: 40px; box-shadow: 0 2px 0 var(--ink); border-width: 2px; }
+  .row { gap: 6px; flex-wrap: nowrap; } button.b, a.b { font-size: 14px; padding: 5px 10px; min-height: 40px; box-shadow: 0 2px 0 var(--ink); border-width: 2px; }
   #prev, #next { padding: 5px 12px; } #count { min-width: 44px; font-size: 14px; } #ok, #no { flex: 1; white-space: nowrap; }
   textarea { min-height: 42px; height: 42px; font-size: 16px; padding: 6px 10px; border-width: 2px; } #send, #sendAll { flex: 1; }
   #copy.ghost, .hint, .full { display: none; } .short { display: inline; } #bar label { display: block; min-width: 0; } .row > * { min-width: 0; }
-  #gallery { padding: 10px 10px 30px; } .ghead h1 { font-size: 20px; -webkit-text-stroke: 4px var(--ink); } #galClose { font-size: 14px; padding: 4px 12px; min-height: 36px; }
+  #gallery { padding: 10px 10px 30px; } .ghead h1 { font-size: 20px; -webkit-text-stroke: 4px var(--ink); } #galClose, .ghead a.b { font-size: 14px; padding: 4px 10px; min-height: 36px; } .ghead span { white-space: nowrap; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 10px -10px 2px; padding: 8px 10px; top: -10px; gap: 6px; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; }
   .chips a { white-space: nowrap; font-size: 13px; padding: 4px 10px; border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
   #gallery h2 { font-size: 19px; margin: 16px 0 8px; -webkit-text-stroke: 4px var(--ink); } #gallery h2 small { font-size: 13px; }
@@ -69,6 +70,7 @@ button.pose.on, .pchips b.on { background: var(--sun); }
 <div id="wrap"><nav id="list" aria-label="All designs"></nav>
 <main id="stage"><canvas id="c"></canvas>
   <button id="galTop">▦ Gallery</button>
+  <a id="sbLink" href="index.html?sandbox" title="Watch how the animals react to Cubi">🧪 Sandbox</a>
   <div id="top"><h1 id="name"></h1><div id="de"></div><div id="poses"></div></div>
   <div id="bar">
     <div class="row"><button class="b" id="prev" aria-label="Previous">◀</button><span id="count"></span><button class="b" id="next" aria-label="Next">▶</button>
@@ -79,4 +81,4 @@ button.pose.on, .pchips b.on { background: var(--sun); }
     <div class="hint">Drag to look around, scroll to zoom. Your notes are saved in this browser.</div>
   </div></main></div>
 <div id="gallery" aria-label="All designs as pictures"></div>
-<script src="review.js?v=mx2mex69"></script></body></html>
+<script src="review.js?v=mx2pqkgi"></script></body></html>

@@ -4,7 +4,8 @@
 //   npm run snap                        -> everything into snap-out/
 //   npm run snap -- --only 12,64        -> just review items #12 and #64 (fast; use after changing a design)
 //   npm run snap -- --no-game           -> skip the game run
-//   npm run snap -- --game-only         -> only the game run
+//   npm run snap -- --game-only         -> only the game run (+ size check)
+//   npm run snap -- --sizes-only        -> only the size check (species sizes vs. real life, src/species.js)
 //   npm run snap -- --out dir           -> other output folder
 //   node scripts/snap.mjs --compare base-dir head-dir --out diff-dir   -> before/after pictures of what changed
 //
@@ -29,7 +30,8 @@ const LIMIT = {
   itemSize: 40,          // largest bounding-box side of a review item (a few units normally; huge = broken geometry)
   specks: 12,            // isolated black pixels in a render (the old "black grain" bug)
   emptyFrac: 0.004,      // less of the picture than this differs from the empty background -> the model is invisible
-  sizeChange: 0.25,      // review item bounding box changed by more than this vs. before -> reported (compare mode)
+  sizeChange: 0.25,
+  sizeOff: 2.2,          // size check: in-game size more than this factor off the size curve of all species -> warning      // review item bounding box changed by more than this vs. before -> reported (compare mode)
   stuckSec: 3,           // an animal pressed against rock/ground this long counts as stuck
 };
 
@@ -118,6 +120,44 @@ async function snapReview(browser, url, only) {
   return items;
 }
 
+// ---------- size check: every species' in-game size vs. its real size (src/species.js).
+// Game sizes are compressed (a whale shark can't be 100x Cubi on screen), so we fit  game = a * real^k  over all species
+// and flag the ones far off that curve: those look too big or too small next to the others.
+async function sizeCheck(browser, url) {
+  const { SPECIES } = await import(path.resolve('src/species.js'));
+  const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
+  await page.addInitScript(SEED);
+  await page.goto(url + '/index.html?test', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => window.__game, null, { timeout: 120000 });
+  const list = SPECIES.filter(s => !s.no && s.game && s.cm > 0).map(s => ({ en: s.en, cm: s.cm, game: s.game }));
+  const got = await page.evaluate((list) => {
+    const G = window.__game, T = G.THREE, box = new T.Box3(), v = new T.Vector3();
+    const ext = (m) => { m.updateMatrixWorld(true); box.setFromObject(m); box.getSize(v); return Math.max(v.x, v.y, v.z); };
+    return list.map(s => { try {
+      const g = s.game; let m, k = 1;
+      if (g.cubi) m = G.cubi;
+      else if (g.kind) { if (!G.KINDS[g.kind]) return { ...s, err: 'no game kind ' + g.kind }; m = G.KINDS[g.kind].make(); k = G.KIND_SCALE[g.kind] || 1; }
+      else if (g.school) { const sp = G.F3.SCHOOLS[g.school]; m = G.F3.makeFish3D(G.F3.design(g.school), (sp[3] + sp[4]) / 2); }
+      else if (g.fish) m = G.F3.makeFish3D(G.F3.design(g.fish), g.size);
+      const sc = m.scale.x; if (!g.cubi) m.scale.setScalar(sc * k * (g.scale || 1));
+      const u = ext(m); return { ...s, units: +u.toFixed(3) };
+    } catch (e) { return { ...s, err: String(e).slice(0, 120) }; } });
+  }, list);
+  await page.close();
+  const ok = got.filter(r => r.units > 0), X = ok.map(r => Math.log(r.cm)), Y = ok.map(r => Math.log(r.units));
+  const mx = X.reduce((a, b) => a + b, 0) / X.length, my = Y.reduce((a, b) => a + b, 0) / Y.length;
+  const k = X.reduce((a, x, i) => a + (x - mx) * (Y[i] - my), 0) / X.reduce((a, x) => a + (x - mx) ** 2, 0), a = my - k * mx;
+  got.forEach(r => { r.fail = []; r.warn = []; if (r.err) { r.warn.push(r.err); return; }
+    if (r.game.cubi) { r.note = 'the hero is drawn bigger on purpose'; }
+    r.expect = +Math.exp(a + k * Math.log(r.cm)).toFixed(3); r.ratio = +(r.units / r.expect).toFixed(2);
+    if (!r.game.cubi && (r.ratio > LIMIT.sizeOff || r.ratio < 1 / LIMIT.sizeOff)) r.warn.push(`looks ${r.ratio > 1 ? 'too big' : 'too small'} next to the others: ${r.ratio}x the expected size (real ${r.cm} cm)`); });
+  // ordering: a really bigger animal must never be smaller on screen
+  for (const q of ok) { if (q.game.cubi) continue;
+    const big = ok.filter(p => !p.game.cubi && p.cm >= q.cm * 3 && p.units < q.units * 0.8).sort((x, y) => y.cm - x.cm);
+    if (big.length) q.warn.push(`bigger on screen than ${big.slice(0, 3).map(p => `${p.en} (${p.cm} cm)`).join(', ')}${big.length > 3 ? ` and ${big.length - 3} more` : ''} although only ${q.cm} cm in reality`); }
+  return { k: +k.toFixed(2), species: got };
+}
+
 async function snapGame(browser, url) {
   const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
   await page.addInitScript(SEED);
@@ -163,10 +203,11 @@ async function snapGame(browser, url) {
 
 function reportMd(rep) {
   const L = [];
-  const fails = [...rep.items, ...rep.game].filter(r => r.fail.length), warns = [...rep.items, ...rep.game].filter(r => r.warn.length);
+  const all = [...rep.items, ...rep.game, ...(rep.sizes ? rep.sizes.species : [])];
+  const fails = all.filter(r => r.fail.length), warns = all.filter(r => r.warn.length);
   L.push(fails.length ? `**❌ ${fails.length} check${fails.length > 1 ? 's' : ''} failed**` : '**✅ All checks passed**');
-  L.push('', `${rep.items.length} review pictures, ${rep.game.length} game levels simulated (30 s each).`);
-  const name = r => r.level ? `Game level ${r.level}` : `#${r.no} ${r.en}${r.pose ? ` (${r.pose})` : ''}`;
+  L.push('', `${rep.items.length} review pictures, ${rep.game.length} game levels simulated (30 s each)${rep.sizes ? `, ${rep.sizes.species.length} species sizes compared with real life` : ''}.`);
+  const name = r => r.level ? `Game level ${r.level}` : r.cm ? `Size: ${r.en}` : `#${r.no} ${r.en}${r.pose ? ` (${r.pose})` : ''}`;
   if (fails.length) { L.push('', '| ❌ | Problem |', '|---|---|'); fails.forEach(r => L.push(`| ${name(r)} | ${r.fail.join('; ')} |`)); }
   if (warns.length) { L.push('', '<details><summary>⚠️ ' + warns.length + ' warning(s)</summary>', '', '| | Note |', '|---|---|'); warns.forEach(r => L.push(`| ${name(r)} | ${r.warn.join('; ')} |`)); L.push('', '</details>'); }
   return L.join('\n');
@@ -242,10 +283,11 @@ async function main() {
   const { srv, url } = await serve(ROOT);
   const browser = await chromium.launch(LAUNCH);
   const t0 = Date.now();
-  const items = has('--game-only') ? [] : await snapReview(browser, url, only);
-  const game = (has('--no-game') || only) ? [] : await snapGame(browser, url);
+  const items = has('--game-only') || has('--sizes-only') ? [] : await snapReview(browser, url, only);
+  const game = (has('--no-game') || has('--sizes-only') || only) ? [] : await snapGame(browser, url);
+  const sizes = (has('--no-game') || only) ? null : await sizeCheck(browser, url);
   await browser.close(); srv.close();
-  const rep = { when: new Date().toISOString(), secs: Math.round((Date.now() - t0) / 1000), limits: LIMIT, items, game };
+  const rep = { when: new Date().toISOString(), secs: Math.round((Date.now() - t0) / 1000), limits: LIMIT, items, game, sizes };
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(rep, null, 1));
   const md = reportMd(rep); fs.writeFileSync(path.join(OUT, 'report.md'), md);
   console.log(md.replace(/<\/?details>|<\/?summary>/g, '')); console.log(`\nPictures in ${path.relative(process.cwd(), OUT)}/ (${rep.secs}s)`);

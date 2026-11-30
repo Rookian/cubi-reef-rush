@@ -850,7 +850,7 @@ function sharedLife(z, bg) {
   if (Math.random() < 0.2) spawn('rubble', rf(-2.6, 2.6), 0, z + rf(-2, 2), { solid: false, ry: rf(0, 6), scale: rf(0.7, 1.0) });
   if (Math.random() < 0.07) spawn('grazer', side * rf(4.3, 5.6), 0, z, { solid: false, ry: side * rf(1.0, 1.9) + (Math.random() < 0.5 ? Math.PI : 0) });
   if (Math.random() < 0.07) spawn('shrimp', side * rf(3.7, 5.2), 0, z + rf(-2, 2), { solid: false, scale: rf(1.5, 2.0), ry: rf(0, 6) });
-  if (!bg) sharkLife(z, side);
+  if (!bg && !window.__sbQuiet) sharkLife(z, side);
   if (!bg && Math.random() < 0.005) cleaningStation(z, side);
   if (Math.random() < 0.03) { const dir = Math.random() < 0.5 ? 1 : -1, r = Math.random();
     if (r < 0.8 && !objs.some(o => o.tj && o.z < -20)) turtleJourney(z - 6, dir, r < 0.4);
@@ -1904,10 +1904,88 @@ resetWorld();
 if (!/[?&]test/.test(location.search)) requestAnimationFrame(frame); else renderFrame();
 window.__grade = (o) => { for (const k in o) if (GRADE[k]) GRADE[k].value = o[k]; else if (k === 'fogNear') scene.fog.near = o[k]; else if (k === 'glow') glowU.uGlowK.value = o[k]; };
 window.__glowSet = (k, b) => { glowU.uGlowK.value = k; if (bloomPass) bloomPass.strength = b ?? bloomPass.strength; };
-window.__game = { THREE, KINDS, F3, cubi, item: (it, z) => spawnItem(it, z), turtle: (z, side, up) => turtleJourney(z, side, up), scene, camera, dbg: () => ({ cam: camera.position.toArray().map(v => +v.toFixed(2)), P: [+P.x.toFixed(2), +P.y.toFixed(2)], ground: +groundAt(camera.position.x, curD - camera.position.z).toFixed(2), slabs: objs.filter(o => o.shapes && o.shapes[0] && o.shapes[0].t === "b").map(o => [+o.z.toFixed(1), +(o.shapes[0].y0 + relY(curD - o.z)).toFixed(2), o.mesh.visible]) }), hungry: (x) => hungryShark(-30, x || 3), get shark() { return hungry; },
+window.__game = { THREE, KINDS, KIND_SCALE, F3, cubi, item: (it, z) => spawnItem(it, z), turtle: (z, side, up) => turtleJourney(z, side, up), scene, camera, dbg: () => ({ cam: camera.position.toArray().map(v => +v.toFixed(2)), P: [+P.x.toFixed(2), +P.y.toFixed(2)], ground: +groundAt(camera.position.x, curD - camera.position.z).toFixed(2), slabs: objs.filter(o => o.shapes && o.shapes[0] && o.shapes[0].t === "b").map(o => [+o.z.toFixed(1), +(o.shapes[0].y0 + relY(curD - o.z)).toFixed(2), o.mesh.visible]) }), hungry: (x) => hungryShark(-30, x || 3), get shark() { return hungry; },
   get mode() { return mode; }, P, objs, get s() { return s; }, get lives() { return lives; }, get pearls() { return pearls; }, get buddy() { return !!buddy; },
   start: (i) => start(STARTER_LEVELS[i || 0], i || 0), spawn: (k, x, y, z, o) => spawn(k, x, y, z, o || {}), item: (it, z) => spawnItem(it, z), forceWin: () => win(), forceOver: () => { lives = 0; gameOver(); }, toxin: useToxin,
   sim(n) { for (let i = 0; i < n; i++) step(1 / 60); renderFrame(); },
   info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, objs: objs.length }),
   breakdown: () => { const r = {}; objs.forEach(o => { let n = 0, tr = 0; o.mesh.traverse(m => { if (m.isMesh || m.isPoints || m.isLineSegments || m.isSprite) { n++; const gg = m.geometry; if (gg) tr += (gg.index ? gg.index.count : gg.attributes.position.count) / 3 * (m.isInstancedMesh ? m.count : 1); } }); r[o.kind] = r[o.kind] || [0, 0, 0]; r[o.kind][0]++; r[o.kind][1] += n; r[o.kind][2] += Math.round(tr); }); return r; },
 };
+
+// ------------------------------------------------------------------ behaviour sandbox (index.html?sandbox)
+// Put any animal near Cubi and watch how it reacts: steer Cubi at it, change the swim speed, stop the world.
+// No damage, no score, no finish. Linked from the review page.
+if (/[?&]sandbox/.test(location.search)) setTimeout(setupSandbox, 0);
+function setupSandbox() {
+  window.__god = true;
+  const mine = [];
+  const go = () => { start({ name: 'Sandbox', length: 2000, speed: 3, items: [] }, -1); level.length = 1e9; level.speed = level.speedEnd = sbSpeed; whaleTimes = []; cleanTime = 2; hungryCD = 1e9; };
+  let sbSpeed = 3, quiet = false;
+  const ahead = () => -rf(12, 15), lx = () => rf(-1.2, 1.2) * LANE_K, side = () => (Math.random() < 0.5 ? -1 : 1);
+  const track = (o) => { if (o) mine.push(o); return o; };
+  const bottom = (k, sc = 1, o = {}) => () => track(spawn(k, lx() * 1.4, 0, ahead(), { solid: false, ry: rf(0, 6), scale: sc, keepKind: true, ...o }));
+  const MENU = {
+    'Schools & reef fish': Object.keys(F3.SCHOOLS).map(sp => [sp, () => track(spawn('school', lx(), sp === 'Needlefish' || sp === 'Lunar fusilier' || sp === 'Silversides' ? 4 : 2.6, ahead(), { solid: false, species: sp, noRes: true, ry: rf(0, 6) }))]),
+    'Sharks': [
+      ['Reef sharks on patrol', () => { const sp = pick(['blacktip', 'whitetip']), z = ahead() - 6; for (let k = 0; k < 3; k++) track(spawn(sp, rf(-1.5, 1.5), rf(3.6, 5), z - k * 2.2, { solid: false, scale: rf(0.95, 1.2), mood: 'patrol', ry: 0, swim: [rf(-0.2, 0.2), -rf(2.2, 3)], noRes: true })); }],
+      ['Whitetips resting on the sand', () => { const z = ahead(); for (let k = 0; k < 2; k++) track(spawn('whitetip', rf(-1.4, 1.4), 0.18, z - k * 1.8, { solid: false, scale: 1, mood: 'rest', ry: rf(0, 6), noRes: true })); }],
+      ['Curious reef shark', () => { const sd = side(); track(spawn(pick(['blacktip', 'whitetip']), sd * 8, 3, ahead() - 4, { solid: false, scale: 1.1, mood: 'curious', phase: 'in', side: sd, noRes: true })); }],
+      ['Reef shark crossing', () => spawnItem({ t: 'hammer', x: side() * 2 }, ahead() - 4)],
+      ['Hungry shark (hunts Cubi)', () => { hungryCD = 0; hungryShark(ahead() - 10, lx()); hungryCD = 1e9; }],
+    ],
+    'Big visitors': [
+      ['Sea turtle', () => turtleJourney(ahead() - 4, side(), Math.random() < 0.5)],
+      ['Baby turtles', () => spawnItem({ t: 'visitor', kind: 'babyturtles', x: side() }, ahead())],
+      ['Dolphins', () => spawnItem({ t: 'visitor', kind: 'dolphin', x: side() }, ahead() - 6)],
+      ['Manta ray', () => spawnItem({ t: 'visitor', kind: 'manta', x: side() }, ahead() - 6)],
+      ['Whale shark', () => spawnItem({ t: 'visitor', kind: 'whaleshark', x: side() }, ahead() - 16)],
+      ['Mola at its cleaning station', () => spawnItem({ t: 'visitor', kind: 'mola', x: side() }, ahead() - 10)],
+      ['Sea snake crossing', () => spawnItem({ t: 'seasnake', x: side() * 2 }, ahead() - 4)],
+      ['Squid', bottom('squid', 1, { ry: 0 })],
+    ],
+    'Bottom & critters': [['Stingray', 'stingray', 1.3], ['Peacock flounder', 'flounder'], ['Scorpionfish', 'scorpion'], ['Crocodilefish', 'croco'], ['Lionfish', 'lionfish'],
+      ['Coral catshark', 'catshark'], ['Banded snake eel', 'snakeeel'], ['Octopus', 'octopus'], ['Banded coral shrimp', 'shrimp', 1.8], ['Crab', 'crab'], ['Nudibranch', 'nudi'],
+      ['Feather star', 'featherstar'], ['Blood star', 'bloodstar'], ['Starfish', 'star', 1.3], ['Giant clam', 'clam'], ['Grazing turtle', 'grazer'], ['Sea urchin', 'urchin', 1.15]]
+      .map(([n, k, sc]) => [n, bottom(k, sc || 1)]).concat([
+      ['Seahorse', () => track(spawn('seahorse', lx(), 1.4, ahead(), { solid: false, ry: Math.PI / 2 }))],
+      ['Moray eel (rock)', () => spawnItem({ t: 'moray', x: side(), home: 'rock' }, ahead())],
+      ['Moray eel (tube)', () => spawnItem({ t: 'moray', x: side(), home: 'tube' }, ahead())],
+      ['Jellyfish', () => track(spawn('jelly', lx(), 2.6, ahead(), { bob: 0.3, drift: 0 }))],
+      ['Puffer', () => track(spawn('puffer', lx(), 2.4, ahead(), { vz: 2.2 }))],
+      ['Clownfish in its anemone', () => spawnItem({ t: 'anemone', x: rf(-1.5, 1.5) }, ahead())]]),
+  };
+  const st = document.createElement('style');
+  st.textContent = `#sbx{position:fixed;top:10px;right:10px;z-index:30;width:250px;max-height:calc(100vh - 20px);overflow:auto;font:600 14px Fredoka,system-ui,sans-serif;color:#12324A;background:rgba(255,255,255,.93);border:3px solid #12324A;border-radius:16px;padding:10px;display:grid;gap:7px}
+#sbx h3{margin:0;font-size:17px}#sbx select,#sbx button{font:600 14px Fredoka,system-ui,sans-serif;color:#12324A;border:2px solid #12324A;border-radius:10px;padding:6px 8px;background:#fff;width:100%}
+#sbx button{cursor:pointer;box-shadow:0 2px 0 #12324A}#sbx .y{background:#FFD23F}#sbx .sbrow{display:flex;gap:6px}#sbx .sbrow button{flex:1;width:auto}#sbx small{font-weight:500;color:#3D5A70;line-height:1.25}
+#sbx input[type=range]{width:100%}#sbx #sbInfo{font-weight:500;font-size:13px;min-height:2.6em}#sbx.min>*:not(h3){display:none}#sbx h3 span{float:right;cursor:pointer}
+@media (max-width:600px){#sbx{width:auto;left:10px;right:10px;top:auto;bottom:10px;max-height:45vh}}`;
+  document.head.appendChild(st);
+  const box = document.createElement('div'); box.id = 'sbx';
+  box.innerHTML = `<h3>🧪 Behaviour sandbox <span id="sbMin" title="Hide">▁</span></h3>
+    <select id="sbPick">${Object.entries(MENU).map(([g, l]) => `<optgroup label="${g}">${l.map(([n], i) => `<option value="${g}|${i}">${n}</option>`).join('')}</optgroup>`).join('')}</select>
+    <div class="sbrow"><button class="y" id="sbAdd">➕ Add ahead</button><button id="sbClear">🧹 Clear</button></div>
+    <label>Cubi's speed: <b id="sbV">3</b><input type="range" id="sbSpeed" min="0" max="8" step="0.5" value="3"></label>
+    <div class="sbrow"><button id="sbStop">■ Stop</button><button id="sbQuiet">🔇 Quiet reef</button></div>
+    <div id="sbInfo"></div>
+    <small>Steer Cubi at the animal (mouse, touch or arrow keys) to see how it reacts. Nothing can hurt Cubi here.</small>
+    <button id="sbBack">◀ Review page</button>`;
+  document.body.appendChild(box);
+  const q = (id) => document.getElementById(id);
+  q('sbAdd').onclick = () => { const [g, i] = q('sbPick').value.split('|'); if (mode !== 'play') go(); MENU[g][+i][1](); };
+  q('sbClear').onclick = () => { objs.forEach(o => { if (mine.includes(o) || o.mood || o.tj || o.kind === 'school' || o.cleaning) o.gone = true; }); mine.length = 0; };
+  const setV = (v) => { sbSpeed = v; q('sbV').textContent = v; q('sbSpeed').value = v; if (level) level.speed = level.speedEnd = v; q('sbStop').textContent = v > 0 ? '■ Stop' : '▶ Go'; };
+  q('sbSpeed').oninput = (e) => setV(+e.target.value);
+  q('sbStop').onclick = () => setV(sbSpeed > 0 ? 0 : 3);
+  q('sbQuiet').onclick = () => { quiet = !quiet; window.__sbQuiet = quiet; q('sbQuiet').textContent = quiet ? '🐠 Busy reef' : '🔇 Quiet reef'; };
+  q('sbMin').onclick = () => box.classList.toggle('min');
+  q('sbBack').onclick = () => { location.href = 'review.html'; };
+  // live readout: the animal nearest to Cubi and what it is doing
+  setInterval(() => {
+    let best = null, bd = 1e9;
+    for (const o of objs) { if (!(o.mood || o.tj || o.kind === 'school' || BIG_SWIM[o.kind] || REACT[o.kind])) continue;
+      const p = o.mesh.position, d = Math.hypot(p.x - cubi.position.x, p.y - cubi.position.y, p.z - cubi.position.z); if (d < bd) { bd = d; best = o; } }
+    q('sbInfo').innerHTML = best ? `Nearest: <b>${best.kind === 'school' ? (best.mesh.userData.species || 'school') : best.kind}</b> · ${bd.toFixed(1)} m<br>${best.mood ? 'mood: ' + best.mood + (best.phase ? ' / ' + best.phase : '') : best.rx && best.rx.on ? 'reacting: ' + REACT[best.kind][0] : best.mesh.userData.mood ? 'school: ' + best.mesh.userData.mood : best.tj ? 'on its journey' : 'calm'}` : 'No animal near Cubi yet.';
+  }, 300);
+  go();
+}
