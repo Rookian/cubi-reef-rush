@@ -193,5 +193,5 @@ show(idx);
 if (!new URLSearchParams(location.search).has('i') && !/[?&]still/.test(location.search)) openGallery(true);
 let last = performance.now();
 function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (galOpen) { requestAnimationFrame(frame); return; } if (cur) ITEMS[idx].anim(cur, dt); bub.rotation.y += dt * 0.02; ctl.update(); composer.render(); requestAnimationFrame(frame); }
-window.__review = { show, tick: (n = 1) => { for (let i = 0; i < n; i++) if (cur) ITEMS[idx].anim(cur, 1 / 30); ctl.update(); composer.render(); }, cam, ctl, count: ITEMS.length };
+window.__review = { items: ITEMS, renderer, composer, scene, get cur() { return cur; }, show, tick: (n = 1) => { for (let i = 0; i < n; i++) if (cur) ITEMS[idx].anim(cur, 1 / 30); ctl.update(); composer.render(); }, cam, ctl, count: ITEMS.length };
 if (!/[?&]still/.test(location.search)) requestAnimationFrame(frame);

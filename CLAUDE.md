@@ -26,7 +26,16 @@ name, pose) and the owner's note. Work through every item in the issue, then rep
 - Keep sizes believable relative to each other (see `KIND_SCALE` in `src/game.js`, school sizes in `src/fish3d.js`).
 - Performance matters (laptop GPUs): reuse geometries/materials, avoid huge triangle counts.
 
+## Look at your work (quality harness)
+You can't play the game, but you can see it: `npm run build && npm run snap -- --only <review numbers>` renders those
+review items (every pose) into `snap-out/items/NNN[-pose].png` and runs the checks. **Open the PNGs with Read and compare
+them with the request and with real photos you know of the species**; fix and re-render until it looks right.
+`npm run snap` (no `--only`) renders everything and simulates the game levels (~5 min) — run it once at the end for bigger
+changes. Checks that fail: script errors, NaN/huge geometry, black specks. Warnings: invisible model, triangle budget,
+animals pressing against rock in the game. Every pull request also gets an automatic comment with before/after pictures.
+Don't commit `snap-out/`.
+
 ## Before you finish
-- `npm run build` must succeed.
+- `npm run build` must succeed, and `npm run snap -- --only <changed items>` must have no failures.
 - Don't break the review page or the game: keep exported function names/signatures that other files use.
 - Commit with a clear message describing the visible change.
