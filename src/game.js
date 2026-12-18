@@ -354,7 +354,7 @@ function shark3D(name) { const g = new THREE.Group(), f = F3.makeFish3D(F3.desig
 function anemK(a) { const g = new THREE.Group(); g.add(a); g.userData.anem = a.userData.anem; return g; }
 const NOGLOW = ['jelly', 'nudi', 'seahorse', 'crab', 'babyturtle', 'whaleshark', 'turtle', 'shrimp', 'octopus', 'featherstar', 'bloodstar', 'urchin', 'stingray', 'manta', 'scorpion', 'croco', 'flounder', 'snakeeel', 'catshark', 'lionfish', 'dolphin', 'squid', 'puffer', 'school', 'hammer', 'blacktip', 'whitetip', 'rubble', 'debris', 'seagrass', 'bank', 'wallfar', 'rock', 'arch', 'wreck', 'wreckgate', 'pearl', 'stream', 'finish'];
 // size corrections so species keep believable proportions to each other (big animals stay game-compressed, tiny critters stay visible)
-const KIND_SCALE = { dolphin: 1.3, nudi: 0.6, shrimp: 0.6, crab: 0.7, seahorse: 0.7 };
+const KIND_SCALE = { dolphin: 1.3, nudi: 0.6, shrimp: 0.6, crab: 0.45, seahorse: 0.7, babyturtle: 0.6 };
 function spawn(kind, x, y, z, opt = {}) {
   if (decorMap) x = mapX(x);
   if (kind === 'heroanem' && !opt.keepKind && Math.random() < 0.6) kind = pick(['magnifica', 'gigantea', 'mertensii']);
