@@ -29,7 +29,7 @@ function build(out){
  }
  for(const id of Object.keys(versions))if(versions[id][0])put(at('assets/characters',list[id].slug,'concept.png'),'assets/characters',list[id].slug,'concept.png')
  put(at('assets/characters/cubi/views'),'assets/characters/cubi/views')
- put(at('game/models'),'models');put(at('game/cubi.webp'),'cubi.webp');put(at('gallery/story'),'gallery/story');put(at('reviews/decisions.json'),'gallery/decisions.json')
+ put(at('game/models'),'models');for(const n of ['wide.mp4','wide.jpg','tall.mp4','tall.jpg'])put(at('game/loading-'+n),'loading-'+n);put(at('gallery/story'),'gallery/story');put(at('reviews/decisions.json'),'gallery/decisions.json')
  const bundle=(entry,format)=>esbuild.buildSync({entryPoints:[at(entry)],bundle:true,write:false,minify:true,format,target:'es2022'}).outputFiles[0].text
  const code=bundle('game/src/main.js','esm'),mark=createHash('sha256').update(code).digest('hex').slice(0,10)
  write('game.js',code);write('index.html',swap(fs.readFileSync(at('game/index.html'),'utf8'),'src="game.js"','src="game.js?v='+mark+'"'))

@@ -1,24 +1,34 @@
-// Makes game/cubi.webp for the loading screen: one swim beat of the approved Cubi model as a sheet of 6 by 4 pictures.
-// The page moves the sheet with plain CSS, so Cubi keeps swimming while the game is busy. Usage: node game/build-loading.cjs
-const fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),root=path.resolve(__dirname,'..')
-const page=`import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
-window.make=async data=>{const N=320,W=6,H=4,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(2*N,2*N);r.setPixelRatio(1);r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.05
- const {scene:m,animations:[clip]}=await new GLTFLoader().parseAsync(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer,''),s=new T.Scene(),c=new T.PerspectiveCamera(24,1,.1,50),mix=new T.AnimationMixer(m)
- s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.55;const sun=new T.DirectionalLight(0xfff0d8,2.1);sun.position.set(-1,3,3);s.add(m,sun,new T.HemisphereLight(0xc6eefa,0x5aa0b8,.8));mix.clipAction(clip).play()
- const bones=[];m.traverse(o=>o.isBone&&bones.push(o));const pose=t=>{mix.setTime(t);m.updateMatrixWorld(true);return bones.flatMap(b=>b.matrixWorld.elements.slice())}
- // The piece of the swim clip, about a second long, whose end fits its start best.
- let best=[1e9];for(let a=0;a<clip.duration-1.7;a+=.25){const p=pose(a);for(let d=.8;d<1.7;d+=1/60){const q=pose(a+d);let e=0;for(let i=0;i<p.length;i++)e+=(p[i]-q[i])**2;if(e<best[0])best=[e,a,d]}}
- pose(best[1]);const box=new T.Box3().setFromObject(m,true),mid=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()).length();m.position.sub(mid);const f=new T.Group();s.add(f);f.add(m);f.rotation.y=.62;f.rotation.x=.05
- c.position.set(0,.1*size,size*2.3);c.lookAt(0,0,0);const out=Object.assign(document.createElement('canvas'),{width:N*W,height:N*H}),x=out.getContext('2d')
- const frame=i=>{mix.setTime(best[1]+best[2]*i/(W*H));r.render(s,c)}
- // One square around everything Cubi does in this beat, with a little air.
- const probe=Object.assign(document.createElement('canvas'),{width:2*N,height:2*N}).getContext('2d',{willReadFrequently:true});for(let i=0;i<W*H;i++){frame(i);probe.drawImage(r.domElement,0,0)}
- const px=probe.getImageData(0,0,2*N,2*N).data;let x0=2*N,x1=0,y0=2*N,y1=0;for(let i=0;i<4*N*N;i++)if(px[4*i+3]>12){const u=i%(2*N),v=(i-u)/(2*N);x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)}
- const side=1.06*Math.max(x1-x0,y1-y0),left=(x0+x1-side)/2,top=(y0+y1-side)/2;c.setViewOffset(2*N,2*N,left,top,side,side)
- for(let i=0;i<W*H;i++){frame(i);x.drawImage(r.domElement,N*(i%W),N*Math.floor(i/W),N,N)}
- return {best,url:out.toDataURL('image/webp',.86)}}`
-;(async()=>{
- const code=require('esbuild').buildSync({stdin:{contents:page,resolveDir:root},bundle:true,write:false,format:'iife'}).outputFiles[0].text,b=await chromium.launch({channel:'chrome'}),p=await b.newPage()
- await p.addScriptTag({content:code});const {best,url}=await p.evaluate(d=>window.make(d),fs.readFileSync(path.join(root,'assets/characters/cubi/game.glb')).toString('base64'));await b.close()
- const bytes=Buffer.from(url.split(',')[1],'base64');fs.writeFileSync(path.join(__dirname,'cubi.webp'),bytes);console.log('beat from',best[1],'s, length',best[2].toFixed(2),'s, difference',best[0].toExponential(1),'·',(bytes.length/1000).toFixed(0),'kB')
-})()
+// Films the loading screen in the real game: Cubi swims calmly through the reef, at half speed, 16 seconds without a visible
+// end. Makes game/loading-wide.mp4 and loading-tall.mp4 with their first pictures (.jpg). Needs ffmpeg.
+// Usage: node game/build-loading.cjs [wide|tall] [look]   look: only a few pictures into work/loading
+const fs=require('node:fs'),path=require('node:path'),{spawnSync,spawn}=require('node:child_process'),{chromium}=require('playwright'),root=path.resolve(__dirname,'..'),PORT=4187
+const N=480,FADE=54,SIZE={wide:[1920,1080],tall:[576,1248]},args=process.argv.slice(2),look=args.includes('look'),which=Object.keys(SIZE).filter(k=>!args.some(a=>SIZE[a])||args.includes(k))
+async function film(browser,name){
+ const [width,height]=SIZE[name],dir=path.join(root,'work/loading',name);fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true})
+ const p=await browser.newPage({viewport:{width,height}});p.on('pageerror',e=>console.log(name,e.message))
+ await p.goto('http://127.0.0.1:'+PORT+'/?shot&fixed&full');await p.waitForFunction(()=>window.reef||document.querySelector('.failed'),null,{timeout:60000});if(!await p.evaluate(()=>!!window.reef))throw Error('the game did not load')
+ await p.evaluate(tall=>{const {cubi,camera:c,P,scene}=reef,V=cubi.root.position.constructor,Q=cubi.root.quaternion.constructor,TAU=2*Math.PI,at=new V(),q=new Q(),up=new V(0,1,0),side=new V(1,0,0),front=new V(0,0,1)
+   for(let i=0;i<90;i++)reef.step(1/60);const home=P.at.clone();home.y+=.35
+   // The game's fin beats are too hasty here. Each fin glides between two real poses of the approved animation instead:
+   // bone, strokes per film, part of the full swing, phase. Whole numbers keep the film without an end.
+   const clip=cubi.mixer._actions[0].getClip(),calm=[['TailBase',12,.7,0],['TailFan',12,.7,-.9],['LeftPectoral',14,.75,.4],['RightPectoral',14,.75,.4],['Dorsal',6,.4,1]].map(([name,n,k,phase])=>{
+     let bone;cubi.root.traverse(o=>{if(o.isBone&&o.name===name)bone=o});const tr=clip.tracks.find(o=>o.name.endsWith(name+'.quaternion'));if(!bone||!tr)throw Error('no '+name)
+     const all=[];for(let j=0;j<tr.times.length;j++)all.push(new Q().fromArray(tr.values,4*j));const far=q=>all.reduce((a,b)=>b.angleTo(q)>a.angleTo(q)?b:a),a=far(all[0]),b=far(a);return {bone,a,b,n,k,phase}})
+   window.shoot=i=>{const t=i/480;reef.step(1/60);cubi.mixer.setTime(8*(t%1));for(const o of calm)o.bone.quaternion.slerpQuaternions(o.a,o.b,.5+.5*o.k*Math.sin(TAU*o.n*t+o.phase))
+     // Slow waves that all close after the film's 480 pictures.
+     at.copy(home);at.z-=3.2*i/480;const rise=.055*Math.sin(TAU*4*t),climb=Math.cos(TAU*4*t),sway=Math.sin(TAU*2*t+.6)
+     cubi.root.position.copy(at).add(new V(.05*sway,rise,0));cubi.root.visible=true
+     q.setFromAxisAngle(up,(tall?-.5:-.62)+.10*sway);cubi.root.quaternion.copy(q).multiply(new Q().setFromAxisAngle(side,-.07*climb)).multiply(new Q().setFromAxisAngle(front,.035*Math.sin(TAU*2*t)))
+     c.fov=tall?46:34;c.position.copy(at).add(new V(.25,tall?.22:.16,tall?2.75:2.55));c.lookAt(at.x,at.y-(tall?.16:.13),at.z);c.updateProjectionMatrix();c.updateMatrixWorld();scene.updateMatrixWorld();reef.draw(1/60)
+     return reef.renderer.domElement.toDataURL('image/jpeg',.95)}
+ },name==='tall')
+ for(let i=0;i<N+FADE+2;i++){const wanted=!look||i%60===0,data=await p.evaluate(([i,w])=>{const d=shoot(i);return w?d:null},[i,wanted]);if(wanted)fs.writeFileSync(path.join(dir,String(i).padStart(4,'0')+'.jpg'),Buffer.from(data.split(',')[1],'base64'))}
+ await p.close();if(look)return
+ // The end runs on over the beginning. Cubi is in the same place in both, only the reef behind him changes softly.
+ const out=path.join(__dirname,'loading-'+name),seconds=FADE/30,r=spawnSync('ffmpeg',['-y','-v','error','-framerate','30','-start_number',String(N),'-i',dir+'/%04d.jpg','-framerate','30','-i',dir+'/%04d.jpg','-filter_complex',
+   `[1:v]trim=end_frame=${N},setpts=PTS-STARTPTS[a];[0:v]setpts=PTS-STARTPTS[b];[b][a]xfade=transition=fade:duration=${seconds}:offset=0,trim=end_frame=${N},format=yuv420p[v]`,'-map','[v]','-c:v','libx264','-preset','slow','-crf',name==='wide'?'32':'30','-movflags','+faststart',out+'.mp4'],{encoding:'utf8'})
+ if(r.status)throw Error(r.stderr)
+ spawnSync('ffmpeg',['-y','-v','error','-i',out+'.mp4','-frames:v','1','-q:v','5',out+'.jpg']);for(const e of ['.mp4','.jpg'])console.log(path.basename(out)+e,(fs.statSync(out+e).size/1e6).toFixed(2)+' MB')
+}
+;(async()=>{const server=spawn(process.execPath,[path.join(__dirname,'server.cjs'),String(PORT)]);await new Promise(r=>server.stdout.once('data',r))
+ const b=await chromium.launch({channel:'chrome',args:['--use-angle=d3d11','--ignore-gpu-blocklist']});try{await Promise.all(which.map(k=>film(b,k)))}finally{await b.close();server.kill()}})().catch(e=>{console.error(e.message);process.exit(1)})

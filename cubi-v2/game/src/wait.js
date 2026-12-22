@@ -25,7 +25,7 @@ export function createWait(){
  return {
    // Everything has arrived. Then parts: 0 to 1, how much of the preparation is done.
    arrived(){from=now()},part(v){share=v},
-   done(){clearInterval(timer);try{localStorage.setItem(SLOT,JSON.stringify({bytes:got,work:now()-from,all:now()}))}catch{}},
+   done(){clearInterval(timer);const film=$('film');setTimeout(()=>{film.pause();film.removeAttribute('src');film.load()},1500);try{localStorage.setItem(SLOT,JSON.stringify({bytes:got,work:now()-from,all:now()}))}catch{}},
    fail(text){clearInterval(timer);$('load').textContent=text;$('wait').classList.add('failed')}
  }
 }
