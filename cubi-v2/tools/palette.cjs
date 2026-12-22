@@ -1,0 +1,25 @@
+// Measure the main colors of every installed model, weighted by surface. Usage from cubi-v2: node tools/palette.cjs [slug ...]
+// Writes reference/palette.json: slug -> {version, colors: [[hex, share in percent], ...]}. A test reports outdated entries.
+const fs=require('node:fs'),path=require('node:path'),{jpegjs,PNG}=require('../node_modules/playwright-core/lib/utilsBundle.js'),{root,sha}=require('./history.cjs'),roster=require('../assets/roster.json')
+const file=path.join(root,'reference/palette.json'),out=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{},TYPE={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},SIZE={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}
+const enc=c=>255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055),lin=c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4
+const lab=c=>{const [r,g,b]=c.map(lin),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return [116*y-16,500*(x-y),200*(y-z)]}
+function samples(bytes){
+ const n=bytes.readUInt32LE(12),doc=JSON.parse(bytes.subarray(20,20+n)),bin=bytes.subarray(28+n),list=[],pics=new Map()
+ const read=i=>{const a=doc.accessors[i],v=doc.bufferViews[a.bufferView],A=TYPE[a.componentType],w=SIZE[a.type],step=v.byteStride||w*A.BYTES_PER_ELEMENT,o=(v.byteOffset||0)+(a.byteOffset||0),d=new Float64Array(a.count*w),dv=new DataView(bin.buffer,bin.byteOffset),k=a.normalized?1/(2**(8*A.BYTES_PER_ELEMENT)-1):1;for(let e=0;e<a.count;e++)for(let c=0;c<w;c++){const p=o+e*step+c*A.BYTES_PER_ELEMENT;d[e*w+c]=k*(A===Float32Array?dv.getFloat32(p,true):A===Uint32Array?dv.getUint32(p,true):A===Uint16Array?dv.getUint16(p,true):dv.getUint8(p))}return {d,w}}
+ for(const node of doc.nodes){if(node.mesh==null||/Eyelids/.test(node.name||doc.meshes[node.mesh].name||''))continue
+   for(const p of doc.meshes[node.mesh].primitives){const P=read(p.attributes.POSITION).d,I=read(p.indices).d,m=doc.materials?.[p.material]?.pbrMetallicRoughness||{},f=m.baseColorFactor||[1,1,1,1],C=p.attributes.COLOR_0!=null?read(p.attributes.COLOR_0):null,U=p.attributes.TEXCOORD_0!=null?read(p.attributes.TEXCOORD_0).d:null;let pic
+     if(m.baseColorTexture&&U){const s=doc.textures[m.baseColorTexture.index].source;if(!pics.has(s)){const im=doc.images[s],v=doc.bufferViews[im.bufferView],b=bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v.byteLength);pics.set(s,/png/.test(im.mimeType)?PNG.sync.read(Buffer.from(b)):jpegjs.decode(b,{useTArray:true,maxMemoryUsageInMB:2048}))}pic=pics.get(s)}
+     for(let i=0;i<I.length;i+=3){const [a,b,c]=[I[i],I[i+1],I[i+2]],u=[0,1,2].map(k=>P[3*b+k]-P[3*a+k]),v=[0,1,2].map(k=>P[3*c+k]-P[3*a+k]),area=Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);if(!(area>0))continue
+       let q=[f[0],f[1],f[2]];if(C)q=q.map((x,k)=>x*(C.d[a*C.w+k]+C.d[b*C.w+k]+C.d[c*C.w+k])/3)
+       if(pic){const x=Math.min(pic.width-1,Math.max(0,Math.floor((U[2*a]+U[2*b]+U[2*c])/3*pic.width))),y=Math.min(pic.height-1,Math.max(0,Math.floor((U[2*a+1]+U[2*b+1]+U[2*c+1])/3*pic.height))),e=4*(y*pic.width+x);q=q.map((x,k)=>x*lin(pic.data[e+k]))}
+       const rgb=q.map(x=>Math.min(255,enc(x)));list.push([rgb,lab(rgb),area])}}}
+ return list}
+function palette(list){
+ if(list.length>24000){const s=Math.ceil(list.length/24000);list=list.filter((_,i)=>i%s===0)}
+ const d=(a,b)=>(.5*(a[0]-b[0]))**2+(a[1]-b[1])**2+(a[2]-b[2])**2,mid=[list.reduce((a,b)=>b[2]>a[2]?b:a)[1]];while(mid.length<6){let best=-1,at;for(const s of list){const v=Math.min(...mid.map(m=>d(m,s[1])))*Math.sqrt(s[2]);if(v>best){best=v;at=s[1]}}mid.push(at)}
+ let sum;for(let k=0;k<14;k++){sum=mid.map(()=>[0,0,0,0,0,0,0]);for(const [c,l,w] of list){let b=0,v=1e9;mid.forEach((m,i)=>{const q=d(m,l);if(q<v){v=q;b=i}});const s=sum[b];s[6]+=w;for(let j=0;j<3;j++){s[j]+=w*c[j];s[3+j]+=w*l[j]}}sum.forEach((s,i)=>{if(s[6])mid[i]=[s[3]/s[6],s[4]/s[6],s[5]/s[6]]})}
+ let g=sum.filter(s=>s[6]).map(s=>({c:s.slice(0,3).map(v=>v/s[6]),l:s.slice(3,6).map(v=>v/s[6]),w:s[6]}));for(;;){let hit;for(const a of g)for(const b of g)if(a!==b&&d(a.l,b.l)<150)hit=[a,b];if(!hit)break;const [a,b]=hit,w=a.w+b.w;a.c=a.c.map((v,i)=>(v*a.w+b.c[i]*b.w)/w);a.l=a.l.map((v,i)=>(v*a.w+b.l[i]*b.w)/w);a.w=w;g=g.filter(x=>x!==b)}
+ const all=g.reduce((s,x)=>s+x.w,0);return g.sort((a,b)=>b.w-a.w).map(x=>['#'+x.c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),Math.round(100*x.w/all)]).filter(x=>x[1]>=2)}
+const only=process.argv.slice(2);let n=0;for(const {slug} of Object.values(roster)){if(only.length&&!only.includes(slug)||!fs.existsSync(path.join(root,'assets/characters',slug,'game.glb')))continue;const bytes=fs.readFileSync(path.join(root,'assets/characters',slug,'game.glb')),version=sha(bytes).slice(0,12);if(out[slug]?.version===version)continue;out[slug]={version,colors:palette(samples(bytes))};n++}
+fs.writeFileSync(file,'{\n'+Object.keys(out).sort().map(k=>JSON.stringify(k)+':'+JSON.stringify(out[k])).join(',\n')+'\n}\n');console.log(n+' measured, '+Object.keys(out).length+' in all')

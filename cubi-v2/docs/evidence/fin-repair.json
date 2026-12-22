@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-21",
+ "tool": "tools/repair-fins.cjs",
+ "method": "Scan at 192 px, studio static, swim every second frame, game every frame. Root distance zero at rest and at every sampled pose of the swim loop.",
+ "files": [
+  {
+   "slug": "blackspotted-puffer-yellow",
+   "stage": "game",
+   "before": "613c50647b552fe7b609920d370344d01858b2cd289337349c3a66980e376149",
+   "after": "f02c4c322a8ede3c12e9d0aab2ab6f23f7e8b8b96f330d68ca81599bde499fe6",
+   "flags": 80,
+   "worstDetachedPixels": 5
+  },
+  {
+   "slug": "blue-green-chromis",
+   "stage": "game",
+   "before": "4f410935412c59becadff1a6e3b0dabad49263ab34cd2e111151824bcdc44654",
+   "after": "bf5817e66a346a3156aaa3feb7ea98c41d16f2687462c84dabcb20244587b569",
+   "flags": 20,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "blue-green-chromis",
+   "stage": "swim",
+   "before": "c55c8c0d4c2b465af10f62b202aaeb8a22da00441fac9d53c1e677ed61075b34",
+   "after": "96e7ccf69dea1065d3f7deb5a0248be071579cdf67f1ea642ca431bb9df20310",
+   "flags": 10,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "brown-sailfin-tang",
+   "stage": "game",
+   "before": "92f18ef7501a26d0c6ae8200c9de6ce033751c79b9e84cd6ac5d48fe6e2750ef",
+   "after": "5c1dd026bcc11a3b7c308a96c171903ae3a22726a0a2e7ee5967a21214172a79",
+   "flags": 104,
+   "worstDetachedPixels": 6
+  },
+  {
+   "slug": "coral-grouper",
+   "stage": "game",
+   "before": "0e4a4c16bf2eb9d0d40017bc97a5188705ffae7bb182d2c27616fb41fa5ebfa8",
+   "after": "03b3fb39c67fdeeda858a988facac1136e71e705681ae2e712b6df14f5ae83bc",
+   "flags": 265,
+   "worstDetachedPixels": 3
+  },
+  {
+   "slug": "coral-grouper",
+   "stage": "swim",
+   "before": "8c9be7deea6e552f5011928c961e21c6c59f8922fff9af972fef8a60904dc57a",
+   "after": "c748ee67192c1efd8802503e251475e4e229f8efad00c723a582744b170fa9c0",
+   "flags": 167,
+   "worstDetachedPixels": 3
+  },
+  {
+   "slug": "giant-puffer",
+   "stage": "game",
+   "before": "4b173b35efbbd6281f6b702ab04274dd324c697119ae77de4b6a618613df3500",
+   "after": "914f1ae28c6c3dee402ce04c6f4df677cf710f6634a46b8def4b9d4ec17ce6ef",
+   "flags": 71,
+   "worstDetachedPixels": 6
+  },
+  {
+   "slug": "giant-puffer",
+   "stage": "studio",
+   "before": "6f81c7bd9f8255d1ec328e9792210922094deecda76f33db7e5c013918adaafc",
+   "after": "eaafb0cc0ba0a165854f3638300e05b754b36af2112909d89250f7e6e2133dcf",
+   "flags": 0,
+   "worstDetachedPixels": 0
+  },
+  {
+   "slug": "giant-puffer",
+   "stage": "swim",
+   "before": "cea230e47e17bd62275104ab06d609aa69897e682417da0788435f783377ccba",
+   "after": "6ea22a8d49fe62735f3ed9dbd84133c05ee7f57141a778ca5060cbc5db4d3b1b",
+   "flags": 41,
+   "worstDetachedPixels": 5
+  },
+  {
+   "slug": "lunar-fusilier",
+   "stage": "game",
+   "before": "11948a5c778619d1054b831e6f72d2d4d8aa947d4128cc77a3108b1d354f7bc6",
+   "after": "f4594c8296d8660883516e942704577f3e3ce8d47d592905714fe629be6f1a31",
+   "flags": 21,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "orange-lined-triggerfish",
+   "stage": "game",
+   "before": "efa2fa87e79a73379edd9f4c223b8c5ac52715000823d8a5d97cd4d928a70cfd",
+   "after": "6673dc9dedc865304324c1b59fddc8f1917a433063947992c67f4e64d01ff6c9",
+   "flags": 33,
+   "worstDetachedPixels": 4
+  },
+  {
+   "slug": "pink-skunk-clownfish",
+   "stage": "game",
+   "before": "109b044ce5c8403f164586aedf210e220181780cc13e45d3c89412bd71a65593",
+   "after": "22e4d5ba7fb579f6951766b9a9029153c338c716990ca39962e6f8348d820edc",
+   "flags": 52,
+   "worstDetachedPixels": 3
+  },
+  {
+   "slug": "silversides",
+   "stage": "game",
+   "before": "abb5c624ca9bea071b6f948175ac70624d636c90e1515959f764e9af35c7aaee",
+   "after": "481d77e4eb8ec555800d00d999c715e36688bd815b321d43e88d9baaf620bfc4",
+   "flags": 41,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "silversides",
+   "stage": "swim",
+   "before": "89d7b52d6be1163e672d2634a87ddaf5f97967a068cd5ec820fb6c9f87a6cc25",
+   "after": "ca435b272638d38918b3fadb2f950889a4eaf8f3fc9be310343b6573ad61638e",
+   "flags": 24,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "trumpetfish",
+   "stage": "game",
+   "before": "02d8627d65b421a12c533f51aa345add2dc82fdb0fd82c77f05b5c962114d0c9",
+   "after": "0d8f70f764f3e0a5cf754812e700609571c9a0767ff0ff667578eb5c9cee5881",
+   "flags": 34,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "trumpetfish",
+   "stage": "swim",
+   "before": "84fc03f9e32f3fd3c7cb5115079ca9646023f081da588395414a08c96c525541",
+   "after": "fc14fb7fd3323a789d93334c9eeccacc06369b5822c36a3bf505b08a4bde7250",
+   "flags": 16,
+   "worstDetachedPixels": 1
+  },
+  {
+   "slug": "yellowtail-damselfish",
+   "stage": "game",
+   "before": "f77b3264434baa8a8ed01961841a8bc109e28caa4c4f9ccdc5dbd0d20b5c094f",
+   "after": "99fcabbd67c956be499f067db3935a74e630011273857f603a18dde2b81b9aed",
+   "flags": 571,
+   "worstDetachedPixels": 5
+  }
+ ]
+}

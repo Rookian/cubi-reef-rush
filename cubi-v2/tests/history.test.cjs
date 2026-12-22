@@ -1,0 +1,23 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {store,root,sha}=require('../tools/history.cjs')
+test('backup before change and reversible restore, with corruption and stale version guards',t=>{
+ fs.mkdirSync(path.join(root,'work'),{recursive:true})
+ const dir=fs.mkdtempSync(path.join(root,'work','version-test-'))
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+ const db=store(dir),key='assets/characters/test/swim.glb'
+ fs.mkdirSync(path.dirname(path.join(dir,key)),{recursive:true})
+ function fixture(n){const b=Buffer.alloc(24);b.write('glTF');b.writeUInt32LE(24,8);b[23]=n;return b}
+ const a=fixture(1),b=fixture(2),c=fixture(3)
+ const first=db.write(key,a,'baseline',null)
+ const second=db.write(key,b,'update',first)
+ assert.equal(db.list(key).length,2)
+ assert.throws(()=>db.write(key,c,'stale',first))
+ assert.throws(()=>db.restore(key,sha(c),second))
+ assert.equal(db.restore(key,first,second),first)
+ assert.deepEqual(fs.readFileSync(db.target(key)),a)
+ assert.equal(db.restore(key,second,first),second)
+ assert.throws(()=>db.target('../outside'))
+ fs.writeFileSync(path.join(dir,'.history','objects',second),c)
+ assert.throws(()=>db.write(key,c,'must stop',second),/verification failed/)
+ assert.deepEqual(fs.readFileSync(db.target(key)),b)
+})

@@ -1,0 +1,341 @@
+{
+  "cubi": {
+    "name": "Cubi (yellow boxfish)",
+    "slug": "cubi"
+  },
+  "surgeonfish": {
+    "name": "Palette surgeonfish",
+    "slug": "palette-surgeonfish"
+  },
+  "original-2": {
+    "name": "Moorish idol",
+    "slug": "moorish-idol"
+  },
+  "original-3": {
+    "name": "Foxface rabbitfish",
+    "slug": "foxface-rabbitfish"
+  },
+  "original-4": {
+    "name": "Emperor angelfish",
+    "slug": "emperor-angelfish"
+  },
+  "original-5": {
+    "name": "Needlefish",
+    "slug": "needlefish"
+  },
+  "original-6": {
+    "name": "Trumpetfish",
+    "slug": "trumpetfish"
+  },
+  "original-7": {
+    "name": "Blue-green chromis",
+    "slug": "blue-green-chromis"
+  },
+  "original-8": {
+    "name": "Yellowtail damselfish",
+    "slug": "yellowtail-damselfish"
+  },
+  "original-9": {
+    "name": "Pink skunk clownfish",
+    "slug": "pink-skunk-clownfish"
+  },
+  "clownfish": {
+    "name": "Clownfish",
+    "slug": "clownfish"
+  },
+  "original-11": {
+    "name": "Blackspotted puffer (yellow)",
+    "slug": "blackspotted-puffer-yellow"
+  },
+  "clown-trigger-fish": {
+    "name": "Clown triggerfish",
+    "slug": "clown-triggerfish"
+  },
+  "original-13": {
+    "name": "Titan triggerfish",
+    "slug": "titan-triggerfish"
+  },
+  "blacktip": {
+    "name": "Blacktip reef shark",
+    "slug": "blacktip-reef-shark"
+  },
+  "original-15": {
+    "name": "Whitetip reef shark",
+    "slug": "whitetip-reef-shark"
+  },
+  "original-16": {
+    "name": "Clown surgeonfish",
+    "slug": "clown-surgeonfish"
+  },
+  "original-17": {
+    "name": "Brown sailfin tang",
+    "slug": "brown-sailfin-tang"
+  },
+  "original-18": {
+    "name": "Threadfin butterflyfish",
+    "slug": "threadfin-butterflyfish"
+  },
+  "original-19": {
+    "name": "Orange-lined triggerfish",
+    "slug": "orange-lined-triggerfish"
+  },
+  "original-20": {
+    "name": "Lunar fusilier",
+    "slug": "lunar-fusilier"
+  },
+  "original-21": {
+    "name": "Silversides",
+    "slug": "silversides"
+  },
+  "original-22": {
+    "name": "Giant puffer",
+    "slug": "giant-puffer"
+  },
+  "original-23": {
+    "name": "Anthias",
+    "slug": "anthias"
+  },
+  "original-24": {
+    "name": "Parrotfish",
+    "slug": "parrotfish"
+  },
+  "original-25": {
+    "name": "Coral grouper",
+    "slug": "coral-grouper"
+  },
+  "original-26": {
+    "name": "Coral catshark",
+    "slug": "coral-catshark"
+  },
+  "original-27": {
+    "name": "Moray eel",
+    "slug": "moray-eel"
+  },
+  "original-28": {
+    "name": "Banded snake eel",
+    "slug": "banded-snake-eel"
+  },
+  "original-29": {
+    "name": "Scorpionfish",
+    "slug": "scorpionfish"
+  },
+  "original-30": {
+    "name": "Lionfish",
+    "slug": "lionfish"
+  },
+  "original-31": {
+    "name": "Crocodilefish",
+    "slug": "crocodilefish"
+  },
+  "original-32": {
+    "name": "Dolphin",
+    "slug": "dolphin"
+  },
+  "original-33": {
+    "name": "Bigfin reef squid",
+    "slug": "bigfin-reef-squid"
+  },
+  "original-34": {
+    "name": "Bluespotted stingray",
+    "slug": "bluespotted-stingray"
+  },
+  "manta": {
+    "name": "Manta ray",
+    "slug": "manta-ray"
+  },
+  "original-36": {
+    "name": "Peacock flounder",
+    "slug": "peacock-flounder"
+  },
+  "turtle": {
+    "name": "Green sea turtle",
+    "slug": "green-sea-turtle"
+  },
+  "original-38": {
+    "name": "Hawksbill turtle",
+    "slug": "hawksbill-turtle"
+  },
+  "octopus": {
+    "name": "Octopus",
+    "slug": "octopus"
+  },
+  "original-40": {
+    "name": "Banded coral shrimp",
+    "slug": "banded-coral-shrimp"
+  },
+  "original-41": {
+    "name": "Feather star",
+    "slug": "feather-star"
+  },
+  "original-42": {
+    "name": "Blood star",
+    "slug": "blood-star"
+  },
+  "original-43": {
+    "name": "Long-spined sea urchin",
+    "slug": "long-spined-sea-urchin"
+  },
+  "original-44": {
+    "name": "Staghorn coral",
+    "slug": "staghorn-coral",
+    "still": true
+  },
+  "original-45": {
+    "name": "Table coral",
+    "slug": "table-coral",
+    "still": true
+  },
+  "original-46": {
+    "name": "Cauliflower coral",
+    "slug": "cauliflower-coral",
+    "still": true
+  },
+  "original-47": {
+    "name": "Brain coral",
+    "slug": "brain-coral",
+    "still": true
+  },
+  "original-48": {
+    "name": "Scroll coral",
+    "slug": "scroll-coral",
+    "still": true
+  },
+  "original-49": {
+    "name": "Bubble coral",
+    "slug": "bubble-coral"
+  },
+  "original-50": {
+    "name": "Mushroom coral",
+    "slug": "mushroom-coral"
+  },
+  "original-51": {
+    "name": "Purple pore coral",
+    "slug": "purple-pore-coral",
+    "still": true
+  },
+  "original-52": {
+    "name": "Orange cup coral",
+    "slug": "orange-cup-coral"
+  },
+  "original-53": {
+    "name": "Fire coral",
+    "slug": "fire-coral"
+  },
+  "original-54": {
+    "name": "Finger coral",
+    "slug": "finger-coral",
+    "still": true
+  },
+  "original-55": {
+    "name": "Toadstool leather coral",
+    "slug": "toadstool-leather-coral"
+  },
+  "original-56": {
+    "name": "Carnation tree coral",
+    "slug": "carnation-tree-coral"
+  },
+  "original-57": {
+    "name": "Pulsing Xenia",
+    "slug": "pulsing-xenia"
+  },
+  "original-58": {
+    "name": "Sea whips",
+    "slug": "sea-whips"
+  },
+  "original-59": {
+    "name": "Bubble-tip anemone",
+    "slug": "bubble-tip-anemone"
+  },
+  "original-60": {
+    "name": "Mola mola (ocean sunfish)",
+    "slug": "mola-mola-ocean-sunfish"
+  },
+  "original-61": {
+    "name": "Schooling bannerfish",
+    "slug": "schooling-bannerfish"
+  },
+  "original-62": {
+    "name": "Cleaner wrasse",
+    "slug": "cleaner-wrasse"
+  },
+  "original-63": {
+    "name": "Seahorse",
+    "slug": "seahorse"
+  },
+  "original-64": {
+    "name": "Crab",
+    "slug": "crab"
+  },
+  "original-65-0": {
+    "name": "Nembrotha kubaryana",
+    "slug": "nembrotha-kubaryana"
+  },
+  "original-65-1": {
+    "name": "Chromodoris annae",
+    "slug": "chromodoris-annae"
+  },
+  "original-65-2": {
+    "name": "Phyllidia varicosa",
+    "slug": "phyllidia-varicosa"
+  },
+  "original-65-3": {
+    "name": "Hypselodoris bullocki",
+    "slug": "hypselodoris-bullocki"
+  },
+  "original-65-4": {
+    "name": "Coryphellina exoptata",
+    "slug": "coryphellina-exoptata"
+  },
+  "original-65-5": {
+    "name": "Thecacera pacifica",
+    "slug": "thecacera-pacifica"
+  },
+  "original-66": {
+    "name": "Baby sea turtle",
+    "slug": "baby-sea-turtle"
+  },
+  "original-67": {
+    "name": "Jellyfish",
+    "slug": "jellyfish"
+  },
+  "original-68": {
+    "name": "Starfish",
+    "slug": "starfish"
+  },
+  "original-69": {
+    "name": "Giant clam",
+    "slug": "giant-clam"
+  },
+  "original-70": {
+    "name": "Moray eel in its rock (game)",
+    "slug": "moray-eel-in-its-rock-game"
+  },
+  "original-71": {
+    "name": "Eel in a rock hole",
+    "slug": "eel-in-a-rock-hole"
+  },
+  "original-72": {
+    "name": "Sea snake",
+    "slug": "sea-snake"
+  },
+  "original-73": {
+    "name": "Grazing turtle",
+    "slug": "grazing-turtle"
+  },
+  "original-74": {
+    "name": "Whale shark",
+    "slug": "whale-shark"
+  },
+  "original-75": {
+    "name": "Kraken",
+    "slug": "kraken"
+  },
+  "original-76": {
+    "name": "Christmas tree worm",
+    "slug": "christmas-tree-worm"
+  },
+  "original-77": {
+    "name": "Barracuda",
+    "slug": "barracuda"
+  }
+}

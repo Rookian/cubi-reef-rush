@@ -3,6 +3,14 @@
 A 3D reef-runner (three.js, bundled with esbuild) starring Cubi, a yellow boxfish. Live on GitHub Pages:
 game https://rookian.github.io/cubi-reef-rush/ · design review https://rookian.github.io/cubi-reef-rush/review.html
 
+## Two versions in this repository — check first
+- **`cubi-v2/` is the current work and its own project root**: new characters, 3D models, their gallery
+  (`cubi-v2/gallery.cmd`, port 4180) and reviews (`cubi-v2/reviews/decisions.json`). All V2 files belong inside it, and it
+  must not depend on or refer to anything outside. For anything about the gallery, species models or character reviews, work there and
+  follow `cubi-v2/AGENTS.md` and `cubi-v2/docs/WORKFLOW.md`.
+- **Everything else is V1**, the original game that is live online. The rest of this guide is about V1.
+- `art/` holds only the original 2D artwork.
+
 ## Review feedback issues
 Issues labelled `review` come from the review page ("Send to Claude"). Each names a review item (number, English
 name, pose) and the owner's note. Work through every item in the issue, then reply with a short summary per item

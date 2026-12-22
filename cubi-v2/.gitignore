@@ -1,0 +1,15 @@
+/.history/
+/work/
+/archive/early-v2/art/pair.html
+/archive/early-v2/art/cubi-meshy.html
+/archive/early-v2/art/cubi-game.html
+/node_modules/
+/reviews/gallery-runs.local.json
+# The working models (7 GB) and the archive (old downloads with private links) stay on this computer.
+/archive/
+/dist/
+*.glb
+!/assets/characters/*/game.glb
+!/game/models/*.glb
+*.tmp
+*.lock

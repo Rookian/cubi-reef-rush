@@ -1,0 +1,2948 @@
+[
+  {
+    "file": "art/reef-raw/original-11-game.glb",
+    "sha256": "c82789a9528a56ebdb7d554b5e5ac6710596609e7944deb443a8332364d9e92a",
+    "dirs": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0.55,
+        0.72
+      ],
+      [
+        -1,
+        -0.55,
+        -0.72
+      ],
+      [
+        0,
+        1,
+        0.04
+      ],
+      [
+        0,
+        -1,
+        -0.04
+      ]
+    ],
+    "frames": 240,
+    "step": 1,
+    "size": 192,
+    "stats": {
+      "combined-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-2": {
+        "frames": 93,
+        "worst": 7,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 53
+      },
+      "isolated-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      }
+    },
+    "result": [
+      [
+        "isolated",
+        2,
+        -1,
+        5,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        0,
+        1,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        1,
+        3,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        2,
+        2,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        5,
+        1,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        6,
+        2,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        8,
+        1,
+        0,
+        [
+          51,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        12,
+        1,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        16,
+        1,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        17,
+        1,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        18,
+        1,
+        0,
+        [
+          52,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        24,
+        4,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        31,
+        2,
+        0,
+        [
+          52,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        32,
+        1,
+        0,
+        [
+          52,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        36,
+        3,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        37,
+        2,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        41,
+        1,
+        0,
+        [
+          52,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        45,
+        1,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        46,
+        2,
+        0,
+        [
+          52,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        47,
+        2,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        48,
+        2,
+        0,
+        [
+          52,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        53,
+        7,
+        0,
+        [
+          52,
+          83
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        54,
+        2,
+        0,
+        [
+          53,
+          74
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        60,
+        2,
+        0,
+        [
+          52,
+          84
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        63,
+        1,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        64,
+        1,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        72,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        76,
+        1,
+        0,
+        [
+          51,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        77,
+        2,
+        0,
+        [
+          51,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        78,
+        2,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        79,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        80,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        81,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        87,
+        2,
+        0,
+        [
+          51,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        88,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        91,
+        1,
+        0,
+        [
+          51,
+          84
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        92,
+        2,
+        0,
+        [
+          51,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        93,
+        2,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        101,
+        1,
+        0,
+        [
+          52,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        103,
+        1,
+        0,
+        [
+          53,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        106,
+        1,
+        0,
+        [
+          54,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        107,
+        2,
+        0,
+        [
+          54,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        110,
+        3,
+        0,
+        [
+          55,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        111,
+        1,
+        0,
+        [
+          55,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        112,
+        1,
+        0,
+        [
+          56,
+          81
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        116,
+        1,
+        0,
+        [
+          56,
+          77
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        117,
+        1,
+        0,
+        [
+          56,
+          77
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        118,
+        1,
+        0,
+        [
+          56,
+          79
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        120,
+        2,
+        0,
+        [
+          57,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        126,
+        1,
+        0,
+        [
+          56,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        129,
+        1,
+        0,
+        [
+          55,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        132,
+        1,
+        0,
+        [
+          54,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        133,
+        1,
+        0,
+        [
+          54,
+          91
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        136,
+        1,
+        0,
+        [
+          54,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        137,
+        1,
+        0,
+        [
+          53,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        138,
+        1,
+        0,
+        [
+          53,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        141,
+        2,
+        0,
+        [
+          52,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        142,
+        2,
+        0,
+        [
+          52,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        144,
+        5,
+        0,
+        [
+          52,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        147,
+        1,
+        0,
+        [
+          51,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        151,
+        1,
+        0,
+        [
+          51,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        152,
+        1,
+        0,
+        [
+          51,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        153,
+        2,
+        0,
+        [
+          51,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        154,
+        3,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        155,
+        2,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        156,
+        3,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        161,
+        1,
+        0,
+        [
+          51,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        167,
+        1,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        168,
+        4,
+        0,
+        [
+          51,
+          84
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        175,
+        1,
+        0,
+        [
+          50,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        184,
+        1,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        185,
+        2,
+        0,
+        [
+          50,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        186,
+        2,
+        0,
+        [
+          50,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        187,
+        1,
+        0,
+        [
+          50,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        190,
+        5,
+        0,
+        [
+          50,
+          84
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        192,
+        2,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        194,
+        1,
+        0,
+        [
+          50,
+          88
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        197,
+        2,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        198,
+        2,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        199,
+        1,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        202,
+        3,
+        0,
+        [
+          50,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        211,
+        1,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        212,
+        2,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        213,
+        1,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        214,
+        2,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        215,
+        2,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        216,
+        1,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        217,
+        1,
+        0,
+        [
+          50,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        219,
+        3,
+        0,
+        [
+          50,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        224,
+        2,
+        0,
+        [
+          50,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        226,
+        1,
+        0,
+        [
+          51,
+          83
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        229,
+        1,
+        0,
+        [
+          51,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        240,
+        1,
+        0,
+        [
+          51,
+          88
+        ],
+        false
+      ]
+    ],
+    "matchedEdges": 1322
+  },
+  {
+    "file": "art/reef-raw/original-22-game.glb",
+    "sha256": "410fdc0997c7284676500a37d02c3e5f0e3975dffb1d9cd9471f758b914fd9d9",
+    "dirs": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0.55,
+        0.72
+      ],
+      [
+        -1,
+        -0.55,
+        -0.72
+      ],
+      [
+        0,
+        1,
+        0.04
+      ],
+      [
+        0,
+        -1,
+        -0.04
+      ]
+    ],
+    "frames": 240,
+    "step": 1,
+    "size": 192,
+    "stats": {
+      "combined-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-2": {
+        "frames": 55,
+        "worst": 3,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 170
+      },
+      "isolated-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-5": {
+        "frames": 18,
+        "worst": 5,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 17
+      }
+    },
+    "result": [
+      [
+        "isolated",
+        2,
+        -1,
+        1,
+        0,
+        [
+          52,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        2,
+        1,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        9,
+        1,
+        0,
+        [
+          96,
+          121
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        13,
+        1,
+        0,
+        [
+          51,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        15,
+        2,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        15,
+        2,
+        0,
+        [
+          96,
+          121
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        17,
+        5,
+        0,
+        [
+          94,
+          121
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        18,
+        2,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        19,
+        1,
+        0,
+        [
+          52,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        32,
+        1,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        40,
+        1,
+        0,
+        [
+          96,
+          118
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        42,
+        1,
+        0,
+        [
+          51,
+          91
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        44,
+        1,
+        0,
+        [
+          51,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        46,
+        1,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        67,
+        1,
+        0,
+        [
+          51,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        72,
+        1,
+        0,
+        [
+          93,
+          119
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        73,
+        1,
+        0,
+        [
+          93,
+          119
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        74,
+        1,
+        0,
+        [
+          93,
+          119
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        81,
+        1,
+        0,
+        [
+          50,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        87,
+        1,
+        0,
+        [
+          51,
+          91
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        97,
+        1,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        98,
+        1,
+        0,
+        [
+          51,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        104,
+        1,
+        0,
+        [
+          51,
+          91
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        104,
+        3,
+        0,
+        [
+          96,
+          118
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        112,
+        1,
+        0,
+        [
+          52,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        113,
+        1,
+        0,
+        [
+          52,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        122,
+        2,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        123,
+        2,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        124,
+        2,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        125,
+        2,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        126,
+        1,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        127,
+        1,
+        0,
+        [
+          52,
+          86
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        128,
+        1,
+        0,
+        [
+          97,
+          118
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        134,
+        1,
+        0,
+        [
+          53,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        135,
+        1,
+        0,
+        [
+          53,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        136,
+        1,
+        0,
+        [
+          53,
+          85
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        137,
+        1,
+        0,
+        [
+          95,
+          115
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        138,
+        2,
+        0,
+        [
+          95,
+          118
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        139,
+        2,
+        0,
+        [
+          95,
+          123
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        143,
+        1,
+        0,
+        [
+          53,
+          87
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        147,
+        1,
+        0,
+        [
+          52,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        148,
+        1,
+        0,
+        [
+          52,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        155,
+        1,
+        0,
+        [
+          53,
+          90
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        156,
+        1,
+        0,
+        [
+          53,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        157,
+        1,
+        0,
+        [
+          53,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        162,
+        2,
+        0,
+        [
+          95,
+          121
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        168,
+        1,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        170,
+        3,
+        0,
+        [
+          52,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        171,
+        3,
+        0,
+        [
+          52,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        172,
+        2,
+        0,
+        [
+          52,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        177,
+        1,
+        0,
+        [
+          53,
+          92
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        178,
+        1,
+        0,
+        [
+          53,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        190,
+        3,
+        0,
+        [
+          52,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        194,
+        1,
+        0,
+        [
+          98,
+          123
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        195,
+        2,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        195,
+        1,
+        0,
+        [
+          98,
+          123
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        196,
+        1,
+        0,
+        [
+          53,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        196,
+        1,
+        0,
+        [
+          98,
+          123
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        199,
+        1,
+        0,
+        [
+          53,
+          93
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        208,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        209,
+        2,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        211,
+        3,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        221,
+        1,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        222,
+        1,
+        0,
+        [
+          52,
+          94
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        223,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        224,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        225,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        225,
+        2,
+        0,
+        [
+          95,
+          120
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        226,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        227,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        228,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        229,
+        1,
+        0,
+        [
+          52,
+          95
+        ],
+        false
+      ],
+      [
+        "isolated",
+        5,
+        239,
+        1,
+        0,
+        [
+          97,
+          121
+        ],
+        false
+      ]
+    ],
+    "matchedEdges": 1221
+  },
+  {
+    "file": "art/reef-raw/original-21-game.glb",
+    "sha256": "b2208364956dda1de39a5576ac2f625b111e77c7dd4adcb4fe0615cc84344e3e",
+    "dirs": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0.55,
+        0.72
+      ],
+      [
+        -1,
+        -0.55,
+        -0.72
+      ],
+      [
+        0,
+        1,
+        0.04
+      ],
+      [
+        0,
+        -1,
+        -0.04
+      ]
+    ],
+    "frames": 240,
+    "step": 1,
+    "size": 192,
+    "stats": {
+      "combined-0": {
+        "frames": 20,
+        "worst": 1,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 22
+      },
+      "overlay-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-1": {
+        "frames": 20,
+        "worst": 1,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 22
+      },
+      "overlay-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-2": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "combined-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "overlay-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-0": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-1": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-2": {
+        "frames": 1,
+        "worst": 2,
+        "detached": 0,
+        "clipped": 0,
+        "frame": 61
+      },
+      "isolated-3": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-4": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      },
+      "isolated-5": {
+        "frames": 0,
+        "worst": 0,
+        "detached": 0,
+        "clipped": 0
+      }
+    },
+    "result": [
+      [
+        "combined",
+        0,
+        22,
+        1,
+        0,
+        [
+          23,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        22,
+        1,
+        0,
+        [
+          168,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        38,
+        1,
+        0,
+        [
+          23,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        38,
+        1,
+        0,
+        [
+          168,
+          89
+        ],
+        false
+      ],
+      [
+        "isolated",
+        2,
+        61,
+        2,
+        0,
+        [
+          61,
+          87
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        68,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        68,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        76,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        76,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        77,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        77,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        83,
+        1,
+        0,
+        [
+          23,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        83,
+        1,
+        0,
+        [
+          168,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        97,
+        1,
+        0,
+        [
+          23,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        97,
+        1,
+        0,
+        [
+          168,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        103,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        103,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        104,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        104,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        112,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        112,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        142,
+        1,
+        0,
+        [
+          23,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        142,
+        1,
+        0,
+        [
+          168,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        158,
+        1,
+        0,
+        [
+          23,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        158,
+        1,
+        0,
+        [
+          168,
+          89
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        188,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        188,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        196,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        196,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        197,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        197,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        203,
+        1,
+        0,
+        [
+          23,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        203,
+        1,
+        0,
+        [
+          168,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        217,
+        1,
+        0,
+        [
+          23,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        217,
+        1,
+        0,
+        [
+          168,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        223,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        223,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        224,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        224,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        0,
+        232,
+        1,
+        0,
+        [
+          24,
+          93
+        ],
+        false
+      ],
+      [
+        "combined",
+        1,
+        232,
+        1,
+        0,
+        [
+          167,
+          93
+        ],
+        false
+      ]
+    ],
+    "matchedEdges": 1192
+  }
+]

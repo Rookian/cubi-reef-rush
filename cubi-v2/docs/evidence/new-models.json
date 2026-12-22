@@ -1,0 +1,1371 @@
+{
+ "note": "First 3D models generated on 21 and 22 December 2026 with Meshy 7.5 multi-image. Budget approved by the owner: one attempt each, at most 1750 credits.",
+ "models": {
+  "baby-sea-turtle": {
+   "id": "original-66",
+   "task": "01a29ac8-e4a5-761c-943b-9320c310c70b",
+   "operation": "cubi-v2-baby-sea-turtle-1",
+   "credits": 35,
+   "concept": "3d797088987530c50067a4f6effc5dbfd00545a6a43717bedc106bc3866835fb",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "2e294d7c35ca5cd5ce78f99e48d1e0931388804445fe57240e86569a014331c7"
+    },
+    {
+     "view": "side.png",
+     "sha256": "0457983046985248810edef7eb6f5ffb0dccd5c0485332cc869d6bf05d216fc0"
+    },
+    {
+     "view": "back.png",
+     "sha256": "858346c6b32b8ce01a7f569c76a73e5c747a11e8df1139f34bc4d0b220f28cd8"
+    },
+    {
+     "view": "top.png",
+     "sha256": "11ddf019bccd966361ab120e96a77327731bb907cb9a34c9806802ef6ed384af"
+    }
+   ],
+   "raw": "812c9067112900c73c00075922e655046b5726c3c185a823ea160f86a9de386d",
+   "installed": "ec6a195d58413483b44e0058d4f3ae6223fb2cb01f7f95f2e7c8ec932047cb47"
+  },
+  "banded-coral-shrimp": {
+   "id": "original-40",
+   "task": "01a29ac8-f584-77c3-8dae-60ea4df03e85",
+   "operation": "cubi-v2-banded-coral-shrimp-1",
+   "credits": 35,
+   "concept": "b96253dee1f419eb8cb0fae2785173bb0a4ec0d2f466307519ad55ce49d6e068",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "648a1d151cb5c8a6b01a1e8a653dd433d3cfcea4434d0b4e307936f9eb8357e8"
+    },
+    {
+     "view": "side.png",
+     "sha256": "df7b9950ec3ece2162f84036a4c26a09aff9bed5c7a5ed68f536cfd8a79390ec"
+    },
+    {
+     "view": "back.png",
+     "sha256": "692a7a6bca185cd8edf1507df40713d2e6e64c51fff748e81c37a344607c06b4"
+    },
+    {
+     "view": "top.png",
+     "sha256": "545c0b4e5c5ed5dff97db47bf8c6ed10f38e994a9d1c92a0e2b52e6de0a1dd13"
+    }
+   ],
+   "raw": "e5aaf15a570c86a21f5b7575ba2999ea66206d8505899fde225ad64d682b4664",
+   "installed": "72d48ee3e686de7bd2798d342e5247a84f7910b7be93b578df366be976cd578b"
+  },
+  "banded-snake-eel": {
+   "id": "original-28",
+   "task": "01a29ac9-04f0-7521-9017-8073cf05ad63",
+   "operation": "cubi-v2-banded-snake-eel-1",
+   "credits": 35,
+   "concept": "d4d86e4350c729bb9f2f283932508e7e0b31e2353d65e9d08512d0b694b6fbef",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "423e50ead2eebc1ded1c7db92ec21a31d8d6dabf5a9bf7152cdc4e78974e3385"
+    },
+    {
+     "view": "side.png",
+     "sha256": "6eddd587547e7e92d5525061cb5d3c0b2873db437a6b7246fe89bcf8f26717e3"
+    },
+    {
+     "view": "back.png",
+     "sha256": "d39980d328af348c3c95875cf1840991b373d81ba45b1167259cf14d7d466dce"
+    },
+    {
+     "view": "top.png",
+     "sha256": "5f38060d0927c42b303c3a525a45ca436cadc4fde977b2df2cf4df6aef8e0d49"
+    }
+   ],
+   "raw": "0f06624726d51e0b198472598242c304548b4de850950e56ca6865956209503f",
+   "installed": "38737b1788f04c378653aa8443732c1554cf4346bd4a76c443d6737cde3e2e57"
+  },
+  "bigfin-reef-squid": {
+   "id": "original-33",
+   "task": "01a29ac9-1512-732e-b005-3ba550a8ab4e",
+   "operation": "cubi-v2-bigfin-reef-squid-1",
+   "credits": 35,
+   "concept": "1328578bdc187f85e41ef486d68676971cbabd856584736c2b533654cbcf5f48",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "332b9f841b46c0d089955100ca5987bee965b4201f7e774dada249901a0846eb"
+    },
+    {
+     "view": "side.png",
+     "sha256": "a60be17e52c9cf0a616db38eeb50c7146fca20e6c5a553ad16eb49e85acf2710"
+    },
+    {
+     "view": "back.png",
+     "sha256": "c0aa6f645cce69201e508eef7366e0c37901664aff8efdaecb505adc0f2a1e55"
+    },
+    {
+     "view": "top.png",
+     "sha256": "0096fc1af07507be9b659fa46697f5cb87c741219c15cdfe96049e5e66d1acfa"
+    }
+   ],
+   "raw": "60fc410fc74f157f37afb08a6fe0d0b5c334442f6b166c0ad773c7a864714072",
+   "installed": "7e5dae9ea6e322a998b5a0d1570311b66a8f195ae9af6943b97b0dee2f66685d"
+  },
+  "blood-star": {
+   "id": "original-42",
+   "task": "01a29ac9-255a-75a5-8e6e-b7b9099fcc69",
+   "operation": "cubi-v2-blood-star-1",
+   "credits": 35,
+   "concept": "07b682f747e72b289770073b90a46a2c13779bb119c28eddc136625396041346",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "36f34afdcfec4468ed2b387f2eb01aa2bd9a68b5ebb0250c7fed2195c4d235c6"
+    },
+    {
+     "view": "side.png",
+     "sha256": "b72a40d3972bccdf870969d02340a00401947176a6c700ecc4913b2c2d672bb1"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "4a5ba44441ee1966c44c865760378050d106c5f6ee993e71f396e0d70c57103a"
+    },
+    {
+     "view": "top.png",
+     "sha256": "c4d7b8d94fcbce0658306cb82d324d8fe3a2462901a609fd74128a004ddddd38"
+    }
+   ],
+   "raw": "ea42cfcab15e333b22da24d3164808ceb465b5d71e1ef81e7660dcecd23cf9f8",
+   "installed": "023bb6cb6e458c5b10b3c2185e38e34d78422ca35405bf019f3f9f314a836e6b"
+  },
+  "bluespotted-stingray": {
+   "id": "original-34",
+   "task": "01a29aca-5d52-73e2-b554-2b32704f99c8",
+   "operation": "cubi-v2-bluespotted-stingray-1",
+   "credits": 35,
+   "concept": "69c4a95118a974da7289b39158db5d533bc14c387a9e75f5f6c5f10729631074",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "882d5a708a22a85428ae61d1f122ce1cb9f1e0846f284cfb54b053b52192460b"
+    },
+    {
+     "view": "side.png",
+     "sha256": "9e7357beb78d21b9b3e938a0ba53d3d407ee94ed9f457bb0ce1bbbd2006def84"
+    },
+    {
+     "view": "back.png",
+     "sha256": "ba8fbd9312384fb5ef1ce7f1d6222d536a0ed1cb27b14f1ad117555443608d9f"
+    },
+    {
+     "view": "top.png",
+     "sha256": "503a0c0c3cf6e17ece031dff2bb371ac02cdda99073d493bdc4ae2fb22d203e0"
+    }
+   ],
+   "raw": "97249bd0f3403b6a2444d58ffe17c58aab3768880fd5b3a2b89a91d793fe689a",
+   "installed": "5d2dd10862034e1cbf31b58240a9430bc987933ce84a7f4cd892e4e98db91d8e"
+  },
+  "brain-coral": {
+   "id": "original-47",
+   "task": "01a29aca-6ccb-737c-828e-9af309acf752",
+   "operation": "cubi-v2-brain-coral-1",
+   "credits": 35,
+   "concept": "2896b173f64fdf83b5ccc4ab4fefb930167920a0680b500b0d27a3a7516f7a64",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "2d60c94a9bb4df204e2e24602003980e2895928b7178e0799c8927c5f7ff1709"
+    },
+    {
+     "view": "side.png",
+     "sha256": "56cfe98e68d4f3592be35f8d42c83daf0bd09057c5be8cc461953b9731c1ed68"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "4df79385d86afbc8429d9ba4b2e6ce48642c49b245182f3c515fb790294c1989"
+    },
+    {
+     "view": "top.png",
+     "sha256": "7b3a1f94d8d7ebced5a82abdfcd356d026d176008a848217ec54bead9609e1a0"
+    }
+   ],
+   "raw": "4a8feebd3c8eacf102b587e35b50dfa29663fcdc5201429899e1fb22eea28a68",
+   "installed": "aa4a07ae576a0d9ed534b306df67b791a0200ba300839800bcd97538f3d1cd22"
+  },
+  "bubble-coral": {
+   "id": "original-49",
+   "task": "01a29aca-7f4d-74f9-b168-99b503db19a6",
+   "operation": "cubi-v2-bubble-coral-1",
+   "credits": 35,
+   "concept": "170df762aa324603be268b7cd1e0278f148e7b1872ae6b820bdca37af8f65d02",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "d059771789cc531ff265cafaf43ceaf168eb918cd309ebe069064923d90f8dc9"
+    },
+    {
+     "view": "side.png",
+     "sha256": "fa7cf42015722fa128fefb63de3e71f258970db4ee0484903417482ff91baa2c"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "e0cd747799e3b0558658b8f973ad455f62e081f595a51bbdde6b0f152aa99ea3"
+    },
+    {
+     "view": "top.png",
+     "sha256": "b13e58419a84635ab5aa6b15a606d1233f9d1806919b6bec3b3179a802902aa8"
+    }
+   ],
+   "raw": "ce4f237748638ec07d88710f54ef27b3627435b65fa4a47aafc3283ee78ae3f9",
+   "installed": "29a0f485a98ab1457547dd2043792f7c65d9ae588e40668b78cc131a1c30955c"
+  },
+  "bubble-tip-anemone": {
+   "id": "original-59",
+   "task": "01a29aca-902c-70e5-aa14-2dae8044424c",
+   "operation": "cubi-v2-bubble-tip-anemone-1",
+   "credits": 35,
+   "concept": "f65d2013fc4d94ef3434fc56d3a9fde9987d0696998e6a9073300fa29a9cb69e",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "6bf002c2bfb38b4b5243061f0ffad7b1d1668e43d26be08d0d2e40b06fb96082"
+    },
+    {
+     "view": "side.png",
+     "sha256": "22e5f88df2e028d79a0e4249e4f9d12c90f631ac7e3613a22a36834c4fc3c334"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "c4ce9b0b743ac78734d0acc5af7e29a6381d90bf3593eb167412710e84bec61a"
+    },
+    {
+     "view": "top.png",
+     "sha256": "72b8ff3a1afc1b03d4c63a747609801c926bc45757a775a2387e828b599e5e16"
+    }
+   ],
+   "raw": "47cef50101943f9f502319d7a33d1ee4e3b6d22dfc4c9b7823ee7d6bdc5c7881",
+   "installed": "450122152bc19913800e3177660b7569f576bfc874b047a86939dcec89820052"
+  },
+  "carnation-tree-coral": {
+   "id": "original-56",
+   "task": "01a29aca-9fab-7446-b351-45b39c0ee639",
+   "operation": "cubi-v2-carnation-tree-coral-1",
+   "credits": 35,
+   "concept": "406529844a7808a7f8a68538fb438644a8743b211c54503116e45bc48e330397",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "177dd8bc81af5caac11d6d884de8c985070f2d51ec411d51f907c345b7111f01"
+    },
+    {
+     "view": "side.png",
+     "sha256": "ba2cf74b052f5b296f5ece28007bb6bed4eedf68aec1979ca1f970edd7da1791"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "a0eb6cfc790f52637b084a3f114cf230b89888008c5fe4c533101963371bcf63"
+    },
+    {
+     "view": "top.png",
+     "sha256": "45854cdab614e98fae6d907cdf81fc8d14c8edae0d1f2d5e0999c4ab56c8e22b"
+    }
+   ],
+   "raw": "248cc4a08c3fb960301bc737eab2a715eb4dc669b23cebc556701045d698d6e2",
+   "installed": "1cbce46d0fd83040a4ff133863948a7922fba7f6452d03974e81df54cf1d73d8"
+  },
+  "cauliflower-coral": {
+   "id": "original-46",
+   "task": "01a29acb-6500-714c-8df3-45c07c7ce718",
+   "operation": "cubi-v2-cauliflower-coral-1",
+   "credits": 35,
+   "concept": "10de132cbcdec0b04cb656c6ee9bb8c53eac7a0af54db6daed41e07e57a470d2",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "b23ad1a8c073b737d460b67eec11fe91a400be452f47ec5e53b1b21c96654e2f"
+    },
+    {
+     "view": "side.png",
+     "sha256": "bbef24e9dbc5d28013d60ec40e996c97ea1d1d5290a1f589edf071228f39c3a6"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "e00c8b082c37cb2ae9bb1b7432ee2b99dbc3391d239dc069856e5e1cd1dcde80"
+    },
+    {
+     "view": "top.png",
+     "sha256": "e95fe6b15f70d87c169a4a97d1be6bff4cc2f623ce4bacb755a1be21fb9837a2"
+    }
+   ],
+   "raw": "b914dbf7484bd4c8ff79d9151630b04ce5fc05a4cac5e0f81dd2ecbbb1c6df78",
+   "installed": "76dae1c2d904540afed7627067c5899a923dd499742af19b6a69340fb4e1d4d9"
+  },
+  "chromodoris-annae": {
+   "id": "original-65-1",
+   "task": "01a29acc-0b9a-709d-a353-711651e350d6",
+   "operation": "cubi-v2-chromodoris-annae-1",
+   "credits": 35,
+   "concept": "2ca8acb3fc304936e3d5872fd78dcc864fb199e05cb15a8b2864f8dd4a957c49",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "dbd52547649a74bed53690cdbcfa79f9abcc42bbc545f9082d6ddc027a9c73f1"
+    },
+    {
+     "view": "side.png",
+     "sha256": "976693ded74f8bde9957e95aa97bacb13e5f86c0df5f080eed8ddbf853b1e346"
+    },
+    {
+     "view": "back.png",
+     "sha256": "21d962b2478ff708f95f3db3d0d7138f76736aabf53b904a5c537231a924dfd7"
+    },
+    {
+     "view": "top.png",
+     "sha256": "8e9f30a010563e5b5fe831f27c6fc13e664c472cf2a5d7e7f46409c6f14ea0bb"
+    }
+   ],
+   "raw": "f393a92fe897d6c985a3d8e319c9001db76898e30f41b8d0036e21b698acecd8",
+   "installed": "ad7113d4049c01337b7359be0fb910dbf0e44ac4d020b322e7d1c4a9e9ab6593"
+  },
+  "cleaner-wrasse": {
+   "id": "original-62",
+   "task": "01a29acc-399e-7615-b9da-89efbb36613d",
+   "operation": "cubi-v2-cleaner-wrasse-1",
+   "credits": 35,
+   "concept": "ed5c849c88bdff425d0912f15f5cff9d5551413a46aeafb90ce8935fa9a17bba",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "0ddf90daea693cc0945a01c46878d910cc0796575d73756034fc17792762e5e1"
+    },
+    {
+     "view": "side.png",
+     "sha256": "89524c0ca055dceafb33e8ab546f20fd94e2f205d6e9aa2ab2cd90bb53e3d066"
+    },
+    {
+     "view": "back.png",
+     "sha256": "07a453d81c9e70cfe5bba611195caa397298b2c06742fbe34e9c66c58a844a04"
+    },
+    {
+     "view": "top.png",
+     "sha256": "27569dd47c5a24eb63eff9193c54ebb5d25b8bd8413cfe4186cec49db2aa317a"
+    }
+   ],
+   "raw": "7fbbf89d43e15818549a90565f5010e1c1b76e825f1f95861f039bc8d5a15833",
+   "installed": "7656b0ca2e5d53fb40cb30e5401d39f98290822eaf3058eab658183d3b941d44"
+  },
+  "coryphellina-exoptata": {
+   "id": "original-65-4",
+   "task": "01a29acc-4ada-76b9-b843-bfac1e151c5e",
+   "operation": "cubi-v2-coryphellina-exoptata-1",
+   "credits": 35,
+   "concept": "40e87db53a0c2f83830f2ebb24ddc3d8e3e720c29bef60fe322a7c950199e718",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "9a368c88f2e658b5a172ac54fcfd57e0f34289ee712b619b1b2e7aeb9f58aa4f"
+    },
+    {
+     "view": "side.png",
+     "sha256": "ace6454226b85461e1c3842525be7ed9df83cf695f6b6da4241cd4af80cb50ea"
+    },
+    {
+     "view": "back.png",
+     "sha256": "949cbb47b6db2cf32576f09610bb96045a9b01c52395d087fbb6572ab9f3cf6f"
+    },
+    {
+     "view": "top.png",
+     "sha256": "669404f1ff67115f469ba7f176e94514f286ea9020ba3b77074a2e2e5f0b5af4"
+    }
+   ],
+   "raw": "baa20e124c9988824648c313113d70ab99f9e361dc75d9d8381d05cbf07e0d58",
+   "installed": "78d2ad17fc146f08889c1b2f3c2210bac6ea2caded37da94eb41b3759b00db6a"
+  },
+  "crab": {
+   "id": "original-64",
+   "task": "01a29acc-5b1b-762d-acf3-ffa690058e7b",
+   "operation": "cubi-v2-crab-1",
+   "credits": 35,
+   "concept": "25cf3acc6be3e9f8b729667e7da0030d92c4f5002b6ec004c8c413fb583952e5",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "8e9f7ab1cdd531cb5caeaa547aff9b34cf95febf081a3bb9beec013ab8ecf51c"
+    },
+    {
+     "view": "side.png",
+     "sha256": "b6603a430e23e235a03077484721c2bb0717ef7230fa5bb5f368614d23d91c8d"
+    },
+    {
+     "view": "back.png",
+     "sha256": "30c1d1f344e76f1314c6249d5fceca19b4477ba78349c883efdb9f7258dd7617"
+    },
+    {
+     "view": "top.png",
+     "sha256": "da96c0bc5f8890a4fd6e2895504b4054926d4de89a97443eb5755301590ce7bc"
+    }
+   ],
+   "raw": "8963285ee3ee2b09a7ead3b51d56741fe1f274f73210cbc137f0b21c79691764",
+   "installed": "0f00602efdac54f590ae61af087b4c133b376712d0afff36ef504986e657d871"
+  },
+  "crocodilefish": {
+   "id": "original-31",
+   "task": "01a29acc-fcbd-7644-bb9b-3e9dd47e8ad0",
+   "operation": "cubi-v2-crocodilefish-1",
+   "credits": 35,
+   "concept": "db09c4921daae304e7eb602fe0e2118bedda6e8dd59aaf96a1b5871d0456d48b",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "13dfbf35ced4cabdc6dcef49b978f59435dbe77e05a7a1985a490beffe7ce72b"
+    },
+    {
+     "view": "side.png",
+     "sha256": "2852f46df9b2a8495afec7c479b2a353d469b6137f93cb078e09a4a79523960e"
+    },
+    {
+     "view": "back.png",
+     "sha256": "bd566dc3f0bfc091438398ab95e602c155c7d8f5f322aa96281e4dafde119f4e"
+    },
+    {
+     "view": "top.png",
+     "sha256": "e770677857ec9c485ee4f9a7f3820c39ba849fbed1472e16c61474e9a476d174"
+    }
+   ],
+   "raw": "393bff8569327fa690a9dd30d9ca1f4aa9f617a11e338e3ce9094d29c7d41f39",
+   "installed": "d938892f9db7003ac116883727c93c5bf6584df29c747cb4246c6bf0090c67ce"
+  },
+  "dolphin": {
+   "id": "original-32",
+   "task": "01a29ac5-b380-7443-9922-334a263494a9",
+   "operation": "cubi-v2-dolphin-1",
+   "credits": 35,
+   "concept": "c6c9aea3be3474daca4aa9ab76c8d75de0a2a5060db1ebdfc7108bcc17d1f408",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "3d80d1fd01f2a16064743839714b1f4af33a8fca5e4d186f6cee5fb5048d0c92"
+    },
+    {
+     "view": "side.png",
+     "sha256": "34c5f8a28e681b0d2a24b09a87e96fa174c498c0183fe78a6bbdad8e5a1a427b"
+    },
+    {
+     "view": "back.png",
+     "sha256": "ff376745e01fad2ad0993ad1a7241e07cc4b055e80c7cfc63b0164c9ee762234"
+    },
+    {
+     "view": "top.png",
+     "sha256": "df2158b2643416f8b7bd446e580e7e7a1ad16ffeef4c23e3ba466efad39f7650"
+    }
+   ],
+   "raw": "133f701a39f36fc363e72242dde7c4bf92211eb1ea38bdc208ee16364ed537a7",
+   "installed": "b72990cf233b77d851e8650f9467e02df8a2656946b91a87bc9d91c3b2e9475a"
+  },
+  "eel-in-a-rock-hole": {
+   "id": "original-71",
+   "task": "01a29acd-53d2-73b5-8f55-5b97f30fcb3a",
+   "operation": "cubi-v2-eel-in-a-rock-hole-1",
+   "credits": 35,
+   "concept": "c6055ab0c0ee5dadec9a3242a858ec12856ca78ef9666b8ee2e86be5c56d1c83",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "a70792af0b61c9135d0cfcd9e798076afe3f638dbefc02a478ab8196d8f3fc8a"
+    },
+    {
+     "view": "side.png",
+     "sha256": "9d85a56be2ff3b739ae1ee9d8d7dae9dd3d7820a4bc61c94151a88287484bed9"
+    },
+    {
+     "view": "back.png",
+     "sha256": "cea1f9fde1cc1ec72d41e5abdd72fb0620412fb31133b4445065dd4fc057f6ad"
+    },
+    {
+     "view": "top.png",
+     "sha256": "c9568bc10dfc14d3b64d6db300d871f14665782eebeda7536efe873ed67e5ce3"
+    }
+   ],
+   "raw": "f1d99be61ca13a09a739ff93e74fd4ef6cf8d48aefb74a7f828a46b5fecae745",
+   "installed": "fe0176185a1c1efd2b5590ad8f4957bf0c3d4a1b9dc1f7890b617d0da78e7dff"
+  },
+  "feather-star": {
+   "id": "original-41",
+   "task": "01a29acd-7d5c-7750-806f-076b1ce44d89",
+   "operation": "cubi-v2-feather-star-1",
+   "credits": 35,
+   "concept": "8a4b6cf003306c4417950fdb3c91c1d59ce1ad6791344cd1cc1829393bfa8760",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "f7eb0589f703f988304aa4973bd18a3e154ffea1cfdf5538c77a5470ab677cd5"
+    },
+    {
+     "view": "side.png",
+     "sha256": "a1557691e874141eba90ba19a87ae76e9d3bc1e41340898524af587a0d34dd80"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "c00e563b9cc0f338aa8e1cbc7824d1ee8084b644fc40b713dfbbd66e9e0286b5"
+    },
+    {
+     "view": "top.png",
+     "sha256": "7b62a151b127a6b78d25d0c24ca5fc7c10ff8a4f9d67c2d8982beb6c5071b26c"
+    }
+   ],
+   "raw": "6aae54d16aa4a2e1076d79b934ded560d06437dadb754ac4d65eac4bc7e49c10",
+   "installed": null
+  },
+  "finger-coral": {
+   "id": "original-54",
+   "task": "01a29acd-8ff1-73ab-b75f-f20ebb5b8832",
+   "operation": "cubi-v2-finger-coral-1",
+   "credits": 35,
+   "concept": "80f69000e4921a2f8aa7cca3e9326857dfaac73ff787787bec581207618cd0a3",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "02beca9c026594a197d4ac055f4664119c1fcff5f651e729bbc6945ba6397c87"
+    },
+    {
+     "view": "side.png",
+     "sha256": "7014a6d5ba1b24ccdfbbaabfa9bfd8256ac4528eed81650cfa8823304d7fa02b"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "7e3b84d969eb0fafa34ec26e41047e0b49f5c6deef5d54308b454068f813c7c2"
+    },
+    {
+     "view": "top.png",
+     "sha256": "a083d1a466ee578171343264d1fdbf5a27360573478b708117a2475bff06170a"
+    }
+   ],
+   "raw": "949d5da029c052280708187af8770ab341262467da5840406482b255e93e717d",
+   "installed": "3b4f1756b9e5f0e3d09caf3fd11b1af73fe40d04ea97717e590ce7b8408994b6"
+  },
+  "fire-coral": {
+   "id": "original-53",
+   "task": "01a29acd-d99c-7621-b13b-77b0344fc022",
+   "operation": "cubi-v2-fire-coral-1",
+   "credits": 35,
+   "concept": "2fb350e7558bc0e8ddbd791fc1d9629eb90525ba75886a6499e4d4b72c095ca5",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "bc37acb8dd6a0854b1e6fc21791ebd975506ba6c4d80c09527ec02d709df522f"
+    },
+    {
+     "view": "side.png",
+     "sha256": "5c91375d862c5acb6fffaf05301d51c5d5cda88622ec3597ed1a073988c6f651"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "ec295a0a3ec1b1196edf1fd7fbf46a1613c4b58bfa0459f2f1e9209f2bd6333c"
+    },
+    {
+     "view": "top.png",
+     "sha256": "c97575aeed8973d3c0149982450de92d26e7e208ef77bb0fdd39ec89fcd24599"
+    }
+   ],
+   "raw": "48386d81673fc79f08fe3454d82b56ca64b423e26c5005494aa1c3f5b156d64c",
+   "installed": "b6016ae8da859175b75cf5f186e120978da17bac440d087037ea1845c3f3c490"
+  },
+  "giant-clam": {
+   "id": "original-69",
+   "task": "01a29ace-1a69-70e6-bf3d-f2172714a370",
+   "operation": "cubi-v2-giant-clam-1",
+   "credits": 35,
+   "concept": "a96f5f1784449c24e52dfe4d75a7f78e1ce773ee1f7a0c9806d9ab2a0ae75005",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "ef0bae4a347a6ef650050f36333e2a6e2029c6d698738bab7c2f4af55ebb3bb7"
+    },
+    {
+     "view": "side.png",
+     "sha256": "e2771817b624d1a02da5237a0ffee9b80599db246cc7f4d20db8979dd52165c8"
+    },
+    {
+     "view": "back.png",
+     "sha256": "920fdb985db64e1480568b3094c69bf7a7e609fa81148d0154db8d58af8671cb"
+    },
+    {
+     "view": "top.png",
+     "sha256": "ca4a559a662bd0bf0f0e39fa3f5a6f4b8aa25a412755f4e5b7b187fa7be96d7e"
+    }
+   ],
+   "raw": "9d2ec07f77aaac82d98166c855f24cdb86389a21dad0ae282f8b8a7db347afbd",
+   "installed": "0d387d7997fcc920f13e8b6781ac7d02ff59d6681eb371c440853e138575d333"
+  },
+  "grazing-turtle": {
+   "id": "original-73",
+   "task": "01a29ace-83d5-70ab-b35e-2bad3d7ffa4f",
+   "operation": "cubi-v2-grazing-turtle-1",
+   "credits": 35,
+   "concept": "66e908ecb0b78ce1e35ae80a003ba5afd29eab3f941fa6f35817e095bc9052b4",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "83ae92f5186deefcc816e7d0bda89cde22c49224f3eac41c95fc2707adf99734"
+    },
+    {
+     "view": "side.png",
+     "sha256": "fa9328d83ad3a4b3040dd5f7770744218960af31a65b954aa52b7a862b77a7b0"
+    },
+    {
+     "view": "back.png",
+     "sha256": "194b8b27b740a5a7a5a1c21c9fd3cbfcbc40ae2a8e519b8a718c5e621c9675fb"
+    },
+    {
+     "view": "top.png",
+     "sha256": "d5b0cce90a5cb41b06948e7a65db0a42e88248c8adc4b15487e3498c0f633e0e"
+    }
+   ],
+   "raw": "191e507efb396d0cfbe9ac8a9435908897f6e343e50da0365b17a316d5fd92e2",
+   "installed": "0e07485dff135734801bf1f0eaa3b6f1c7b7d1d6a45013d60dc7e71576f3ae2f"
+  },
+  "hawksbill-turtle": {
+   "id": "original-38",
+   "task": "01a29ace-d3de-70d3-b260-1f5459c8108f",
+   "operation": "cubi-v2-hawksbill-turtle-1",
+   "credits": 35,
+   "concept": "adf990f888713cdd7c2b8f9bc0c1bc631a5ccade840157fc56aa4a2fe3818bad",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "45ee7c76749a0d22089f516de2ced3d1ae343a820850074d461e03ab21bfc24b"
+    },
+    {
+     "view": "side.png",
+     "sha256": "8183c90e18022105d410da04f96f959c561e8a90e82bfc28e07510d254f6b291"
+    },
+    {
+     "view": "back.png",
+     "sha256": "4e7513dc30ecb60ce77d86578c0b2f76e18a75057bad8d4538d460511ab1587a"
+    },
+    {
+     "view": "top.png",
+     "sha256": "374e67c58d5a4fbaf524893e7d985d36a5d62a4f3dd45070f9b767bced6a65f1"
+    }
+   ],
+   "raw": "feacab363d0f8fc009c7b635d826b0dc1b5a958bb3cccfcecce6feb636fabf13",
+   "installed": "53ce304c2e0d5774be37ed1f5186828e27c80bd58ab72dec7b027764411d0f40"
+  },
+  "hypselodoris-bullocki": {
+   "id": "original-65-3",
+   "task": "01a29ace-fc8e-7518-ad2f-56c524975724",
+   "operation": "cubi-v2-hypselodoris-bullocki-1",
+   "credits": 35,
+   "concept": "31638cb75a2f756da8a8976e2f7b1a87d2a2020085179e3439852793ff47afc3",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "5cd7b90d377ecb50d4745eade5848f89f783bf61a39533d5aa128e6168a12426"
+    },
+    {
+     "view": "side.png",
+     "sha256": "f0fa01f398f4b1aed3abe003c8f4b3416aa0559880a5c0f76549cc99f17e8ce7"
+    },
+    {
+     "view": "back.png",
+     "sha256": "1465fe3141969e8513939f1e5f0f8bc1cd723151a14c6b7ec7a5c6784d2c920a"
+    },
+    {
+     "view": "top.png",
+     "sha256": "d030e0b58e51e620bfcfbe542083f94ae6734071c52463286bbd441994f2b335"
+    }
+   ],
+   "raw": "54f69a976f6f547560e84881e066381c7d257f91cdee5c705e32998d93a052b9",
+   "installed": "e2409467abdeca70586df7d229c570e943db9f7eb77c91f4797fd9e766f71e07"
+  },
+  "jellyfish": {
+   "id": "original-67",
+   "task": "01a29ac5-e53b-743c-8df4-75e615de1d5e",
+   "operation": "cubi-v2-jellyfish-1",
+   "credits": 35,
+   "concept": "9da392a8be45fa6dd4d39848aa5ab7ae847dfeb345ea278f97dda2326620a155",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "85d29bde13c4176a5bc0145d8a35f56cd8ae735297b87b21f54ab1ac471e36d3"
+    },
+    {
+     "view": "side.png",
+     "sha256": "0062bd27efc371d2f07bbb6df09b79adf3951fdc67ac4e316fe45a1e6fdb20f4"
+    },
+    {
+     "view": "back.png",
+     "sha256": "477e31cc14e469df067dd06966cf6900cf9cb00ed2230bd99d5b6acc4c64f65c"
+    },
+    {
+     "view": "top.png",
+     "sha256": "b9411c96e4a9e6016be944941a2f7a9f050f6702b8720572747f354e608307bb"
+    }
+   ],
+   "raw": "aee46f18239995a6707b1882a4029a20a3dd8e514e06d37d805a74bdb62745fd",
+   "installed": "771eeae2db86cf5ca666fb812211284e4feaadaac39e1703d0b7b082204d4e53"
+  },
+  "kraken": {
+   "id": "original-75",
+   "task": "01a29acf-691c-7554-ae03-9e5e012dbb7b",
+   "operation": "cubi-v2-kraken-1",
+   "credits": 35,
+   "concept": "cfe001524dc2dfe2fc719603b103d58e1b12a4aeb1c664fe31963a73f4a63f7c",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "de9e3a4b816cd15760a82949c5f3acfcb2a412f601a19b47b92d425f37933a99"
+    },
+    {
+     "view": "side.png",
+     "sha256": "557b424a8030134df3c7331e3b9e0af2cf92e94ed50d663931246f56e2a2298f"
+    },
+    {
+     "view": "back.png",
+     "sha256": "b6b6f91dc25bb0ce4fbe3eb3e67eb48ab62af2402cba090fce1dc41b0643cc61"
+    },
+    {
+     "view": "top.png",
+     "sha256": "8704d9684cc5ff14b317a9f11ad063ef724d1cc5bff31ae8821623163f9e6884"
+    }
+   ],
+   "raw": "223e2e75a5deb20a173bab9258b8e7cf6774f2378d9798df1c874b180a222a10",
+   "installed": "fa35df7bb824f7eacb5499816edda969e137699f7eadaa32026800579a869942"
+  },
+  "lionfish": {
+   "id": "original-30",
+   "task": "01a29ac5-c3ec-74c9-86e7-d4591404a28f",
+   "operation": "cubi-v2-lionfish-1",
+   "credits": 35,
+   "concept": "218becb7490fd22f662dd1a1445466d5e1374c103058ec9fa3f543cf6c732d8e",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "1d0e0afd599ff6af6703e9350c87dc703a5f5391d76b3aac2f3758ed82bc78e0"
+    },
+    {
+     "view": "side.png",
+     "sha256": "3e05d5fec3529503caffd6232fd0617b92830867937ca885affb839f11dea2ed"
+    },
+    {
+     "view": "back.png",
+     "sha256": "abecc8814bcb55178bbca42e0bbf6b86010384dcfa593cfeb14298b393bc11f9"
+    },
+    {
+     "view": "top.png",
+     "sha256": "fab4d6994eff1c504d4555de53552c23380de8213915c82b7b727426c7f52f80"
+    }
+   ],
+   "raw": "edcd012f80452528244870bfa03dcce1c8e26d57b1ff23f413e88c38d2a2f8ac",
+   "installed": "de2eb63d2501b45c82bc109ea3b69b7156e5e6facf90cd9b4371faf4cca95db5"
+  },
+  "long-spined-sea-urchin": {
+   "id": "original-43",
+   "task": "01a29acf-8d52-74a8-bd93-532631b38ee5",
+   "operation": "cubi-v2-long-spined-sea-urchin-1",
+   "credits": 35,
+   "concept": "ebe87f0c4db50578c8e6b4b14e79ac0dea3da57ab1159d7c95fab5b14c62934e",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "ca69ee848c710096d8c2a91cc4cbf3a019ad0cfeb3bcb8290a7217e0e3090e16"
+    },
+    {
+     "view": "side.png",
+     "sha256": "ac869b8d40bc300e2721631e4b9bf698ddf7f83022acba31e5818b74533344d9"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "4ca3b1f44f9ef2f4ca452a52fb7a8d3b36d183e3441962436ea5414ff3a82fc5"
+    },
+    {
+     "view": "top.png",
+     "sha256": "d8aaae56bb82ebf64885cef35cd2b4563f1e236ef3c1ec2cf610e2f0ace4a313"
+    }
+   ],
+   "raw": "2325c3b467d5dc3c4142b23a0e31b75a09a4272238f908165617dfd0f1aaf8a5",
+   "installed": "23e4083b04f37958088621f0070f1645a04dc15ebdcfe89d1b3da06b47247132"
+  },
+  "mola-mola-ocean-sunfish": {
+   "id": "original-60",
+   "task": "01a29acf-b788-7457-87c6-8a5ce9c19e96",
+   "operation": "cubi-v2-mola-mola-ocean-sunfish-1",
+   "credits": 35,
+   "concept": "de17fe67cd06efd7a16ae26b2d4dee4b6958e7e83be1302056bfcc5b85a3157a",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "b92ca80211ea060faaa20a35e03cd4d668d01fc742030abfed52f8723a7d49f2"
+    },
+    {
+     "view": "side.png",
+     "sha256": "6529b17ad8be4969e4cdea7d878038b96b1ae0fde6d51675c66cd712d232c458"
+    },
+    {
+     "view": "back.png",
+     "sha256": "6466293afd04b22ba30992751ffa672d76608d48faf0c9ea86f1358c32bc89a1"
+    },
+    {
+     "view": "top.png",
+     "sha256": "619190dff4013c7f594160864bea8a105be850bfca902c8548e89a3ebb8cf2d6"
+    }
+   ],
+   "raw": "b9c73ab30082add131708f0d71982f6afdb81225c602b138ddde1a6f46ed7ee3",
+   "installed": "a0dd52ab832cbc1d35c3c0cee7369b35db6ecdafbaba7dcf686701b1739f38be"
+  },
+  "moray-eel-in-its-rock-game": {
+   "id": "original-70",
+   "task": "01a29acf-ff99-73ba-999e-5e600e3d2759",
+   "operation": "cubi-v2-moray-eel-in-its-rock-game-1",
+   "credits": 35,
+   "concept": "a0a2c74fbd9a8c83f5540b17ea357797ab16f6221e6d2f17aa69d738a6d29ae4",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "11f1fb3dcd92444b425669881a9d5a73cb692671287153d14c6f48468e9ad4e4"
+    },
+    {
+     "view": "side.png",
+     "sha256": "d964e2fb40fbe63c684b424943c8aedb4726a9ad94a007be0dfdcface030be46"
+    },
+    {
+     "view": "back.png",
+     "sha256": "6eb031cd7bccfd76d98e72dead57e17f91ba3ee02a3f7b8aaafe9a16fa94e288"
+    },
+    {
+     "view": "top.png",
+     "sha256": "0c4d9cb34e8601f201ed67bd765ca8d9846630a313d5ae661a44c0e619befcd6"
+    }
+   ],
+   "raw": "cd29dc4277091ce70ffdaa91335e5ee3d7f42644ba41f47a025029db5ac3b0bf",
+   "installed": "f9306734f8d279b6551241c699600b756cce9d3ddf9cc7e64f631a1e0f01744b"
+  },
+  "mushroom-coral": {
+   "id": "original-50",
+   "task": "01a29ad0-1be9-764f-a5ee-f16185a5cdb4",
+   "operation": "cubi-v2-mushroom-coral-1",
+   "credits": 35,
+   "concept": "79e31d984dc75fc1ef43575357deb833f4e9a3fa8643aa709277943355d762e6",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "bee54f98340f1ed3b93e1ff8594b01763d0e9cb11954a7ae289a51ff442b7803"
+    },
+    {
+     "view": "side.png",
+     "sha256": "7021ba63bd521959ab89736332471a1c1a255d92d2a02b7260f5f9e822b9f521"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "471b2951cf72ebbdc2a8c2deef77d103186f7438c6dc340f89dccf1dac6dc786"
+    },
+    {
+     "view": "top.png",
+     "sha256": "374154ec18d37b2e974366ef3dbdfe87198be4a8c3fc834359a12fc38618f0a4"
+    }
+   ],
+   "raw": "06a7f31a99c08dd1240b872ec2ee82558095cc7575677a427fd42a9b47af39ec",
+   "installed": "31a242b6e8fcf0bc2d8fc064609d3ad7bd49a359612a65b8626fabdedfa85d83"
+  },
+  "nembrotha-kubaryana": {
+   "id": "original-65-0",
+   "task": "01a29ac5-f452-7605-9b71-2d67636210da",
+   "operation": "cubi-v2-nembrotha-kubaryana-1",
+   "credits": 35,
+   "concept": "b720835f80384cda8df490a31706dc845a3c38715b3887807c7915f57bd3c93f",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "a76f07d79e1aad9764d14fb883e79fc735f926ad98675ba3d2238aa8f531ea45"
+    },
+    {
+     "view": "side.png",
+     "sha256": "90ca9e8eedfe66184e4ac6206d2bbd339f48f5c1de27f7d128703cc5d5f341e1"
+    },
+    {
+     "view": "back.png",
+     "sha256": "532dc1f9aa7fc37cb150f280839dc0b423c1e14202e06337d72b1998d4f9ccb9"
+    },
+    {
+     "view": "top.png",
+     "sha256": "9e84420f76ae30df7e59faff6177443352af762ea20c4c9d647233223923f492"
+    }
+   ],
+   "raw": "de232053cb9ab838f848c181abec34ca139f14532f1cb4ad4c241a3c62dafc47",
+   "installed": "23810c654fbc88d0c2a6006a63b68172475a27fa61241c5a2aaf3edf6e4ed4ff"
+  },
+  "orange-cup-coral": {
+   "id": "original-52",
+   "task": "01a29ad0-ca86-7238-bd55-1bff0c738c4b",
+   "operation": "cubi-v2-orange-cup-coral-1",
+   "credits": 35,
+   "concept": "f6b18b9d1fca3489ce1cff3709bfc6f5509c9138dfd55ebd5500a02a96f0bdb1",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "2a96c4a9569ec8338cc35e5035d69ab8a958b2ec7e307cc43e4b1f6df7eb04ce"
+    },
+    {
+     "view": "side.png",
+     "sha256": "f9ebfc6dbaf3495345831ee1a019a08a388fe83e898082d66edce28977294eab"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "f81c54755b60d20672ea40d4de3419d43160f6618d858b19351336dfcc4aac1f"
+    },
+    {
+     "view": "top.png",
+     "sha256": "f357c7be83cc97004e4e20db1534a78d785503a9e054eeeefa09c2b4128c06cb"
+    }
+   ],
+   "raw": "cebfda22b4dce8f82bd0a4634d42f6001383e2c0959e2a8f8548beac04229427",
+   "installed": "7734a6df9977e1cb9092a7739913ca5cb658241f76b77fada377d01d014910a6"
+  },
+  "peacock-flounder": {
+   "id": "original-36",
+   "task": "01a29ad0-e659-70ca-868f-01236cc3458f",
+   "operation": "cubi-v2-peacock-flounder-1",
+   "credits": 35,
+   "concept": "59f86fd1cd66370f7ddaea49445254e92425604a7c6d89bb72ef7f9853c60be6",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "4bdc9b23f54b41c6be048c10f91763a5a8c3fca8b79951d42433a5442a2dfbe6"
+    },
+    {
+     "view": "top.png",
+     "sha256": "2bf9202a83b59801e51483d09952b194824de2e337e41edd80d386053a7cd0ae"
+    },
+    {
+     "view": "back.png",
+     "sha256": "9da51289baeeb0d4677510ffcda9210a03647281e22a2a6d3775e115c567ae1f"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "aade6fbdba425db2948227813359288b08e9cb21fab27c424e15e5d81b0ad531"
+    }
+   ],
+   "raw": "9c80e33ac8314ae4025002244225c2326ec9d1c47f2512d8cc040b1f34163ffa",
+   "installed": "a91f214fc9aec31c97af45bf6f7da462dfa20ce608c5a5c2744f20d41ad4870a"
+  },
+  "phyllidia-varicosa": {
+   "id": "original-65-2",
+   "task": "01a29ad0-f71c-70ba-907e-77048dfc1357",
+   "operation": "cubi-v2-phyllidia-varicosa-1",
+   "credits": 35,
+   "concept": "366160957de332aba38e53116bd8a3818a49eedc15e639e3c76e43e105867b25",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "c4eee02b00389d967a709098d5f46baa5c8ee610804fc036b7f827b1ef9c0335"
+    },
+    {
+     "view": "side.png",
+     "sha256": "9abff491c55e6b0e95c1ebf3564a1b79699994b58af82d5ef98e71898872a480"
+    },
+    {
+     "view": "back.png",
+     "sha256": "ed09e5db7efb471635076b31d5afaa7a5694ce2afd5fd0babe9712d6af534687"
+    },
+    {
+     "view": "top.png",
+     "sha256": "2e088aacd6a02fda8ec34caf5410431c3fe43e59c7aafffa19bdb9ea15160782"
+    }
+   ],
+   "raw": "cb81bb049176f73ca7d37f8c52966ebb63dffce4c8b2a36213b2493b2a0426cc",
+   "installed": "47517119bebee7bfc4f85a7664364f7e9d0ca09828dbef7d1f23c122a81fcb38"
+  },
+  "pulsing-xenia": {
+   "id": "original-57",
+   "task": "01a29ad1-3f90-704e-8b34-aad32f9c836b",
+   "operation": "cubi-v2-pulsing-xenia-1",
+   "credits": 35,
+   "concept": "ace56e87cfd2e22ab843d8b529a7042091502d90fd9d4984b21dc01c66994477",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "0eb5074660f2e550e638a47b2540c138fe01db246edf82566397aa447a6e3015"
+    },
+    {
+     "view": "side.png",
+     "sha256": "2081b5da6383ca8762ff73e7ba0a3138d2b8d78afb1e6dc261446c385a2ae6a6"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "a9701551c7d490f8b750f00ab37bb9d92a357589cee3743074ded3b57d70a7f7"
+    },
+    {
+     "view": "top.png",
+     "sha256": "eb6fc32e6051731900d6fc1b00648f8fad7b08e29271c03909e860c069e4d928"
+    }
+   ],
+   "raw": "e9262acb60cfffc28870826ff739223c76263bb6e3b688be94bc556ad63b2fff",
+   "installed": "d881baaa18d2db23e16e0f25eff1e8b5568e18e05d31a03a4db045a420e39ed4"
+  },
+  "purple-pore-coral": {
+   "id": "original-51",
+   "task": "01a29ad1-5edc-77f5-b287-784c010608a8",
+   "operation": "cubi-v2-purple-pore-coral-1",
+   "credits": 35,
+   "concept": "03459885b94654217d97ebb9462706e6b7beb3898b9ae39863b3a5e40c7eaad4",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "38a13bc6425d67bf5d57101c9bc658efa077a6042a99c77501c36669fef370a6"
+    },
+    {
+     "view": "side.png",
+     "sha256": "75ddc09466538e539fc05293570547e80918ff44a61e3fa1ecb10220b1dbbc0b"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "b50a79e051576d2fc0be78687ac256055feed9352f80c44a38b1530f5434eff2"
+    },
+    {
+     "view": "top.png",
+     "sha256": "1e41b15ad9ccf4da39d9c0a642d5d6b66ecb9af1c6da1c7aa2a19d5cae948dac"
+    }
+   ],
+   "raw": "623c5d914cf57e6d23e4a32e1daaca664790367dc54bfe39f386332ce185d07c",
+   "installed": "d2820b43d2cb9829446fecb455f63f43706d99efe0d1502df9013a60704b96d5"
+  },
+  "schooling-bannerfish": {
+   "id": "original-61",
+   "task": "01a29ad2-00d1-7380-ba87-c6ee5569328f",
+   "operation": "cubi-v2-schooling-bannerfish-1",
+   "credits": 35,
+   "concept": "cdfe46d4032158e7373b399851c3201e8c99569dff348a90d9c0f9ad923f4412",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "00577278f518c84d3f6e4f0859219f79d66e42b1b4881f7a0ac5d5d3125e46bf"
+    },
+    {
+     "view": "side.png",
+     "sha256": "425583a6215e0c13c16660aac15f019fe6e7f1e938d0ac6cb00b69856d90b478"
+    },
+    {
+     "view": "back.png",
+     "sha256": "6fa17b29ab08393e2d42bd6098db8398deb90a42e07368b7fa68486a6701e457"
+    },
+    {
+     "view": "top.png",
+     "sha256": "4c1a65ad47bf4a4c72c5f3ef893074592ddebb70181c6dcc3864805ae9e53dc9"
+    }
+   ],
+   "raw": "45436892a582e804499bc176be532b279ab25cb97832dad818c39ae734517c9e",
+   "installed": "1ede065953553f2e63a9c455d4b300c3e988affaf6611e97bfe7e0dc428fd452"
+  },
+  "scorpionfish": {
+   "id": "original-29",
+   "task": "01a29ad2-1643-724a-bc2f-10c0653efba3",
+   "operation": "cubi-v2-scorpionfish-1",
+   "credits": 35,
+   "concept": "9624838e2dd0a0312ac0797db427aa18895d457e8f7aa2948ebdb7795f293556",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "823fa7d5b099dfd2e0974537309ec8ae544f96245be295fa37d7b4ca559c0257"
+    },
+    {
+     "view": "side.png",
+     "sha256": "9dc6ced422e8482f95ef804f093e4cb1e95ed58b545167f7e45d28fd5a1add46"
+    },
+    {
+     "view": "back.png",
+     "sha256": "e41e05ba1d1d7718d53f8e248e4456788be4e99aee43577b6f1295f9db6a3bb9"
+    },
+    {
+     "view": "top.png",
+     "sha256": "e80f9217b3ce944dacc7b2d6618623d193668c0ff33f2afe0342abc6f605ac82"
+    }
+   ],
+   "raw": "09a062908de0ef7c0fdd6268d7338e69383a9ff548de5e734460940a774cc30e",
+   "installed": "98ecf1b7b8120bc8ff4b9a62263e2f9adfa54df37a3ed36ced1927fff0549db8"
+  },
+  "scroll-coral": {
+   "id": "original-48",
+   "task": "01a29ad2-265d-745b-8538-f139a11d8848",
+   "operation": "cubi-v2-scroll-coral-1",
+   "credits": 35,
+   "concept": "d02dfa3c6839bf8ffcf9675389f4c05db029657eddb066ea90f50ca8403b2d72",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "96cea3661353d2170a2e392d5a56c35a2e989d79a021aa4c9ff8abda22188f6b"
+    },
+    {
+     "view": "side.png",
+     "sha256": "148232a0b66f4100e6d08ab246c7397c83f763f2cc68454e62c34f84886c3afd"
+    },
+    {
+     "view": "back.png",
+     "sha256": "4328107b4dcdb0949e39b20489b1c387a476c14086f9932e6b378474e9770c9c"
+    },
+    {
+     "view": "top.png",
+     "sha256": "7523dd2c4a99a2a07c5ab18e3311d910b499d4f68bcb595cbc9f9eb6b5894892"
+    }
+   ],
+   "raw": "ab5177620078ded75e9bcbea276f642cd2cf53c6ac0143583b8e473ca29d8b32",
+   "installed": "41a28109030631b81468a1adb8327ce7cc57be53f535e624e2f6a1e38a012801"
+  },
+  "sea-snake": {
+   "id": "original-72",
+   "task": "01a29ad2-c899-7672-8a5a-919783acbc7a",
+   "operation": "cubi-v2-sea-snake-1",
+   "credits": 35,
+   "concept": "7e00049b3c08ace472f9d1208a8bcd6ba2bbce82f8cfa8d2ede5525c8529b481",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "9e91965b5e665769d379ac1479d5789c4dbd0aec5198c19cd3693ed15d445918"
+    },
+    {
+     "view": "side.png",
+     "sha256": "c1ae60f6123e6c0e4d4bcbf65c30e3789128e68a17efdfc1f968c8cdd0c18f7d"
+    },
+    {
+     "view": "back.png",
+     "sha256": "5e0553cab554e23cb768638337b52468ee15cc685dbf143986944f04daacd60b"
+    },
+    {
+     "view": "top.png",
+     "sha256": "a91a6fd1ceef73a5fc82a80615770849259b808b8c1d9192468219bde6d38085"
+    }
+   ],
+   "raw": "a1b2b3f998c845ac62f34db0fac255cc6b489e5224a86e8b81350a3e5a76348c",
+   "installed": "0b82c6cb0cdd70318caff849e3d722deb240f4272044a39719c613908fb78d80"
+  },
+  "sea-whips": {
+   "id": "original-58",
+   "task": "01a29ad3-0e1c-7479-9f2b-2f62fbd18802",
+   "operation": "cubi-v2-sea-whips-1",
+   "credits": 35,
+   "concept": "2f76c747cba084f2a918c4a857bd7da9a152889bd43ac81670be2ec059a49ca3",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "7b222cf6aea516a80f747c461750caa127fd4a48c1ff36cb48effa5c4b356c17"
+    },
+    {
+     "view": "side.png",
+     "sha256": "2efef57234cc129f25de3e5e0fa9b0a62751bda7be3cb77f9d0901c9ecb4b175"
+    },
+    {
+     "view": "back.png",
+     "sha256": "3ce3918fcb2abc8e029133acbf257d402850beb3947503e1119672c947e87640"
+    },
+    {
+     "view": "top.png",
+     "sha256": "a6b64387bf53272656a74cda7cfbb71e112d2cc9dc78c8cf92efde699b6fada3"
+    }
+   ],
+   "raw": "62196ee702cf7eac1f106e060d0a3a90f51e7b9eb8bda6c03c8ab4a56b66f9b8",
+   "installed": "d36e4e9b330017715422d4f35d873469426f0001bb099cde78ba5edf2bf7b62d"
+  },
+  "seahorse": {
+   "id": "original-63",
+   "task": "01a29ad3-203b-72ba-93e7-93e3be83d951",
+   "operation": "cubi-v2-seahorse-1",
+   "credits": 35,
+   "concept": "e7d856450583b9a024980c01510d4a6cb8af69e39003876de50d18378a896fea",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "56d837e0f337edd609d28af16a2709617a721c1db5582e506ac1d2e63153850d"
+    },
+    {
+     "view": "side.png",
+     "sha256": "723360db04a502b668473093496e5846e4a7f270723bd9e4a8bce047834ecf88"
+    },
+    {
+     "view": "back.png",
+     "sha256": "db776da13748e59dda147f8dbebc8878a02a3df2fd8d09ef6a4f5e6bf2cd8bf8"
+    },
+    {
+     "view": "top.png",
+     "sha256": "1a27e98203294efe7df3e7af8af1227eb751161f0751112aaef7f076318f6531"
+    }
+   ],
+   "raw": "a3e3f97a480db58a94ac333627aa50e37584a58b25fc46d90c6a39ceb9830b2a",
+   "installed": "2c05c8ce254c3ad962b43b718fafd2bba7856d6af4a201fa601a4c6fb357e789"
+  },
+  "staghorn-coral": {
+   "id": "original-44",
+   "task": "01a29ac5-d678-73e2-b439-ff6d539a1ff9",
+   "operation": "cubi-v2-staghorn-coral-1",
+   "credits": 35,
+   "concept": "d472bf79c838335c18d1aea1a8e33e6646d107cf751bbf84b562f353fd4260f6",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "359836288f4a46d12e24c2bd512d316079e820e0962bc0b057339cb18c51f22e"
+    },
+    {
+     "view": "side.png",
+     "sha256": "9083171f22d608e9e57f73332df90c8c30354cd19806798bcf6e3892ac5f65ab"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "5ca5a15fef39643e5284ff52fa9d08b7658f37533e25fe472b1dd61f48669359"
+    },
+    {
+     "view": "top.png",
+     "sha256": "a718b739b1265b86a7006030affca91d4d8de52f2f00931e9f5bcc61bdc51a77"
+    }
+   ],
+   "raw": "73a47a9c1cae6cb026febb2a7f4e87d2c418c593230b1a7b95283886bc25d15e",
+   "installed": "66e404e99b22b0cdaa05e997b8020bd2527430c3bea17ec4b78750dc26b2fc06"
+  },
+  "starfish": {
+   "id": "original-68",
+   "task": "01a29ad3-4f1c-76c7-9437-f1b3b0924469",
+   "operation": "cubi-v2-starfish-1",
+   "credits": 35,
+   "concept": "3ca15afb476db2a91049ec2acabe58168753d07628ce8717fbd6f7e3dcd00f68",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "d22487ae6399513c13d503efbf29f2e19e2964eb8e1309601c921c6c95373bc9"
+    },
+    {
+     "view": "side.png",
+     "sha256": "42a87f309e38750f6930c3f7ee353b550fd8e20a1a39c8d0f296437c8d91b216"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "6b4b2a9feeecbe17d76bfbd0a480435a23b5c9b64d9f85c68038f5c88ba85691"
+    },
+    {
+     "view": "top.png",
+     "sha256": "ca7b7fe932d5a72e9fede0e53ce89c0e285243f516ae120132a7e5eca2b1063e"
+    }
+   ],
+   "raw": "47cf23862c65069a9080d55b2e0c37dbaf7fd65b33a3bd0c24920a82fb5f4f62",
+   "installed": "a43b94930fcd8b0dedb7539c7edf6ee81b2fb1c9c2448a3c98c77a9505fc72f1"
+  },
+  "table-coral": {
+   "id": "original-45",
+   "task": "01a29ad3-a4b3-77b9-b3d2-e9bebe628ac4",
+   "operation": "cubi-v2-table-coral-1",
+   "credits": 35,
+   "concept": "f8252aaaa9e9e6c154b8cd52e0e9b19c5f01bf30846d015b1d9bd716e6011ca1",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "ec5db54be50cd49cb9bc9100430e78cfc94fc6ac2831de7670b5b84910c918be"
+    },
+    {
+     "view": "side.png",
+     "sha256": "64d247e5d427f98154a21e6b623f42f50e6ef6abc1d2b1e002a76a59ae93a396"
+    },
+    {
+     "view": "bottom.png",
+     "sha256": "0509e10b93b8f5ec4a26769e2f4b419f68918824dc1deddb13c75e0d94f14739"
+    },
+    {
+     "view": "top.png",
+     "sha256": "9c2735068cb894d508f02e712a48cd25bc8ccc74cefab36b6ac7a47bd56e4776"
+    }
+   ],
+   "raw": "d69b8f1bed90a10a7c0f6a649067483d24a7cd6c069b41b10d89a83713eb978b",
+   "installed": "1db9dcec26ff4159a600edef76787e068abc0185e4fb151caba0767a43aa6969"
+  },
+  "thecacera-pacifica": {
+   "id": "original-65-5",
+   "task": "01a29ad3-d3c9-75ef-a00d-49fea9084207",
+   "operation": "cubi-v2-thecacera-pacifica-1",
+   "credits": 35,
+   "concept": "872d7f05b8543827a2ddffd1a880650b89fd9df0886cdc54d74a7c7b7e38c1f2",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "856b73dd8fa87de14dff35bbba352148f88ea26f205a5df0d5b88eb1f349a123"
+    },
+    {
+     "view": "side.png",
+     "sha256": "b7f478703b2caa3029363bb412e296707e35fcc0bea64a260a51fe93765d819b"
+    },
+    {
+     "view": "back.png",
+     "sha256": "93f1d8da32b7a2036cdf5a9bd9ab228922a3a1694c7136d68952bcb0f2931ee2"
+    },
+    {
+     "view": "top.png",
+     "sha256": "e19c3d4c3199f2b00baba42a5b2e5262c4ec059249d1acad4bbc4ee0470f76c3"
+    }
+   ],
+   "raw": "7587f596bc4a8996f4f2c6375ea3be3334fdd6aedcf84753f605facf63ba5779",
+   "installed": "106548bd48b969fb669d3b761defa861b2b335bab388f225741b4d2c36acea19"
+  },
+  "toadstool-leather-coral": {
+   "id": "original-55",
+   "task": "01a29ad4-2248-730b-a8a3-9e8b8f93c32f",
+   "operation": "cubi-v2-toadstool-leather-coral-1",
+   "credits": 35,
+   "concept": "3571aa52e1fc7ddaf8875c46a710d453376d7f141e51d5c67e7ade563b01d680",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "47b55cb1b78e4b2be0f3346abb3ac726d0cb78fb7f4cd6a11323ea7ee3e716df"
+    },
+    {
+     "view": "side.png",
+     "sha256": "8298b8ea8bf875cb091110589ac0390b07876bae05dc441eb660769b7b6046f0"
+    },
+    {
+     "view": "back.png",
+     "sha256": "8061edc6bc0e7e9630b30d83e38bbaf098c859cd89a2d1c6364897a16d757f88"
+    },
+    {
+     "view": "top.png",
+     "sha256": "06bacfe3fa21a5a5803413d2f19eb6fa98d84b0021a5c27ef420a6eabe6a6821"
+    }
+   ],
+   "raw": "6c304930dc67e947f15098e14e000885aa9e058cba80019ab424d8c1b5d88056",
+   "installed": "303f560f47afbfa632026005d1dfa052c3a125bf079a740cbcc2fb57a9a852f5"
+  },
+  "whale-shark": {
+   "id": "original-74",
+   "task": "01a29ad4-5007-7697-9bc6-55fbdba4deb7",
+   "operation": "cubi-v2-whale-shark-1",
+   "credits": 35,
+   "concept": "1f9d1a8f795c4d61502f58ac1a8b4131c26f7a1504760f19963b71e99f898f4b",
+   "inputs": [
+    {
+     "view": "front.png",
+     "sha256": "f0f1606c25d138d71769e9d54c414f2ec4a1fa54b7969f4a42c4653388894115"
+    },
+    {
+     "view": "side.png",
+     "sha256": "b91a3712d8227c46a10c6b71f105f84b98357c3c4b040ef887fc3d944ad5c682"
+    },
+    {
+     "view": "back.png",
+     "sha256": "051d30fba2cf62edb13378fa4fd3e84334af998b4b7c35519e546b572a96ca28"
+    },
+    {
+     "view": "top.png",
+     "sha256": "f0dc6ff71128104c26bf3af26be0f8f913dae4733509c1f6122ab4ee49a1a93a"
+    }
+   ],
+   "raw": "a1fecef85e7f02adcc72bd4515d6da5efc578bb91dd7d95adb17e3b8a2ef1ad2",
+   "installed": "cc6f77ab8b30ead628ce4b0587ea1ee0298eb26a6545bf406200df501ae5d979"
+  }
+ },
+ "settings": [
+  "--ai-model",
+  "meshy-7.5",
+  "--geometry-resolution",
+  "2k",
+  "--should-texture",
+  "--texture-model",
+  "meshy-7",
+  "--texture-resolution",
+  "4k",
+  "--enable-pbr",
+  "--remove-lighting",
+  "--target-formats",
+  "glb"
+ ],
+ "totalCredits": 1750
+}

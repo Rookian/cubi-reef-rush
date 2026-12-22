@@ -1,0 +1,154 @@
+[
+  {
+    "id": "original-2",
+    "masterBytes": 48411960,
+    "gameBytes": 2097324,
+    "triangles": 36493,
+    "animation": "2a370a0fc3fd6b503fcd81e2c45a95ecb72c55e62047e1a11d3c83862adfd097",
+    "game": "4264ba569fa3e72477f022c1b7f910c2b3f5b3fff134f0e85b3950417a28a3de"
+  },
+  {
+    "id": "original-5",
+    "masterBytes": 22661256,
+    "gameBytes": 1414152,
+    "triangles": 24499,
+    "animation": "33863c5564d7c351179b2f3daadd5223cdce9377fd3c6c94441d308e42cd74dc",
+    "game": "263a22fa568440dbe06a797154f20cd85a3b2695884e847c77b72adac8b7c0bf"
+  },
+  {
+    "id": "original-6",
+    "masterBytes": 28844200,
+    "gameBytes": 1315660,
+    "triangles": 24498,
+    "animation": "84fc03f9e32f3fd3c7cb5115079ca9646023f081da588395414a08c96c525541",
+    "game": "02d8627d65b421a12c533f51aa345add2dc82fdb0fd82c77f05b5c962114d0c9"
+  },
+  {
+    "id": "original-7",
+    "masterBytes": 91535652,
+    "gameBytes": 1989016,
+    "triangles": 24499,
+    "animation": "c55c8c0d4c2b465af10f62b202aaeb8a22da00441fac9d53c1e677ed61075b34",
+    "game": "4f410935412c59becadff1a6e3b0dabad49263ab34cd2e111151824bcdc44654"
+  },
+  {
+    "id": "original-8",
+    "masterBytes": 89271284,
+    "gameBytes": 2013036,
+    "triangles": 28500,
+    "animation": "70e7933ddffbc7c8e215decf3893c31ba36a17d389590022a06703ac2adad378",
+    "game": "f77b3264434baa8a8ed01961841a8bc109e28caa4c4f9ccdc5dbd0d20b5c094f"
+  },
+  {
+    "id": "original-9",
+    "masterBytes": 70143116,
+    "gameBytes": 1551552,
+    "triangles": 24499,
+    "animation": "7e693e851154c59c48cd32e2510028eaf6118e6242ef2b52d498f48ca622214e",
+    "game": "109b044ce5c8403f164586aedf210e220181780cc13e45d3c89412bd71a65593"
+  },
+  {
+    "id": "original-11",
+    "masterBytes": 74305440,
+    "gameBytes": 1854276,
+    "triangles": 28500,
+    "animation": "5304ea662bbcbf9bdd0f96944190b5d4ade12bea9584d64a0ed6f803276539ff",
+    "game": "613c50647b552fe7b609920d370344d01858b2cd289337349c3a66980e376149"
+  },
+  {
+    "id": "original-13",
+    "masterBytes": 67930408,
+    "gameBytes": 2040184,
+    "triangles": 24500,
+    "animation": "5ed83b8f09eb0da38653ea7a765bf310e9d04bfdfffa27fb55d700cd60f6f706",
+    "game": "0bc768693bff58d71aef206c4fab8eea6f2a5311766ee8f3be89e8a80b2e18c5"
+  },
+  {
+    "id": "original-15",
+    "masterBytes": 24057396,
+    "gameBytes": 1165172,
+    "triangles": 20000,
+    "animation": "2fda1dd7695261b53b886e65d9713176f3ee556b254dcfb4cd32dee36f7d212b",
+    "game": "fde5f46a0463bb6055dc5a9c3225ee43cb8e49204550e581d011212d01c4ca0f"
+  },
+  {
+    "id": "original-16",
+    "masterBytes": 72657140,
+    "gameBytes": 1940268,
+    "triangles": 24497,
+    "animation": "6259502427c8dc86cbc41db4403fad71e31150e07e63363e6fab57082703e5e9",
+    "game": "985362a709843712518aca5fb2cc84f19ba379783fef3c044ced82f53845793a"
+  },
+  {
+    "id": "original-17",
+    "masterBytes": 88835024,
+    "gameBytes": 2058532,
+    "triangles": 28499,
+    "animation": "88eaecdf2d27a2289d1693b0cbaaaadfb26924b238e6086fb624ad33c87b1dbb",
+    "game": "92f18ef7501a26d0c6ae8200c9de6ce033751c79b9e84cd6ac5d48fe6e2750ef"
+  },
+  {
+    "id": "original-19",
+    "masterBytes": 83953244,
+    "gameBytes": 2304204,
+    "triangles": 31996,
+    "animation": "20be4f33023ed80bde25a344ceaa69e5357a233e52d65199c04dc2fe2128b226",
+    "game": "efa2fa87e79a73379edd9f4c223b8c5ac52715000823d8a5d97cd4d928a70cfd"
+  },
+  {
+    "id": "original-20",
+    "masterBytes": 72286504,
+    "gameBytes": 2133604,
+    "triangles": 28499,
+    "animation": "e70a7e8bec10eea3848c73030cdb6aa7b1341cf71b5cbbab79dbfafb716c3f61",
+    "game": "11948a5c778619d1054b831e6f72d2d4d8aa947d4128cc77a3108b1d354f7bc6"
+  },
+  {
+    "id": "original-21",
+    "masterBytes": 48058144,
+    "gameBytes": 1786424,
+    "triangles": 24500,
+    "animation": "89d7b52d6be1163e672d2634a87ddaf5f97967a068cd5ec820fb6c9f87a6cc25",
+    "game": "abb5c624ca9bea071b6f948175ac70624d636c90e1515959f764e9af35c7aaee"
+  },
+  {
+    "id": "original-22",
+    "masterBytes": 79351620,
+    "gameBytes": 1895148,
+    "triangles": 28499,
+    "animation": "cea230e47e17bd62275104ab06d609aa69897e682417da0788435f783377ccba",
+    "game": "4b173b35efbbd6281f6b702ab04274dd324c697119ae77de4b6a618613df3500"
+  },
+  {
+    "id": "original-23",
+    "masterBytes": 70743364,
+    "gameBytes": 1786820,
+    "triangles": 24496,
+    "animation": "89ae07d1950ecf1604054d85945b70cdb78eb6509b01d479133c997c6abfe189",
+    "game": "e58f6b01af33905b2d955195ec44abdb1d35a20a5d9d8697e40182a135680a51"
+  },
+  {
+    "id": "original-25",
+    "masterBytes": 81162836,
+    "gameBytes": 1936116,
+    "triangles": 24491,
+    "animation": "8c9be7deea6e552f5011928c961e21c6c59f8922fff9af972fef8a60904dc57a",
+    "game": "0e4a4c16bf2eb9d0d40017bc97a5188705ffae7bb182d2c27616fb41fa5ebfa8"
+  },
+  {
+    "id": "original-26",
+    "masterBytes": 26851352,
+    "gameBytes": 1452996,
+    "triangles": 20000,
+    "animation": "c77a36ce68ea4858861e5301bdbf337121cd0bf142d1f5dd0c5aa40efc27235c",
+    "game": "44920241325cbaa1b43e61f59cbec1840388a6fc9f317863a1ef05ac830acf27"
+  },
+  {
+    "id": "original-27",
+    "masterBytes": 32301788,
+    "gameBytes": 1607332,
+    "triangles": 19998,
+    "animation": "249c64adaa4aee5fcb7a4c9f706853e9f3c5b661ecd2549bfa3d3c393d5c1e53",
+    "game": "e4f0a71fddd1c037216d50720ecda320bffad58c5b35204ca2a164f2ae24e9c1"
+  }
+]

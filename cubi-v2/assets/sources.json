@@ -1,0 +1,17 @@
+{
+ "53b6b3de1fee2c9a2e8e5cc38b00f90eecaa2b9ed57b0b11b224bb4baeb95be8": {
+  "source": "95d51cb5cda5c4e40b68e8b1b4ac92fad73af6e53056de51d61877783be4a840",
+  "file": "clownfish/game.glb",
+  "reason": "Checked 22 December 2026: every point, the motion and the paint match this animation"
+ },
+ "aa37030fb4b8a95f63b66dd913657eff16f6343003318bb7c0b03fac66666c84": {
+  "source": "58baa6e30177ac9a90ad957f6529efbf7914c8c1ca8abb78708b6e5a935e6331",
+  "file": "cubi/game.glb",
+  "reason": "Imported together. The body was smoothed on purpose for the game, approved by the owner"
+ },
+ "58baa6e30177ac9a90ad957f6529efbf7914c8c1ca8abb78708b6e5a935e6331": {
+  "source": "096f35b3dbf85089b0cdb92b19371672f78befe48cedffb0100d12401431904d",
+  "file": "cubi/swim.glb",
+  "reason": "Imported together. The animation has its own materials, approved by the owner"
+ }
+}

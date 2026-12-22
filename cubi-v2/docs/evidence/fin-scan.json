@@ -1,0 +1,2117 @@
+{
+  "refs": {
+    "art/original-11-swim.glb": "5304ea662bbcbf9bdd0f96944190b5d4ade12bea9584d64a0ed6f803276539ff",
+    "art/original-11-studio.glb": "956f600c0750eef4cdfcca7ceadf387fd55cf6d3cad1f5ca11cccd4a4316d5ed",
+    "art/original-22-swim.glb": "cea230e47e17bd62275104ab06d609aa69897e682417da0788435f783377ccba",
+    "art/original-22-studio.glb": "6f81c7bd9f8255d1ec328e9792210922094deecda76f33db7e5c013918adaafc"
+  },
+  "rows": [
+    {
+      "id": "original-2",
+      "game": "4264ba569fa3e72477f022c1b7f910c2b3f5b3fff134f0e85b3950417a28a3de",
+      "flaggedViewFrames": 497,
+      "worstDetached": 6,
+      "stats": {
+        "combined-0": {
+          "frames": 99,
+          "worst": 1,
+          "detached": 5,
+          "clipped": 0,
+          "frame": 94
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 99,
+          "worst": 1,
+          "detached": 5,
+          "clipped": 0,
+          "frame": 94
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 89,
+          "worst": 0,
+          "detached": 6,
+          "clipped": 0
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 89,
+          "worst": 0,
+          "detached": 6,
+          "clipped": 0
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 30,
+          "worst": 0,
+          "detached": 3,
+          "clipped": 0
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 30,
+          "worst": 0,
+          "detached": 3,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 61,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 103
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-5",
+      "game": "263a22fa568440dbe06a797154f20cd85a3b2695884e847c77b72adac8b7c0bf",
+      "flaggedViewFrames": 585,
+      "worstDetached": 2,
+      "stats": {
+        "combined-0": {
+          "frames": 97,
+          "worst": 6,
+          "detached": 2,
+          "clipped": 0,
+          "frame": 122
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 92,
+          "worst": 6,
+          "detached": 2,
+          "clipped": 0,
+          "frame": 122
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 198,
+          "worst": 4,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 62
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 198,
+          "worst": 4,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 62
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-6",
+      "game": "02d8627d65b421a12c533f51aa345add2dc82fdb0fd82c77f05b5c962114d0c9",
+      "flaggedViewFrames": 72,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 3,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 96
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 3,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 96
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 44,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 3
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 21,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 0
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 89
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-7",
+      "game": "4f410935412c59becadff1a6e3b0dabad49263ab34cd2e111151824bcdc44654",
+      "flaggedViewFrames": 638,
+      "worstDetached": 1,
+      "stats": {
+        "combined-0": {
+          "frames": 62,
+          "worst": 2,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 15
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 61,
+          "worst": 2,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 99
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 237,
+          "worst": 9,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 122
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 227,
+          "worst": 18,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 210
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 21,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 19
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 28,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 17
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-3": {
+          "frames": 2,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 138
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-8",
+      "game": "f77b3264434baa8a8ed01961841a8bc109e28caa4c4f9ccdc5dbd0d20b5c094f",
+      "flaggedViewFrames": 1509,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 188,
+          "worst": 8,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 171
+        },
+        "overlay-0": {
+          "frames": 224,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 70
+        },
+        "combined-1": {
+          "frames": 196,
+          "worst": 7,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 46
+        },
+        "overlay-1": {
+          "frames": 237,
+          "worst": 6,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 76
+        },
+        "combined-2": {
+          "frames": 235,
+          "worst": 10,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 9
+        },
+        "overlay-2": {
+          "frames": 54,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 92
+        },
+        "combined-3": {
+          "frames": 94,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 163
+        },
+        "overlay-3": {
+          "frames": 25,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 163
+        },
+        "combined-4": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 86
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 2,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 86
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 181,
+          "worst": 12,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 9
+        },
+        "isolated-3": {
+          "frames": 72,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 6
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-9",
+      "game": "109b044ce5c8403f164586aedf210e220181780cc13e45d3c89412bd71a65593",
+      "flaggedViewFrames": 557,
+      "worstDetached": 2,
+      "stats": {
+        "combined-0": {
+          "frames": 13,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 142
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 19,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 24
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 190,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 133
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 75,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 59
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 36,
+          "worst": 2,
+          "detached": 2,
+          "clipped": 0,
+          "frame": 203
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 27,
+          "worst": 0,
+          "detached": 2,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 189,
+          "worst": 12,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 106
+        },
+        "isolated-3": {
+          "frames": 8,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 4
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-11",
+      "game": "613c50647b552fe7b609920d370344d01858b2cd289337349c3a66980e376149",
+      "flaggedViewFrames": 1162,
+      "worstDetached": 73,
+      "stats": {
+        "combined-0": {
+          "frames": 127,
+          "worst": 8,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 9
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 205,
+          "worst": 8,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 50
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 242,
+          "worst": 10,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 130
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 198,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 44
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 145,
+          "worst": 6,
+          "detached": 73,
+          "clipped": 0,
+          "frame": 92
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 39,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 36
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 136,
+          "worst": 13,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 210
+        },
+        "isolated-3": {
+          "frames": 70,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 98
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-13",
+      "game": "0bc768693bff58d71aef206c4fab8eea6f2a5311766ee8f3be89e8a80b2e18c5",
+      "flaggedViewFrames": 230,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 73,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 11
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 73,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 231
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 26,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 16
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 26,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 16
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 8,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 2
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 8,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 2
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 16,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 1
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-15",
+      "game": "fde5f46a0463bb6055dc5a9c3225ee43cb8e49204550e581d011212d01c4ca0f",
+      "flaggedViewFrames": 0,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-16",
+      "game": "985362a709843712518aca5fb2cc84f19ba379783fef3c044ced82f53845793a",
+      "flaggedViewFrames": 326,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 20,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 116
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 22,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 124
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 187,
+          "worst": 7,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 12
+        },
+        "overlay-2": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 81
+        },
+        "combined-3": {
+          "frames": 42,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 134
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 16,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 0
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 36,
+          "worst": 11,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 50
+        },
+        "isolated-3": {
+          "frames": 2,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 74
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-17",
+      "game": "92f18ef7501a26d0c6ae8200c9de6ce033751c79b9e84cd6ac5d48fe6e2750ef",
+      "flaggedViewFrames": 635,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 25,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 133
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 31,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 148
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 242,
+          "worst": 17,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 24
+        },
+        "overlay-2": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 86
+        },
+        "combined-3": {
+          "frames": 179,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 224
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-4": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 100
+        },
+        "combined-5": {
+          "frames": 7,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 103
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 97,
+          "worst": 14,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 57
+        },
+        "isolated-3": {
+          "frames": 51,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 79
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 98
+        }
+      }
+    },
+    {
+      "id": "original-19",
+      "game": "efa2fa87e79a73379edd9f4c223b8c5ac52715000823d8a5d97cd4d928a70cfd",
+      "flaggedViewFrames": 179,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 72,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 15
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 63,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 32
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 8,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 78
+        },
+        "isolated-1": {
+          "frames": 7,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 15
+        },
+        "isolated-2": {
+          "frames": 27,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 97
+        },
+        "isolated-3": {
+          "frames": 2,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 61
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-20",
+      "game": "11948a5c778619d1054b831e6f72d2d4d8aa947d4128cc77a3108b1d354f7bc6",
+      "flaggedViewFrames": 693,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 89,
+          "worst": 9,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 33
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 90,
+          "worst": 10,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 208
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 242,
+          "worst": 17,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 65
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 215,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 57
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 2,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 186
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 19
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 31,
+          "worst": 14,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 9
+        },
+        "isolated-3": {
+          "frames": 22,
+          "worst": 5,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 12
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 133
+        }
+      }
+    },
+    {
+      "id": "original-21",
+      "game": "abb5c624ca9bea071b6f948175ac70624d636c90e1515959f764e9af35c7aaee",
+      "flaggedViewFrames": 440,
+      "worstDetached": 37,
+      "stats": {
+        "combined-0": {
+          "frames": 57,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 224
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 78,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 196
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 198,
+          "worst": 6,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 96
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 72,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 18
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 20,
+          "worst": 2,
+          "detached": 37,
+          "clipped": 0,
+          "frame": 43
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 8,
+          "worst": 0,
+          "detached": 37,
+          "clipped": 0
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 7,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 22
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-22",
+      "game": "4b173b35efbbd6281f6b702ab04274dd324c697119ae77de4b6a618613df3500",
+      "flaggedViewFrames": 989,
+      "worstDetached": 399,
+      "stats": {
+        "combined-0": {
+          "frames": 140,
+          "worst": 13,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 160
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 156,
+          "worst": 12,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 223
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 242,
+          "worst": 16,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 119
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 109,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 77
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 171,
+          "worst": 9,
+          "detached": 399,
+          "clipped": 0,
+          "frame": 7
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 105,
+          "worst": 9,
+          "detached": 220,
+          "clipped": 0,
+          "frame": 133
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 48,
+          "worst": 7,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 81
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 18,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 138
+        }
+      }
+    },
+    {
+      "id": "original-23",
+      "game": "e58f6b01af33905b2d955195ec44abdb1d35a20a5d9d8697e40182a135680a51",
+      "flaggedViewFrames": 965,
+      "worstDetached": 10,
+      "stats": {
+        "combined-0": {
+          "frames": 236,
+          "worst": 6,
+          "detached": 7,
+          "clipped": 0,
+          "frame": 19
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 234,
+          "worst": 7,
+          "detached": 7,
+          "clipped": 0,
+          "frame": 140
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 154,
+          "worst": 5,
+          "detached": 8,
+          "clipped": 0,
+          "frame": 147
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 78,
+          "worst": 1,
+          "detached": 8,
+          "clipped": 0,
+          "frame": 7
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 129,
+          "worst": 1,
+          "detached": 10,
+          "clipped": 0,
+          "frame": 58
+        },
+        "overlay-4": {
+          "frames": 1,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 63
+        },
+        "combined-5": {
+          "frames": 127,
+          "worst": 1,
+          "detached": 10,
+          "clipped": 0,
+          "frame": 96
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-3": {
+          "frames": 6,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 22
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-25",
+      "game": "0e4a4c16bf2eb9d0d40017bc97a5188705ffae7bb182d2c27616fb41fa5ebfa8",
+      "flaggedViewFrames": 742,
+      "worstDetached": 1,
+      "stats": {
+        "combined-0": {
+          "frames": 181,
+          "worst": 6,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 99
+        },
+        "overlay-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 141,
+          "worst": 19,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 141
+        },
+        "overlay-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 209,
+          "worst": 4,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 187
+        },
+        "overlay-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 92,
+          "worst": 2,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 49
+        },
+        "overlay-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 33,
+          "worst": 2,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 101
+        },
+        "overlay-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 21,
+          "worst": 1,
+          "detached": 1,
+          "clipped": 0,
+          "frame": 36
+        },
+        "overlay-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-2": {
+          "frames": 65,
+          "worst": 3,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 101
+        },
+        "isolated-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "isolated-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-26",
+      "game": "44920241325cbaa1b43e61f59cbec1840388a6fc9f317863a1ef05ac830acf27",
+      "flaggedViewFrames": 0,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-1": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-2": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-3": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    },
+    {
+      "id": "original-27",
+      "game": "e4f0a71fddd1c037216d50720ecda320bffad58c5b35204ca2a164f2ae24e9c1",
+      "flaggedViewFrames": 466,
+      "worstDetached": 0,
+      "stats": {
+        "combined-0": {
+          "frames": 229,
+          "worst": 13,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 90
+        },
+        "combined-1": {
+          "frames": 229,
+          "worst": 13,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 90
+        },
+        "combined-2": {
+          "frames": 4,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 66
+        },
+        "combined-3": {
+          "frames": 4,
+          "worst": 1,
+          "detached": 0,
+          "clipped": 0,
+          "frame": 66
+        },
+        "combined-4": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        },
+        "combined-5": {
+          "frames": 0,
+          "worst": 0,
+          "detached": 0,
+          "clipped": 0
+        }
+      }
+    }
+  ]
+}
