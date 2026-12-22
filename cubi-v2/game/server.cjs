@@ -1,9 +1,10 @@
 // Local server for the playable test stretch. Usage from cubi-v2: npm run game, then http://127.0.0.1:4181/
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),root=path.resolve(__dirname,'..')
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.glb':'model/gltf-binary'}
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.glb':'model/gltf-binary','.webp':'image/webp'}
 const bundle=()=>require('esbuild').buildSync({entryPoints:[path.join(__dirname,'src/main.js')],bundle:true,write:false,minify:true,format:'esm',target:'es2022'}).outputFiles[0].contents
 function find(url){
  if(url==='/')return path.join(__dirname,'index.html')
+ if(url==='/cubi.webp')return path.join(__dirname,'cubi.webp')
  let m=url.match(/^\/animals\/([\w-]+)\.glb$/);if(m)return path.join(root,'assets/characters',m[1],'game.glb')
  m=url.match(/^\/models\/([\w-]+)\.glb$/);return m?path.join(__dirname,'models',m[1]+'.glb'):null
 }

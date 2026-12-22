@@ -1,5 +1,6 @@
 // Hundreds of reef fish. Each species is drawn in one go; the graphics card moves the joints.
 // The movement comes unchanged from the reviewed animation, stored as a small table of joint positions.
+import {light} from './device.js'
 import * as T from 'three'
 import {load} from './reef.js'
 import {clamp,lerp,random} from './noise.js'
@@ -20,7 +21,7 @@ function table({scene,animations}){
 }
 // Distance at which the light copy takes over, the same for every size: deep in the haze. Nearer, the dotted blend
 // would glitter on a moving fish.
-const FAR=[54,140]
+const FAR=[light?20:54,140]
 async function species(scene,slug,count){
  const files=await Promise.all(['mid','far'].map(l=>load('models/'+slug+'-'+l+'.glb'))),{t,frames}=table(files[0]),box=new T.Box3(),uniforms={moves:{value:t},frames:{value:frames}}
  files[0].scene.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox)}});const span=box.max.z-box.min.z
@@ -74,8 +75,8 @@ const TEAMS=[['coral-grouper','moray-eel',1,'over'],['coral-grouper','octopus',1
 const CUSTOMERS=new Set(BONDS.filter(k=>k[0]==='cleaner-wrasse'&&k[1]==='clean').map(k=>k[2]))
 // Place along the course for a share q from 0 to 1: favorite parts get more of the groups.
 const ENDS=[...PARTS.map(p=>max(4,p[0])),LENGTH+25],along=(slug,q)=>{const w=LIFE[slug].where.map((v,i)=>v*(ENDS[i+1]-ENDS[i]));let r=q*w.reduce((a,b)=>a+b,0);for(let i=0;i<4;i++){if(r<=w[i]&&w[i])return ENDS[i]+(ENDS[i+1]-ENDS[i])*r/w[i];r-=w[i]}return ENDS[4]}
-export async function createShoals(scene,world,space,reef,animals,caught,anemones,progress){
- const rnd=random(77),groups=[],names=Object.keys(HABITS),tri=()=>rnd()+rnd()-1;let done=0
+export async function createShoals(scene,world,space,reef,animals,caught,anemones){
+ const rnd=random(77),groups=[],names=Object.keys(HABITS),tri=()=>rnd()+rnd()-1
  for(const slug of names){const l=HABITS[slug]
    for(let g=0;g<l.groups;g++){const s=along(slug,(g+.15+.7*rnd())/l.groups),c=world.canyon(s),d=world.drop(s),side=d>.5?(rnd()<.45?-1:1):rnd()<.5?-1:1,u=side*lerp(lerp(2.6,5.2,rnd()),lerp(2.2,3,rnd()),max(c,side<0?d:0))+(d>.5&&side>0?2.5*rnd():0);groups.push({slug,l,s,u,h:l.high?lerp(...l.high,rnd()):4})}}
  for(const a of anemones)groups.push({slug:'pink-skunk-clownfish',l:HABITS['pink-skunk-clownfish'],s:a.s,u:a.u,h:0,low:1.15})
@@ -90,7 +91,7 @@ export async function createShoals(scene,world,space,reef,animals,caught,anemone
    for(const p of reef.colonies){const i=home.indexOf(p.kind);if(i<0||p.size<.6||taken.has(p))continue;const s=-p.at.z,u=p.at.x-middle(s);if(abs(s-g.s)>15||abs(u)<1.7||abs(u)>6.2)continue;const v=min(p.size,2)-.35*i-.05*abs(s-g.s)-.12*abs(u);if(v>top){top=v;best=p}}
    if(best){taken.add(best);g.s=-best.at.z;g.u=best.at.x-middle(g.s);const y=best.at.y-base(g.s)+up.set(0,.5*best.size,0).applyQuaternion(best.q).y;g.h=clamp(y+.75+g.l.spread[1]*.6,g.l.high[0],g.l.high[1]+1.2);g.home=best.kind}}
  const fish=[];for(const g of groups){g.q=rnd()*40;if(g.with)g.q=0;g.list=Array.from({length:g.l.n},()=>({off:new T.Vector3(tri()*g.l.spread[0],tri()*g.l.spread[1],tri()*g.l.spread[2]),p:new T.Vector3(),v:new T.Vector3(),turn:new T.Quaternion(),live:false,q:rnd()*60,size:LIFE[g.slug].size*(.66+.52*rnd()**.75),beat:rnd()*100,tone:lerp(.86,1.1,rnd()),pace:lerp(.85,1.2,rnd()),fear:0,hop:new T.Vector3(),rest:rnd()*5,go:0,roll:0,wall:new T.Vector3(),tick:Math.floor(rnd()*3)}));g.list.forEach((x,i)=>{x.part=i%3;if(x.q*7%1<.16)x.off.multiplyScalar(1.6)});fish.push(...g.list)}
- const drawn=Object.fromEntries(await Promise.all(names.map(async n=>{const total=groups.filter(g=>g.slug===n).reduce((s,g)=>s+g.l.n,0),k=await species(scene,n,max(1,total));progress(++done/names.length);return [n,k]})))
+ const drawn=Object.fromEntries(await Promise.all(names.map(async n=>{const total=groups.filter(g=>g.slug===n).reduce((s,g)=>s+g.l.n,0),k=await species(scene,n,max(1,total));return [n,k]})))
  const c=new T.Vector3(),move=new T.Vector3(),want=new T.Vector3(),away=new T.Vector3(),ahead=new T.Vector3(),look=new T.Object3D(),m=new T.Matrix4(),one=new T.Vector3(),f=new T.Vector3()
  const next=new T.Vector3(),flee=new T.Vector3(),drift=new T.Vector3(),way=new T.Vector3()
  // The loop of a roaming school: along the reef on one side, back on the other. o gets the place, way the direction.

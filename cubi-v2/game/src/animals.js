@@ -26,10 +26,10 @@ export async function animal(scene,slug,length,{pace=1,shadow=true,wide=false}={
 }
 const NAMES={'titan-triggerfish':'A titan triggerfish','blacktip-reef-shark':'A blacktip shark'}
 
-export async function createAnimals(scene,space,progress){
- const cast=[],all=[],jobs=[],hazards=[],deep=[],hunters=[],threats=[],raiders=[],hosts={};let done=0,want=0
+export async function createAnimals(scene,space){
+ const cast=[],all=[],jobs=[],hazards=[],deep=[],hunters=[],threats=[],raiders=[],hosts={};
  // The first number of every animal below is its share of the species' size in reference/life.js.
- const put=(slug,length,options,setup)=>{want++;jobs.push(animal(scene,slug,length,options).then(a=>{progress(++done/want);hosts[slug]??=a;all.push(a);setup(a)}))},add=(slug,k,options,setup)=>put(slug,k*LIFE[slug].size,options,setup)
+ const put=(slug,length,options,setup)=>{jobs.push(animal(scene,slug,length,options).then(a=>{hosts[slug]??=a;all.push(a);setup(a)}))},add=(slug,k,options,setup)=>put(slug,k*LIFE[slug].size,options,setup)
  const near=(P,s,back=13,front=84)=>P.s>s-front&&P.s<s+back,d=new T.Vector3(),e=new T.Vector3(),n=new T.Vector3(),was=new T.Vector3()
  const state={friend:false,ride:0,sent:0,escaped:0},AFTER=new Set(['warn','stalk','charge','search'])
  // A solid body that others swim around. scare: how far small fish keep away.

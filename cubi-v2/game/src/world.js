@@ -1,5 +1,6 @@
 // Seabed, rocks and the course of the test stretch: sunny garden, canyon, drop-off.
 // s is the distance along the course (the world runs toward -z), u the sideways distance from its middle.
+import {light} from './device.js'
 import * as T from 'three'
 import {clamp,lerp,smooth,random,noise,fbm,ridge} from './noise.js'
 import {withSea} from './water.js'
@@ -128,7 +129,7 @@ export function createWorld(scene){
    const m=new T.Mesh(g,mat);m.receiveShadow=true;group.add(m)
  }
  // Boulders: rounded lumps with ledges, holes and cracks.
- const shapes=[1,2,3,4].map(seed=>{const g=new T.IcosahedronGeometry(1,22);g.deleteAttribute('uv');g.deleteAttribute('normal');const p=g.attributes.position
+ const shapes=[1,2,3,4].map(seed=>{const g=new T.IcosahedronGeometry(1,light?9:22);g.deleteAttribute('uv');g.deleteAttribute('normal');const p=g.attributes.position
    for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const o=seed*13,r=.66+.62*fbm(x*1.15+o,y*1.15+o,z*1.15,3)+.24*(ridge(x*2.1+o,y*2.1,z*2.1+o,3)-.5)-.17*smooth(.62,.78,noise(x*3.1+o,y*3.1,z*3.1))+.05*(fbm(x*9,y*9,z*9+o,2)-.5);p.setXYZ(i,x*r,(y<0?.8:1)*y*r,z*r)}
    return welded(g)})
  const rnd=random(11),lists=shapes.map(()=>[]),solids=[],q=new T.Quaternion(),e=new T.Euler()

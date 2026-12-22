@@ -130,3 +130,13 @@ Requested by the owner on 22 December 2026. Every push to `main` publishes the g
 - The large working models (7 GB: `studio.glb`, `swim.glb`), `archive/`, `work/` and `.history/` are not in the repository. They exist only on the owner's computer.
 - Guests read only. The owner logs in with a personal GitHub key (this repository, Contents read and write); GitHub checks it on every save. Online, only concept and optimization can be approved, because only those files are shown there.
 - Online reviews are saved on the branch `reviews`. `node tools/reviews.cjs` brings them into the local ledger. Run it before checking comments. Species changed in both places are reported and left alone.
+
+## Loading screen, closer camera and phones, 22 December 2026
+
+Requested by the owner after playing on a Galaxy S26 Ultra (20 to 40 fps, hard to steer).
+
+- Loading screen: swimming Cubi (`game/cubi.webp`, made by `node game/build-loading.cjs` from the approved game model) and the time left (`game/src/wait.js`), measured from the download speed and from how long this computer took last time.
+- `game/src/prepare.js` builds all graphics programs side by side. Before, the page froze for about 24 seconds after the download; loading on the owner's computer went from 29 to about 15 seconds.
+- Camera about half as far behind Cubi as before, on all devices.
+- Phones (`game/src/device.js`, `?light` and `?full` force it): simpler copies nearer by, a smaller shadow picture drawn every second frame. About 9 instead of 25 million triangles per frame. Not measured on a real phone yet.
+- Touch: slide anywhere, Cubi follows the movement of the first finger. Other fingers only press buttons. The F button sits at the lower left, Toxin is larger.

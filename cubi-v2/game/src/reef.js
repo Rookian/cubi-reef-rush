@@ -7,13 +7,15 @@ import {blend,shows} from './blend.js'
 import {pearls} from './pearls.js'
 import {ground,middle,base,atHome,zone,LENGTH} from './world.js'
 import {grove,thickets} from './hideouts.js'
+import {received} from './wait.js'
+import {light} from './device.js'
 import {LIFE} from '../../reference/life.js'
 import {LOOKS,FINISH} from '../../reference/looks.js'
 
 const loader=new GLTFLoader()
-export const load=url=>loader.loadAsync(url)
+export const load=url=>loader.loadAsync(url,e=>received(url,e.loaded))
 // Distance, for a colony one unit wide, at which the next simpler level takes over. The last three lie in the haze.
-const LEVELS=[7.5,17,38,84]
+const LEVELS=light?[3.6,8.5,19,60]:[7.5,17,38,84]
 // Small colonies change to simpler levels sooner, down to this size. They still stay in sight as far as larger ones.
 const FINE=.2
 // size: width in the world, small to large. sway: how far the current bends it. sat: strength of the painted color.
@@ -54,7 +56,7 @@ async function levels(slug,k){
    parts.push({g,m,shade})});return parts})
 }
 
-export async function createReef(scene,world,progress){
+export async function createReef(scene,world){
  const rnd=random(5),names=Object.keys(KINDS),places=Object.fromEntries(names.map(n=>[n,[]])),taken=new Map(),up=new T.Vector3(0,1,0)
  const key=(x,z)=>Math.floor(x/2)*4096+Math.floor(z/2)
  // Same kinds may grow into each other, strangers keep a little distance.
@@ -100,22 +102,24 @@ export async function createReef(scene,world,progress){
  }
 
  grove(p=>places['bubble-tip-anemone'].push(p))
- let done=0;const kinds=await Promise.all(names.map(async name=>{const k=KINDS[name],parts=await levels(name,k),box=new T.Box3();for(const {g} of parts[0].slice(0,1))box.setFromBufferAttribute(g.attributes.position);const w=Math.max(box.max.x-box.min.x,box.max.z-box.min.z),cx=(box.max.x+box.min.x)/2,cz=(box.max.z+box.min.z)/2
+ const kinds=await Promise.all(names.map(async name=>{const k=KINDS[name],parts=await levels(name,k),box=new T.Box3();for(const {g} of parts[0].slice(0,1))box.setFromBufferAttribute(g.attributes.position);const w=Math.max(box.max.x-box.min.x,box.max.z-box.min.z),cx=(box.max.x+box.min.x)/2,cz=(box.max.z+box.min.z)/2
    for(const l of parts)for(const {g} of l){g.translate(-cx,-box.min.y,-cz);g.scale(1/w,1/w,1/w)}
    for(const p of places[name])p.live=name==='giant-clam'&&Math.abs(p.at.x-middle(-p.at.z))<6.5
    const list=places[name].filter(p=>!p.live),meshes=parts.map((l,level)=>l.map(({g,m,shade})=>{const max=Math.max(1,Math.min(list.length,[160,900,2400,9999][level])),mesh=new T.InstancedMesh(g,m,max),form=new T.InstancedBufferAttribute(new Float32Array(3*max),3),shape=new T.InstancedBufferAttribute(new Float32Array(4*max),4);form.setUsage(T.DynamicDrawUsage);shape.setUsage(T.DynamicDrawUsage);g.setAttribute('form',form);g.setAttribute('shape',shape);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.count=0;scene.add(mesh);return {mesh,form,shape,max}}))
  // Simple copies cast the shadows of all levels, for small colonies the simplest one. It is counted only while the shadow picture is drawn.
    const casters=[parts[2],parts[3]].map(l=>({n:0,list:l.map(({g,m,shade})=>{const max=Math.max(1,Math.min(list.length,3000)),c=new T.BufferGeometry();c.setIndex(g.index);for(const a of ['position','normal'])c.setAttribute(a,g.attributes[a]);const mesh=new T.InstancedMesh(c,m,max),form=new T.InstancedBufferAttribute(new Float32Array(3*max),3),shape=new T.InstancedBufferAttribute(new Float32Array(4*max),4);c.setAttribute('form',form);c.setAttribute('shape',shape);if(g.attributes.color)c.setAttribute('color',g.attributes.color);mesh.frustumCulled=false;mesh.castShadow=true;mesh.customDepthMaterial=shade;mesh.userData.full=0;mesh.onBeforeShadow=()=>{mesh.count=mesh.userData.full};mesh.onBeforeRender=()=>{mesh.count=0};scene.add(mesh);return {mesh,form,shape,max}})}))
-   for(const p of list)p.reach=84*clamp(p.size,.45,1.7)*1.25,p.m=new T.Matrix4().compose(p.at,p.q,new T.Vector3(p.size,p.size*(p.tall||1),p.size))
-   progress(++done/names.length);return {name,list,meshes,casters}}))
+   for(const p of list)p.reach=LEVELS[3]*clamp(p.size,.45,1.7)*1.25,p.m=new T.Matrix4().compose(p.at,p.q,new T.Vector3(p.size,p.size*(p.tall||1),p.size))
+   return {name,list,meshes,casters}}))
  // Sort colonies into four levels by how large they appear.
  let lost=0
  function sort(camera){
    const c=camera.position,f=new T.Vector3();camera.getWorldDirection(f)
+   // How far to the side the picture reaches, corner to corner, with room for a turn until the next sorting.
+   const tall=Math.tan(camera.fov*Math.PI/360),cone=Math.max(.3,1/Math.hypot(1,tall,tall*camera.aspect)-.14)
    for(const k of kinds){const n=[0,0,0,0];for(const q of k.casters)q.n=0;for(const p of k.list){const dx=p.at.x-c.x,dy=p.at.y-c.y,dz=p.at.z-c.z,l=Math.hypot(dx,dy,dz);const ahead=dx*f.x+dy*f.y+dz*f.z;if(l>Math.min(p.reach,82)||ahead<-14)continue
        const e=l/clamp(p.size,FINE,1.7),end=l/clamp(p.size,.45,1.7),c2=k.casters[p.size<.9?1:0];if(end<LEVELS[2]*1.1&&c2.n<c2.list[0].max){for(const {mesh,form,shape} of c2.list){mesh.setMatrixAt(c2.n,p.m);form.setXYZ(c2.n,...p.form);shape.setXYZW(c2.n,...p.shape)}c2.n++}
        // Outside the picture only the shadow counts.
-       if(ahead<l*.3-p.size*1.3)continue
+       if(ahead<l*cone-p.size*1.3)continue
        for(let level=0;level<4;level++){if(level>2?!(shows(e,LEVELS[2],1e9)&&shows(end,0,LEVELS[3])):!shows(e,level?LEVELS[level-1]:0,LEVELS[level]))continue;const i=n[level];if(i>=k.meshes[level][0].max){lost++;continue}n[level]++
        for(const {mesh,form,shape} of k.meshes[level]){mesh.setMatrixAt(i,p.m);form.setXYZ(i,...p.form);shape.setXYZW(i,...p.shape)}}}
      for(const {list,n:shades} of k.casters)for(const {mesh,form,shape} of list){mesh.userData.full=shades;mesh.visible=shades>0;for(const [a,w] of [[mesh.instanceMatrix,16],[form,3],[shape,4]]){a.clearUpdateRanges();a.addUpdateRange(0,Math.max(1,shades)*w);a.needsUpdate=true}}
