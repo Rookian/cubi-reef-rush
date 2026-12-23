@@ -14,7 +14,10 @@ import {lit} from './neon.js'
 import {createSpace} from './space.js'
 import {prepare} from './prepare.js'
 import {createWait} from './wait.js'
+import {createRest} from './fins.js'
 import {touch,light} from './device.js'
+import {createTurn} from './turn.js'
+import {crisp} from './crisp.js'
 import {createShoals} from './shoals.js'
 import {animal,createAnimals,place} from './animals.js'
 import {createSettlers} from './settlers.js'
@@ -33,10 +36,16 @@ Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:
 const sunX=new T.Vector3(0,1,0).cross(sea.seaSun.value).normalize(),sunY=sea.seaSun.value.clone().cross(sunX)
 const water=createWater(renderer,scene),currents=createCurrents(scene)
 const target=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:light?2:4}),composer=new EffectComposer(renderer,target),bloom=new UnrealBloomPass(new T.Vector2(4,4),.20,.55,.92)
-lit(bloom);composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom);composer.addPass(new OutputPass())
+lit(bloom);composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom);const output=new OutputPass();if(light)crisp(output,.17);composer.addPass(output)
 
-let sharp=1;const cap=min(devicePixelRatio||1,1.5)
-function resize(){const w=innerWidth,h=innerHeight,r=cap*sharp;camera.aspect=w/h;camera.fov=w<h?72:58;camera.updateProjectionMatrix();renderer.setPixelRatio(r);renderer.setSize(w,h);composer.setPixelRatio(r);composer.setSize(w,h);bloom.setSize(w*r/2,h*r/2)}
+// Sharpness: how many pixels are drawn for each pixel of the page, in both directions. Phones have very fine screens held close to
+// the eye: below 1.4 the picture looks coarse there. They begin with 2. After a swim with speed to spare the next one is
+// sharper, up to 2.75. A phone that was too slow at some sharpness stays below it. Both are remembered.
+const FINEST=min(devicePixelRatio||1,light?2.75:1.5),COARSEST=min(FINEST,light?1.4:.9),STEP=.3,SLOT='reef-sharp',swam={n:0,sum:0}
+let known={at:light?2:1.5,limit:9};if(light)try{known={...known,...JSON.parse(localStorage.getItem(SLOT))}}catch{}
+let soften=false,sharp=clamp(+known.at||2,COARSEST,FINEST)
+function sharpen(to,limit=known.limit){sharp=clamp(to,COARSEST,FINEST);known={at:sharp,limit};if(light)try{localStorage.setItem(SLOT,JSON.stringify(known))}catch{};soften=true}
+function resize(){const w=innerWidth,h=innerHeight,r=sharp;camera.aspect=w/h;camera.fov=w<h?72:58;camera.updateProjectionMatrix();renderer.setPixelRatio(r);renderer.setSize(w,h);composer.setPixelRatio(r);composer.setSize(w,h);bloom.setSize(w*r/2,h*r/2)}
 addEventListener('resize',resize);resize()
 
 // ---- pearls
@@ -104,7 +113,7 @@ function bite(from){const lost=min(P.count,5);P.count-=lost;P.shock=1.9;$('count
 function collect(p){p.got=true;P.count++;$('count').textContent=P.count;if(rowT<0)row=0;rowT=1.2;hear('pearl',null,{row:row++});place(p.u,p.s,p.h,tmp);halo.burst(tmp)}
 function toxin(){if(mode!=='swim'||P.dose<1&&!P.spare)return;if(P.dose>=1)P.dose=0;else P.spare=0;cloud.release(P.at);const n=animals.toxin(P.at,5);hear('toxin');if(n){const back=animals.hunted(P);if(!back)hear('driven');say(back?'It backs off, but it will come back. Hide!':'Driven off!')}}
 function say(text,time=2.6){if(touch)text=text.replace(/\bpress F\b/i,m=>m[0]==='P'?'Tap the button':'tap the button').replace(/\bF\b/,'the button');$('say').textContent=text;$('say').classList.add('on');sayT=time}
-function start(){if(!document.body.dataset.mode||document.body.dataset.mode==='wait'||!shoals)return;hand.on=false;finger.id=null;Object.assign(P,{s:-2,u:0,h:2.3,vu:0,vh:0,tu:0,th:2.3,gu:0,gh:2.3,shock:0,count:0,dose:1,speed:2.4});for(const p of pearls)p.got=false;shoals.reset();animals.reset();worms.reset();currents.reset();secrets.reset();friends.reset();record.start();P.pal=(p,dt,v)=>secrets.friend(p,dt,v);party.on=false;P.toy=null;P.hear=hear;bubbles.clear();back.t=9;back.wait=0;sortT=0;part=-1;mode='swim';document.body.dataset.mode=mode;$('count').textContent='0';heard.friend=false;sound.open();sound.fx('start');look();if(touch)say('Slide your finger anywhere, Cubi follows',5)}
+function start(){if(!document.body.dataset.mode||document.body.dataset.mode==='wait'||!shoals)return;hand.on=false;finger.id=null;Object.assign(P,{s:-2,u:0,h:2.3,vu:0,vh:0,tu:0,th:2.3,gu:0,gh:2.3,shock:0,count:0,dose:1,speed:2.4});for(const p of pearls)p.got=false;shoals.reset();animals.reset();worms.reset();currents.reset();secrets.reset();friends.reset();record.start();if(light&&swam.n>20&&swam.sum/swam.n>45&&sharp<FINEST&&sharp+STEP<known.limit-.01)sharpen(sharp+STEP);swam.n=swam.sum=0;P.pal=(p,dt,v)=>secrets.friend(p,dt,v);party.on=false;P.toy=null;P.hear=hear;bubbles.clear();back.t=9;back.wait=0;sortT=0;part=-1;mode='swim';document.body.dataset.mode=mode;$('count').textContent='0';heard.friend=false;sound.open();sound.fx('start');look();if(touch)say('Slide your finger anywhere, Cubi follows',5)}
 const inside=s=>smooth(WRECK.from-9,WRECK.from,s)*(1-smooth(WRECK.to,WRECK.to+5,s)),wide=s=>4.6-1.7*world.canyon(s)-.6*world.drop(s)-1.75*inside(s)
 // A finger pushes Cubi from where he is: slide anywhere, he follows. Only the first finger steers, others press buttons.
 const finger={id:null,x:0,y:0}
@@ -124,7 +133,7 @@ function hush(){sound.setQuiet(!sound.quiet);say(sound.quiet?'Sound off':'Sound 
 $('hush').classList.toggle('off',sound.quiet);$('hush').onpointerdown=e=>{e.stopPropagation();hush()}
 document.addEventListener('visibilitychange',()=>sound.context?.[document.hidden?'suspend':'resume']())
 $('speed').hidden=localStorage.getItem('reef-fps')==='0'
-addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());$('go').onclick=start;$('toxin').onpointerdown=e=>{e.stopPropagation();toxin()};$('again').onclick=start;$('act').onpointerdown=e=>{e.stopPropagation();secrets.act()}
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());const turn=createTurn({halt(){if(mode!=='swim')return false;mode='pause';document.body.dataset.mode=mode;listen(0);return true},go(){if(mode!=='pause')return;finger.id=null;mode='swim';document.body.dataset.mode=mode}}),off=()=>{sound.open();turn.begin(start)};$('go').onclick=off;$('toxin').onpointerdown=e=>{e.stopPropagation();toxin()};$('again').onclick=off;$('act').onpointerdown=e=>{e.stopPropagation();secrets.act()}
 const eye=new T.Vector3(),gaze=new T.Vector3(),wantEye=new T.Vector3(),wantGaze=new T.Vector3(),tmp=new T.Vector3(),grid=new T.Object3D()
 function look(k=1){const back=camera.aspect<1?2.1:1.5;place(P.u*.93,P.s-back,P.h*.93+.56,wantEye);wantEye.y=max(wantEye.y,ground(P.u*.8,P.s-back)[0]+.5);place(P.u*.82,P.s+6,P.h*.87+.2,wantGaze);const o=secrets?.busy;if(o)wantGaze.lerp(o.eye||o.at,o.eye?.4:.45);eye.lerp(wantEye,k);gaze.lerp(wantGaze,k);camera.position.copy(eye);camera.lookAt(gaze)}
 
@@ -166,7 +175,7 @@ function step(dt){
  time+=dt;P.eye=camera.position;P.live=mode==='swim'&&!P.shock&&!P.hidden;if(mode==='swim'){swim(dt);vents(dt)}else if(mode==='done')round(dt)
  else if(mode==='ready'){P.s=61;P.h=2.3+.12*sin(time*.9);P.u=.25*sin(time*.5)}
  place(P.u,P.s,P.h,P.at)
- const f=mode==='swim'?max(1.6,P.speed):1.6;if(mode!=='done')P.dir.set(slope(P.s)+P.vu*.55/f,P.vh*.5/f,-1).normalize();const peek=glance(dt);cubi.face(turned,dt,4.5+7*peek,-clamp(P.vu*.07,-.4,.4)*-1);cubi.root.position.copy(P.at);cubi.root.visible=!(P.shock>0&&P.shock<1.5&&sin(P.shock*26)>.55);cubi.play(dt*(.6+.1*f))
+ const f=mode==='swim'?max(1.6,P.speed):1.6;if(mode!=='done')P.dir.set(slope(P.s)+P.vu*.55/f,P.vh*.5/f,-1).normalize();const peek=glance(dt);cubi.face(turned,dt,4.5+7*peek,-clamp(P.vu*.07,-.4,.4)*-1);cubi.root.position.copy(P.at);cubi.root.visible=!(P.shock>0&&P.shock<1.5&&sin(P.shock*26)>.55);cubi.play(dt*(.6+.1*f));calm+=((mode==='ready'||mode==='load'?1:0)-calm)*(1-exp(-4*dt));if(calm>.01)rest(time*Math.PI/12,calm)
  secrets.update(dt,time,mode==='swim');sign();animals.update(dt,time,P);friends.update(dt,time);badges.forEach((b,i)=>$('friends').children[i].classList.toggle('on',b.on()));worms.update(dt,time,P);fears.length=0;fears.push(self,lens);if(cloud.age<2.5)fears.push(mist);for(const h of animals.threats)if(h.a.root.visible)fears.push(h);shoals.update(dt,time,fears,P,camera);cloud.update(dt);halo.update(dt);bubbles.update(dt)
  $('toxin').style.setProperty('--dose',P.dose);$('toxin').classList.toggle('two',!!P.spare);$('toxin').classList.toggle('ready',P.dose>=1||!!P.spare);$('toxin').classList.toggle('now',P.dose>=1&&animals.danger(P)<9)
  if(mode==='ready'){const a=time*.05;place(P.u+2.3*cos(a*0)+.35*sin(time*.2),P.s+2.5,P.h+.28,wantEye);place(P.u+(camera.aspect<1?.1:.85),P.s-.6,P.h-(camera.aspect<1?.55:-.05),wantGaze);eye.lerp(wantEye,1-exp(-3*dt));gaze.lerp(wantGaze,1-exp(-3*dt));camera.position.copy(eye);camera.lookAt(gaze)}else if(mode==='done'){const n=camera.aspect<1;place(0,party.s-(n?6.2:4.3),P.h*.25+2.5,wantEye);wantEye.y=max(wantEye.y,ground(0,party.s-5)[0]+.6);place(n?0:-.75,party.s,n?1.7:3.2,wantGaze);const k=1-exp(-1.5*dt);eye.lerp(wantEye,k);gaze.lerp(wantGaze,k);camera.position.copy(eye);camera.lookAt(gaze)}else look(1-exp(-4.5*dt))
@@ -176,31 +185,34 @@ function step(dt){
  listen(dt)
  if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on')
 }
-let soften=false,settle=0,frames=0,since=0,sortT=0,slow=0,fps=0
+let settle=0,frames=0,since=0,sortT=0,slow=0,fps=0
 let turnOf=0
 function draw(dt){renderer.info.reset();if(light){renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=mode==='load'||!(turnOf++%2)}water.update(dt,camera,innerHeight*renderer.getPixelRatio());if((sortT-=dt)<=0){reef.sort(camera);sortT=.1}composer.render(dt)}
 function frame(now){requestAnimationFrame(frame);const dt=min(.05,(now-(frame.last??now))/1000);frame.last=now;if(document.hidden)return;if(mode!=='pause'){step(dt);if(soften){soften=false;resize()}draw(dt)}
- frames++;if(now-since>700){fps=frames*1000/(now-since);frames=0;since=now;if(!query.has('fixed')&&now>settle){// The picture stays as sharp as it is while swimming. Only a computer that is too slow for a good while gets a softer one: twice at most, never at the finish or
+ frames++;if(now-since>700){fps=frames*1000/(now-since);frames=0;since=now;if(!query.has('fixed')&&now>settle){// The picture stays as sharp as it is while swimming. Only a computer that is too slow for a good while gets a softer one, never at the finish or
    // while another window is in front, and always just before a picture is drawn, so nothing flashes.
-   slow=fps<38&&mode==='swim'&&document.hasFocus()?slow+1:0;if(slow>(light?4:9)&&sharp>.65){sharp-=.2;slow=0;soften=true}}
-   $('speed').textContent=fps.toFixed(0)+' fps'+(sharp<1?' · sharpness '+Math.round(100*sharp)+'%':'');$('speed').title=(renderer.info.render.triangles/1e6).toFixed(1)+' M triangles, '+renderer.info.render.calls+' calls'}}
+   const counts=mode==='swim'&&document.hasFocus();if(counts){swam.n++;swam.sum+=fps}slow=counts&&fps<(light?30:38)?slow+1:0;if(slow>(light?4:9)&&sharp>COARSEST+.04){sharpen(sharp-STEP,sharp);slow=0;swam.n=swam.sum=0}}
+   $('speed').textContent=fps.toFixed(0)+' fps'+(light||sharp<FINEST?' · sharpness '+sharp.toFixed(1):'');$('speed').title=(renderer.info.render.triangles/1e6).toFixed(1)+' M triangles, '+renderer.info.render.calls+' calls'}}
 // Draw everything once while loading, so that no animal or coral stutters when it first comes into view. In small
 // portions: each hands pictures and shapes to the graphics card, and the page stays alive in between.
 async function warm(progress){
- const kept=[],things=[],pictures=new Set(),rest=()=>new Promise(r=>setTimeout(r)),g=renderer.getContext();let since=performance.now(),done=0
+ const kept=[],things=[],pictures=new Set(),g=renderer.getContext(),dot=new Uint8Array(4)
+ // Let the graphics card finish what it has, then give the film on the loading screen a turn. A hidden page gets no pictures, so it does not wait for one.
+ const rest=()=>{g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,dot);return new Promise(r=>{if(document.hidden)return setTimeout(r);const late=setTimeout(r,60);requestAnimationFrame(()=>{clearTimeout(late);setTimeout(r)})})};let since=performance.now(),done=0
  scene.traverse(o=>{if(!o.isMesh&&!o.isGroup&&!o.isPoints)return;kept.push([o,o.visible,o.count,o.frustumCulled]);o.frustumCulled=false;o.visible=!!o.isGroup;if(o.isInstancedMesh)o.count=max(1,min(o.count,4));if(!o.isGroup){things.push(o);for(const m of [o.material].flat())for(const k of ['map','normalMap','roughnessMap','emissiveMap'])if(m[k]?.image)pictures.add(m[k])}})
- const all=pictures.size+things.length;for(const p of pictures){renderer.initTexture(p);done++;if(performance.now()-since>24){progress(done/all);await rest();since=performance.now()}}
+ const all=pictures.size+things.length;for(const p of pictures){renderer.initTexture(p);done++;if(performance.now()-since>10){progress(done/all);await rest();since=performance.now()}}
  // Small portions that find their own size, so that the film on the loading screen keeps running.
- let size=2;for(let i=0;i<things.length;){const part=things.slice(i,i+size),t0=performance.now();i+=part.length;for(const o of part)o.visible=true;sortT=9;draw(.001);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));for(const o of part)o.visible=false;done+=part.length;progress(done/all);const took=performance.now()-t0;size=took>45?max(1,size>>1):took<22?min(8,size+1):size;await rest()}
+ let size=2;for(let i=0;i<things.length;){const part=things.slice(i,i+size),t0=performance.now();i+=part.length;for(const o of part)o.visible=true;sortT=9;draw(.001);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,dot);for(const o of part)o.visible=false;done+=part.length;progress(done/all);const took=performance.now()-t0;size=took>30?max(1,size>>1):took<14?min(8,size+1):size;await rest()}
  for(const [o,v,c,f] of kept){o.visible=v;o.frustumCulled=f;if(o.isInstancedMesh)o.count=c}sortT=0
 }
+let rest,calm=1
 const wait=createWait()
 async function main(){
  // Cubi must be on the screen before the first long piece of work.
- await Promise.race([new Promise(r=>{const v=$('film');if(!v.src||v.readyState>2)r();else v.addEventListener('canplay',r,{once:true})}),new Promise(r=>setTimeout(r,2500))]);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));world=createWorld(scene)
- space=createSpace(world,[]);const growing=createReef(scene,world);[animals,cubi,reef]=await Promise.all([createAnimals(scene,space),animal(scene,'cubi',1.02),growing]);space.fill(reef.colonies);worms=await createSettlers(scene,reef,animals.threats);shoals=await createShoals(scene,world,space,reef,animals,p=>halo.burst(p,3),HOMES.slice(2));secrets=createSecrets(scene,{P,space,reef,animals,worms,shoals,bubbles,halo,say,hear,score(o){record.got(o)}});record=createRecord(secrets.golden);friends=await createFriends(scene,{P,space,animals,secrets,say,hear,halo,bubbles,pearls,collect});wait.arrived();badges=friends.badges;portraits(renderer,scene.environment,badges,$('friends'));cubi.root.quaternion.setFromAxisAngle(new T.Vector3(0,1,0),PI)
+ await Promise.race([new Promise(r=>{const v=$('film');if(!v.src||v.readyState>2)r();else v.addEventListener('canplay',r,{once:true})}),new Promise(r=>setTimeout(r,2500))]);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));world=await createWorld(scene)
+ space=createSpace(world,[]);const growing=createReef(scene,world);[animals,cubi,reef]=await Promise.all([createAnimals(scene,space),animal(scene,'cubi',1.02),growing]);rest=createRest(cubi);space.fill(reef.colonies);worms=await createSettlers(scene,reef,animals.threats);shoals=await createShoals(scene,world,space,reef,animals,p=>halo.burst(p,3),HOMES.slice(2));secrets=createSecrets(scene,{P,space,reef,animals,worms,shoals,bubbles,halo,say,hear,score(o){record.got(o)}});record=createRecord(secrets.golden);friends=await createFriends(scene,{P,space,animals,secrets,say,hear,halo,bubbles,pearls,collect});wait.arrived();badges=friends.badges;await portraits(renderer,scene.environment,badges,$('friends'));cubi.root.quaternion.setFromAxisAngle(new T.Vector3(0,1,0),PI)
  P.s=61;mode='ready';step(.016);eye.copy(wantEye);gaze.copy(wantGaze);step(.016);mode='load';await prepare(renderer,scene,camera,composer.readBuffer,v=>wait.part(.08+.54*v));await warm(v=>wait.part(.62+.38*v));mode='ready';P.s=61;step(.016);eye.copy(wantEye);gaze.copy(wantGaze);wait.done();document.body.dataset.mode=mode
- if(query.has('shot')){window.reef={cubi,friends,seen,force:()=>currents.force,power:()=>currents.power,record,run(){settle=performance.now()+2500;requestAnimationFrame(frame)},sound,secrets,keys,P,start,step,draw,look,camera,renderer,eye,gaze,scene,count:reef.count,lost:reef.lost,sort:()=>reef.sort(camera),shoals,animals,worms,reef,space,toxin,missed:()=>pearls.filter(p=>!p.got).map(p=>p.s.toFixed(0)).join(' '),info:()=>({...renderer.info.render}),go(s,u=0,h=2.3){start();Object.assign(P,{s,u,h,tu:u,th:h,gu:u,gh:h,speed:4});for(let i=0;i<40;i++)step(.03);look();draw(.03)}};return}
+ if(query.has('shot')){window.reef={cubi,rest,bubbles,friends,seen,force:()=>currents.force,power:()=>currents.power,record,run(){settle=performance.now()+2500;requestAnimationFrame(frame)},sound,secrets,keys,P,start,step,draw,look,camera,renderer,eye,gaze,scene,count:reef.count,lost:reef.lost,sort:()=>reef.sort(camera),shoals,animals,worms,reef,space,toxin,missed:()=>pearls.filter(p=>!p.got).map(p=>p.s.toFixed(0)).join(' '),info:()=>({...renderer.info.render}),go(s,u=0,h=2.3){start();Object.assign(P,{s,u,h,tu:u,th:h,gu:u,gh:h,speed:4});for(let i=0;i<40;i++)step(.03);look();draw(.03)}};return}
  settle=performance.now()+2500;requestAnimationFrame(frame)
 }
 main().catch(e=>{console.error(e);wait.fail('The reef could not be loaded. Reload the page to try again.')})

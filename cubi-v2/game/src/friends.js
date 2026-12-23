@@ -7,6 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {animal} from './animals.js'
 import {middle,base,ground,HELPS} from './world.js'
 import {LIFE} from '../../reference/life.js'
+import {breathe} from './breath.js'
 const {sin,cos,min,max,abs,exp,hypot,PI}=Math,CUTS=3
 const KNOWN={
  'baby-sea-turtle':{name:'baby turtle',size:1.5,off:[-1.25,.35,.45],joined:'The baby turtle is your friend! It fetches pearls you miss'},
@@ -53,12 +54,14 @@ export async function createFriends(scene,{P,space,animals,secrets,say,hear,halo
 }
 
 // Small pictures of the friends for the corner of the screen, drawn from the animals themselves.
-export function portraits(renderer,environment,badges,box){
+export async function portraits(renderer,environment,badges,box){
  const N=144,target=new T.WebGLRenderTarget(N,N,{type:T.FloatType,samples:4}),scene=new T.Scene(),camera=new T.PerspectiveCamera(24,1,.05,50),sun=new T.DirectionalLight(0xffffff,2.6),old=[renderer.getRenderTarget(),renderer.getClearColor(new T.Color()),renderer.getClearAlpha()];sun.position.set(-1,2,2.5);scene.add(sun,new T.HemisphereLight(0xe6f7ff,0xb9a88a,1.6));scene.environment=environment
- box.replaceChildren(...badges.map(({a,title})=>{const r=a.root,kept=[r.parent,r.position.clone(),r.quaternion.clone(),r.visible];scene.add(r);r.visible=true;r.position.set(0,0,0);r.rotation.set(0,PI*.32,0);const l=a.length;camera.position.set(0,.12*l,2.75*l);camera.lookAt(a.mid.x*.2,a.mid.y,0)
+ // Let the graphics card build the programs first, otherwise the page stops for them.
+ renderer.setRenderTarget(target);const built=badges.map(({a})=>renderer.compileAsync(a.root,camera,scene));renderer.setRenderTarget(old[0]);await Promise.all(built)
+ const list=[];for(const {a,title} of badges){await breathe();const r=a.root,kept=[r.parent,r.position.clone(),r.quaternion.clone(),r.visible];scene.add(r);r.visible=true;r.position.set(0,0,0);r.rotation.set(0,PI*.32,0);const l=a.length;camera.position.set(0,.12*l,2.75*l);camera.lookAt(a.mid.x*.2,a.mid.y,0)
    renderer.setRenderTarget(target);renderer.setClearColor(0,0);renderer.clear();renderer.render(scene,camera);const px=new Float32Array(4*N*N);renderer.readRenderTargetPixels(target,0,0,N,N,px)
    kept[0].add(r);r.position.copy(kept[1]);r.quaternion.copy(kept[2]);r.visible=kept[3]
    const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const q=4*((N-1-j)*N+i),o=4*(j*N+i),A=min(1,px[q+3]);for(let k=0;k<3;k++){const v=min(1,max(0,px[q+k]));im.data[o+k]=255*(v<.0031308?12.92*v:1.055*v**(1/2.4)-.055)}im.data[o+3]=255*A}x.putImageData(im,0,0)
-   const d=document.createElement('div');d.title=title;d.append(c);return d}))
- renderer.setRenderTarget(old[0]);renderer.setClearColor(old[1],old[2]);target.dispose()
+   const d=document.createElement('div');d.title=title;d.append(c);list.push(d);renderer.setRenderTarget(old[0]);renderer.setClearColor(old[1],old[2])}
+ box.replaceChildren(...list);target.dispose()
 }

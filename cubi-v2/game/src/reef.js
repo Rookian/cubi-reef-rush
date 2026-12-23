@@ -9,6 +9,7 @@ import {ground,middle,base,atHome,zone,LENGTH} from './world.js'
 import {grove,thickets} from './hideouts.js'
 import {received} from './wait.js'
 import {light} from './device.js'
+import {due,breathe} from './breath.js'
 import {LIFE} from '../../reference/life.js'
 import {LOOKS,FINISH} from '../../reference/looks.js'
 
@@ -58,6 +59,8 @@ async function levels(slug,k){
 
 export async function createReef(scene,world){
  const rnd=random(5),names=Object.keys(KINDS),places=Object.fromEntries(names.map(n=>[n,[]])),taken=new Map(),up=new T.Vector3(0,1,0)
+ // The models can come in while the places are being worked out.
+ const coming=Object.fromEntries(names.map(n=>[n,levels(n,KINDS[n])]));for(const n of names)coming[n].catch(()=>{})
  const key=(x,z)=>Math.floor(x/2)*4096+Math.floor(z/2)
  // Same kinds may grow into each other, strangers keep a little distance.
  const free=(x,y,z,r,kind,tight,own=.56)=>{const n=Math.ceil((r+2.3)/2);for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)for(const t of taken.get(key(x+2*i,z+2*j))||[])if(Math.hypot(t[0]-x,t[1]-y,t[2]-z)<(t[4]===kind?own:tight)*(t[3]+r))return false;return true}
@@ -79,21 +82,21 @@ export async function createReef(scene,world){
  // Growth on the boulders comes first: they are the knolls of the reef.
  const v=new T.Vector3(),dir=new T.Vector3()
  for(const m of world.boulders){const e=m.elements,size=Math.hypot(e[4],e[5],e[6]);if(size<.6)continue;const g=m.shape.attributes,p=g.position,N=new T.Matrix3().getNormalMatrix(m)
-   for(let k=0;k<10+size*46;k++){const i=Math.floor(rnd()*p.count);v.fromBufferAttribute(p,i).applyMatrix4(m);const n=new T.Vector3().fromBufferAttribute(g.normal,i).applyNormalMatrix(N).normalize();if(n.y<-.25)continue;const kind=pick(community(v.x,v.z,n.y<.55)),[a,b]=KINDS[kind].size;if(kind==='table-coral'&&n.y<.8)continue
+   for(let k=0;k<10+size*46;k++){if(due())await breathe();const i=Math.floor(rnd()*p.count);v.fromBufferAttribute(p,i).applyMatrix4(m);const n=new T.Vector3().fromBufferAttribute(g.normal,i).applyNormalMatrix(N).normalize();if(n.y<-.25)continue;const kind=pick(community(v.x,v.z,n.y<.55)),[a,b]=KINDS[kind].size;if(kind==='table-coral'&&n.y<.8)continue
      plant(kind,v.x,v.y,v.z,n,Math.min(lerp(a,b,rnd()**2.4)*(k<8?1:.8),size*1.1),k<8?.74:.55,false,.46)}}
- for(const p of world.perches){const n=p.n,kind=pick(n.y>.5?{'cauliflower-coral':2,'pulsing-xenia':3,'fire-coral':2,'finger-coral':2,'sea-whips':1}:{'carnation-tree-coral':5,'orange-cup-coral':5,'pulsing-xenia':3,'sea-whips':1,'bubble-coral':1});plant(kind,p.at.x,p.at.y,p.at.z,n,KINDS[kind].size[0]*lerp(.7,2.1,rnd()**2),.66,true)}
+ for(const p of world.perches){if(due())await breathe();const n=p.n,kind=pick(n.y>.5?{'cauliflower-coral':2,'pulsing-xenia':3,'fire-coral':2,'finger-coral':2,'sea-whips':1}:{'carnation-tree-coral':5,'orange-cup-coral':5,'pulsing-xenia':3,'sea-whips':1,'bubble-coral':1});plant(kind,p.at.x,p.at.y,p.at.z,n,KINDS[kind].size[0]*lerp(.7,2.1,rnd()**2),.66,true)}
  // Fields: on real reefs one kind covers whole slopes, colony beside colony. Some reach out over the sand as low thickets.
  const FIELDS={sun:[['staghorn-coral',3],['cauliflower-coral',2.4],['finger-coral',2],['toadstool-leather-coral',2],['pulsing-xenia',1.6],['fire-coral',1.2],['table-coral',1.4]],wall:[['carnation-tree-coral',3],['orange-cup-coral',2.4],['pulsing-xenia',2],['scroll-coral',1.6],['sea-whips',.8]],sand:[['staghorn-coral',3],['finger-coral',2.4],['cauliflower-coral',1.6],['toadstool-leather-coral',1.6],['pulsing-xenia',1.4]]}
  for(let s=-30,last='';s<LENGTH+32;s+=2.1)for(const side of [-1,1]){if(rnd()<.12)continue
    const c=world.canyon(s),d=world.drop(s),S=s+2*(rnd()-.5),edge=rnd()<.42,U=side*(edge?2.5+1.1*rnd():4.1+rnd()**1.3*(8-4*Math.max(c,d)));if(d>.5&&U>7)continue
    const [,,,n0]=surface(U,S),rocky=ground(U,S)[1]>.5,open=FIELDS[n0.y<.6?'wall':rocky?'sun':'sand'],kind=pick(Object.fromEntries(open.filter(([k])=>k!==last)));last=kind
    const [a,b]=KINDS[kind].size,R=edge?.9+1.1*rnd():1.5+2*rnd(),mean=lerp(a,b,edge?.12+.12*rnd():.18+.3*rnd()),count=Math.min(110,Math.round(9*R*R/(mean*mean)))
-   for(let i=0;i<count;i++){const w=rnd()*6.283,r=R*Math.sqrt(rnd()),u=U+r*Math.cos(w),q=S+1.35*r*Math.sin(w);if(u*side<1.95)continue
+   for(let i=0;i<count;i++){if(due())await breathe();const w=rnd()*6.283,r=R*Math.sqrt(rnd()),u=U+r*Math.cos(w),q=S+1.35*r*Math.sin(w);if(u*side<1.95)continue
      const [x,y,z,n]=surface(u,q);if(kind==='table-coral'&&n.y<.72)continue
      // Lower towards the rim and beside the path.
      let size=mean*(1.12-.5*(r/R)**2)*(.8+.4*rnd());if(u*side<3)size=Math.min(size,.62);plant(kind,x,y,z,n,size,.50,false,kind==='table-coral'?.5:.40)}}
  // Three rounds: the old giants, the middle generation, then young ones in every gap.
- for(const [step,tries,low,high,tight] of [[1,5,.55,1,.72],[.5,15,.12,.5,.66],[.25,24,0,.1,.55]])for(let s=-34;s<LENGTH+36;s+=step)for(let t=0;t<tries;t++){
+ for(const [step,tries,low,high,tight] of [[1,5,.55,1,.72],[.5,15,.12,.5,.66],[.25,24,0,.1,.55]])for(let s=-34;s<LENGTH+36;s+=step)for(let t=0;t<tries;t++){if(due())await breathe();
    const c=world.canyon(s),d=world.drop(s),side=rnd()<.5?-1:1,u=side*(3.3+rnd()**1.25*(17-8*Math.max(c,d)));if(d>.5&&u>9)continue
    const [,rock]=ground(u,s);if(rock<.5&&(rnd()<.94||high>.6))continue
    const x0=middle(s)+u;if(fbm(x0*.17+3,s*.17,4,3)<.20+.1*rnd())continue
@@ -102,13 +105,13 @@ export async function createReef(scene,world){
  }
 
  grove(p=>places['bubble-tip-anemone'].push(p))
- const kinds=await Promise.all(names.map(async name=>{const k=KINDS[name],parts=await levels(name,k),box=new T.Box3();for(const {g} of parts[0].slice(0,1))box.setFromBufferAttribute(g.attributes.position);const w=Math.max(box.max.x-box.min.x,box.max.z-box.min.z),cx=(box.max.x+box.min.x)/2,cz=(box.max.z+box.min.z)/2
-   for(const l of parts)for(const {g} of l){g.translate(-cx,-box.min.y,-cz);g.scale(1/w,1/w,1/w)}
+ const kinds=await Promise.all(names.map(async name=>{const k=KINDS[name],parts=await coming[name],box=new T.Box3();for(const {g} of parts[0].slice(0,1))box.setFromBufferAttribute(g.attributes.position);const w=Math.max(box.max.x-box.min.x,box.max.z-box.min.z),cx=(box.max.x+box.min.x)/2,cz=(box.max.z+box.min.z)/2
+   for(const l of parts)for(const {g} of l){if(due())await breathe();g.translate(-cx,-box.min.y,-cz);g.scale(1/w,1/w,1/w)}
    for(const p of places[name])p.live=name==='giant-clam'&&Math.abs(p.at.x-middle(-p.at.z))<6.5
    const list=places[name].filter(p=>!p.live),meshes=parts.map((l,level)=>l.map(({g,m,shade})=>{const max=Math.max(1,Math.min(list.length,[160,900,2400,9999][level])),mesh=new T.InstancedMesh(g,m,max),form=new T.InstancedBufferAttribute(new Float32Array(3*max),3),shape=new T.InstancedBufferAttribute(new Float32Array(4*max),4);form.setUsage(T.DynamicDrawUsage);shape.setUsage(T.DynamicDrawUsage);g.setAttribute('form',form);g.setAttribute('shape',shape);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.count=0;scene.add(mesh);return {mesh,form,shape,max}}))
  // Simple copies cast the shadows of all levels, for small colonies the simplest one. It is counted only while the shadow picture is drawn.
    const casters=[parts[2],parts[3]].map(l=>({n:0,list:l.map(({g,m,shade})=>{const max=Math.max(1,Math.min(list.length,3000)),c=new T.BufferGeometry();c.setIndex(g.index);for(const a of ['position','normal'])c.setAttribute(a,g.attributes[a]);const mesh=new T.InstancedMesh(c,m,max),form=new T.InstancedBufferAttribute(new Float32Array(3*max),3),shape=new T.InstancedBufferAttribute(new Float32Array(4*max),4);c.setAttribute('form',form);c.setAttribute('shape',shape);if(g.attributes.color)c.setAttribute('color',g.attributes.color);mesh.frustumCulled=false;mesh.castShadow=true;mesh.customDepthMaterial=shade;mesh.userData.full=0;mesh.onBeforeShadow=()=>{mesh.count=mesh.userData.full};mesh.onBeforeRender=()=>{mesh.count=0};scene.add(mesh);return {mesh,form,shape,max}})}))
-   for(const p of list)p.reach=LEVELS[3]*clamp(p.size,.45,1.7)*1.25,p.m=new T.Matrix4().compose(p.at,p.q,new T.Vector3(p.size,p.size*(p.tall||1),p.size))
+   await breathe();for(const p of list)p.reach=LEVELS[3]*clamp(p.size,.45,1.7)*1.25,p.m=new T.Matrix4().compose(p.at,p.q,new T.Vector3(p.size,p.size*(p.tall||1),p.size))
    return {name,list,meshes,casters}}))
  // Sort colonies into four levels by how large they appear.
  let lost=0
@@ -125,7 +128,7 @@ export async function createReef(scene,world){
      for(const {list,n:shades} of k.casters)for(const {mesh,form,shape} of list){mesh.userData.full=shades;mesh.visible=shades>0;for(const [a,w] of [[mesh.instanceMatrix,16],[form,3],[shape,4]]){a.clearUpdateRanges();a.addUpdateRange(0,Math.max(1,shades)*w);a.needsUpdate=true}}
      k.meshes.forEach((l,level)=>{for(const {mesh,form,shape} of l){mesh.count=n[level];mesh.visible=n[level]>0;for(const [a,w] of [[mesh.instanceMatrix,16],[form,3],[shape,4]]){a.clearUpdateRanges();a.addUpdateRange(0,Math.max(1,n[level])*w);a.needsUpdate=true}}})}
  }
- grass(scene,rnd);pebbles(scene,rnd)
+ await grass(scene,rnd);await pebbles(scene,rnd)
  // Skin of one colony in the world, bent like grown() in the shader above.
  const skin=p=>{const g=kinds.find(k=>k.list.includes(p)).meshes[0][0].mesh.geometry.attributes,{position:P,normal:N}=g,point=new Float32Array(3*P.count),normal=new Float32Array(3*P.count),v=new T.Vector3(),[s,wide,high,lump]=p.shape,c=Math.cos(s),d=Math.sin(s),S=Math.sin
    for(let i=0;i<P.count;i++){const X=P.getX(i),Z=P.getZ(i),a=(c*X+d*Z)*(1+wide),b=-d*X+c*Z,x=c*a-d*b,z=d*a+c*b,y=P.getY(i)*(1+high),t=clamp(y/.3),up=lump*t*t*(3-2*t)
@@ -136,18 +139,18 @@ export async function createReef(scene,world){
  return {sort,skin,lost:()=>lost,colonies:names.flatMap(k=>places[k]).filter(p=>!p.soft),count:names.reduce((s,k)=>s+places[k].length,0)}
 }
 // Seagrass beside the sandy channel, bending with the swell.
-function grass(scene,rnd){
+async function grass(scene,rnd){
  const pos=[],nor=[],tip=[],idx=[];for(let b=0;b<7;b++){const a=b*2.4,r=.05+.11*rnd(),x=Math.cos(a)*r,z=Math.sin(a)*r,h=.35+.5*rnd(),w=.014+.01*rnd(),c=Math.cos(a*3),d=Math.sin(a*3),l=.10+.16*rnd();for(let i=0;i<=4;i++){const t=i/4,k=w*(1-t**3),o=l*t*t;for(const q of [-1,1]){pos.push(x+q*k*c+o*d,h*t,z+q*k*d-o*c);nor.push(d*.4,.9,-c*.4);tip.push(t)}if(i<4){const v=pos.length/3-2;idx.push(v,v+1,v+2,v+1,v+3,v+2)}}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('tip',new T.Float32BufferAttribute(tip,1));g.setIndex(idx)
  const m=new T.MeshStandardMaterial({color:0x8aa845,roughness:.7,side:T.DoubleSide,envMapIntensity:.5});m.customProgramCacheKey=()=>'grass'
  m.onBeforeCompile=s=>{withSea(s);s.vertexShader='attribute float tip;varying float vTip;uniform float seaTime;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTip=tip;{vec3 o=instanceMatrix[3].xyz;float t=seaTime*1.2+o.x*.5+o.z*.35;transformed.x+=tip*tip*(.13*sin(t)+.03*sin(t*2.7+position.x*30.));transformed.z+=tip*tip*.06*cos(t*.8);}')
    s.fragmentShader='varying float vTip;\n'+s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);nonPerturbedNormal=normal;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=mix(vec3(.35,.42,.30),vec3(1.35,1.25,.9),vTip);')}
  thickets(scene,g,m)
- const e=new T.Object3D();for(let from=0;from<310;from+=36){const list=[];for(let i=0;i<5200;i++){const s=from+36*rnd(),u=(rnd()<.5?-1:1)*(2.4+7*rnd()),[h,rock]=ground(u,s);if(rock>.22||atHome(u,s)||fbm(u*.22+middle(s)*.22+20,s*.13,6,2)<.56)continue;e.position.set(middle(s)+u,h-.02,-s);e.rotation.y=rnd()*6.28;e.scale.setScalar(.55+.75*rnd());e.updateMatrix();list.push(e.matrix.clone())}
+ const e=new T.Object3D();for(let from=0;from<310;from+=36){const list=[];for(let i=0;i<5200;i++){if(due())await breathe();const s=from+36*rnd(),u=(rnd()<.5?-1:1)*(2.4+7*rnd()),[h,rock]=ground(u,s);if(rock>.22||atHome(u,s)||fbm(u*.22+middle(s)*.22+20,s*.13,6,2)<.56)continue;e.position.set(middle(s)+u,h-.02,-s);e.rotation.y=rnd()*6.28;e.scale.setScalar(.55+.75*rnd());e.updateMatrix();list.push(e.matrix.clone())}
    if(!list.length)continue;const mesh=new T.InstancedMesh(g,m,list.length);list.forEach((q,i)=>mesh.setMatrixAt(i,q));mesh.receiveShadow=true;mesh.computeBoundingSphere();scene.add(mesh)}
 }
-function pebbles(scene,rnd){
+async function pebbles(scene,rnd){
  const g=new T.IcosahedronGeometry(1,1),m=new T.MeshStandardMaterial({roughness:.8,envMapIntensity:.5}),e=new T.Object3D(),c=new T.Color(),tones=['#cfc4ab','#a8998a','#e8dfcc','#8d7f78','#c9a48e','#b58d92']
- for(let from=-10;from<LENGTH+30;from+=40){const mesh=new T.InstancedMesh(g,m,190);let i=0;for(let k=0;k<1400&&i<190;k++){const s=from+40*rnd(),u=(rnd()-.5)*13,[h,rock]=ground(u,s);if(rock>.6||fbm(u*.4+30,s*.4,2,2)<.47)continue;const r=.018+.06*rnd()**3;e.position.set(middle(s)+u,h+r*.2,-s);e.rotation.set(rnd()*6,rnd()*6,rnd()*6);e.scale.set(r*(1+rnd()),r*.65,r*(1+rnd()*.6));e.updateMatrix();mesh.setMatrixAt(i,e.matrix);mesh.setColorAt(i,c.set(tones[Math.floor(rnd()*tones.length)]));i++}
+ for(let from=-10;from<LENGTH+30;from+=40){const mesh=new T.InstancedMesh(g,m,190);let i=0;for(let k=0;k<1400&&i<190;k++){if(due())await breathe();const s=from+40*rnd(),u=(rnd()-.5)*13,[h,rock]=ground(u,s);if(rock>.6||fbm(u*.4+30,s*.4,2,2)<.47)continue;const r=.018+.06*rnd()**3;e.position.set(middle(s)+u,h+r*.2,-s);e.rotation.set(rnd()*6,rnd()*6,rnd()*6);e.scale.set(r*(1+rnd()),r*.65,r*(1+rnd()*.6));e.updateMatrix();mesh.setMatrixAt(i,e.matrix);mesh.setColorAt(i,c.set(tones[Math.floor(rnd()*tones.length)]));i++}
    mesh.count=i;mesh.receiveShadow=true;if(i){mesh.computeBoundingSphere();scene.add(mesh)}}
 }

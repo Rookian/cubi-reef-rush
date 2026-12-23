@@ -1,7 +1,9 @@
 // Two detail levels share a stretch of distance. Each pixel belongs to exactly one of them, so nothing jumps.
 // from: where a level takes over, to: where the next one does. Both reach BAND of the distance beyond.
+// On phones the changes happen nearer by, where the dots would look like grain. There they are over almost at once.
 import * as T from 'three'
-export const BAND=1.22
+import {light} from './device.js'
+export const BAND=light?1.07:1.22
 export const shows=(e,from,to)=>e>=from*.96&&e<to*BAND*1.04
 // end: another measure of distance for the far end, if it differs.
 export function blend(shader,from,to,distance,end=distance){

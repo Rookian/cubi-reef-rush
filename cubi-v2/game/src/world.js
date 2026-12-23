@@ -5,6 +5,7 @@ import * as T from 'three'
 import {clamp,lerp,smooth,random,noise,fbm,ridge} from './noise.js'
 import {withSea} from './water.js'
 import {createWreck} from './wreck.js'
+import {due,breathe} from './breath.js'
 
 // Kept free of boulders and corals: the cave of the moray and the anemone of the clownfish.
 export const HOMES=[{s:137,u:-3.6,r:2.3},{s:47,u:2.7,r:1.2},{s:90,u:-3.7,r:1},{s:196,u:2.9,r:1},{s:309,u:-3.4,r:1},{s:378,u:-2.9,r:1}]
@@ -48,23 +49,23 @@ export function ground(u,s){
 export const height=(x,z)=>ground(x-middle(-z),-z)[0]
 
 // Repeating pictures for sand and rock: color, and relief as a normal map.
-function pictures(){
- const N=512,make=(h,paint,relief)=>{const H=new Float32Array(N*N),c=new Uint8Array(4*N*N),n=new Uint8Array(4*N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)H[y*N+x]=h(x/N,y/N)
-   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,dx=H[y*N+(x+1)%N]-H[y*N+(x+N-1)%N],dy=H[(y+1)%N*N+x]-H[(y+N-1)%N*N+x],k=relief,l=hypot(dx*k,dy*k,1);n.set([127.5-127.5*dx*k/l,127.5-127.5*dy*k/l,127.5+127.5/l,255],4*i);c.set([...paint(H[i],x/N,y/N),255*clamp(H[i])],4*i)}
+async function pictures(){
+ const N=512,make=async(h,paint,relief)=>{const H=new Float32Array(N*N),c=new Uint8Array(4*N*N),n=new Uint8Array(4*N*N);for(let y=0;y<N;y++){if(due())await breathe();for(let x=0;x<N;x++)H[y*N+x]=h(x/N,y/N)}
+   for(let y=0;y<N;y++){if(due())await breathe();for(let x=0;x<N;x++){const i=y*N+x,dx=H[y*N+(x+1)%N]-H[y*N+(x+N-1)%N],dy=H[(y+1)%N*N+x]-H[(y+N-1)%N*N+x],k=relief,l=hypot(dx*k,dy*k,1);n.set([127.5-127.5*dx*k/l,127.5-127.5*dy*k/l,127.5+127.5/l,255],4*i);c.set([...paint(H[i],x/N,y/N),255*clamp(H[i])],4*i)}}
    return [c,n].map((data,k)=>{const t=new T.DataTexture(data,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8;if(!k)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t})}
  const f=(x,y,k,n,z)=>fbm(x*k,y*k,z,n,k)
- const sand=make((x,y)=>{const w=f(x,y,3,3,1),q=(y*9+1.7*w+.45*f(x,y,8,2,4))%1,r=q<.68?smooth(0,.68,q):1-smooth(.68,1,q);return .34*r**1.3*(.25+1.1*f(x,y,4,2,8))+.11*f(x,y,64,2,2)+.22*w},
+ const sand=await make((x,y)=>{const w=f(x,y,3,3,1),q=(y*9+1.7*w+.45*f(x,y,8,2,4))%1,r=q<.68?smooth(0,.68,q):1-smooth(.68,1,q);return .34*r**1.3*(.25+1.1*f(x,y,4,2,8))+.11*f(x,y,64,2,2)+.22*w},
    (h,x,y)=>{const g=noise(x*256,y*256,5,256),v=197+58*(h-.33)+24*(g-.5),s=g>.965?-58:g<.05?34:0;return [v+s,v*.885+s,v*.72+s*.9]},22)
  const pit=(x,y,k,z)=>{const X=Math.floor(x*k),Y=Math.floor(y*k);let d=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=((X+i)%k+k)%k,b=((Y+j)%k+k)%k;d=min(d,hypot(X+i+noise(a+.01,b,z)-x*k,Y+j+noise(a,b+.01,z+3)-y*k))}return d}
- const rock=make((x,y)=>.42*f(x,y,5,5,1)+.30*smooth(0,.55,pit(x,y,7,2))*(.5+f(x,y,4,2,6))+.13*smooth(.05,.6,pit(x,y,21,8))+.07*f(x,y,64,2,9),
+ const rock=await make((x,y)=>.42*f(x,y,5,5,1)+.30*smooth(0,.55,pit(x,y,7,2))*(.5+f(x,y,4,2,6))+.13*smooth(.05,.6,pit(x,y,21,8))+.07*f(x,y,64,2,9),
    (h,x,y)=>{const t=f(x,y,6,3,12),v=64+150*(h-.22);return [v*(1+.10*t),v*(.94+.06*t),v*(.86+.05*t)]},17)
  return {sand,rock}
 }
 let P
-export const textures=()=>P??=pictures()
+// Ready as soon as createWorld has begun to build the seabed.
+export const textures=()=>P
 // One material for seabed and boulders. rock: 0 sand, 1 stone overgrown with crusts and turf.
 export function seabed(always){
- P??=pictures()
  const m=new T.MeshStandardMaterial({roughness:.95,envMapIntensity:.55}),own={sandC:{value:P.sand[0]},sandN:{value:P.sand[1]},rockC:{value:P.rock[0]},rockN:{value:P.rock[1]}}
  m.customProgramCacheKey=()=>'seabed'+always
  m.onBeforeCompile=s=>{withSea(s);Object.assign(s.uniforms,own)
@@ -110,31 +111,31 @@ export function seabed(always){
  return m
 }
 
-export function createWorld(scene){
- const group=new T.Group();scene.add(group)
+export async function createWorld(scene){
+ const group=new T.Group();scene.add(group);P??=await pictures()
  // Finer in the middle, coarser at the sides. Cut into pieces so that only the visible part is drawn.
  const COL=200,STEP=.3,ROWS=92,side=i=>{const t=2*i/COL-1;return 46*(.32*t+.68*t**3)},mat=seabed(false),FROM=-34,TO=LENGTH+75
  // Heights once for the whole course. Slopes and hollows are read from the neighbours.
  const M=ROWS*Math.ceil((TO-FROM)/(STEP*ROWS))+1,W=COL+1,X=new Float32Array(W*M),H=new Float32Array(W*M),K=new Float32Array(W*M)
- for(let j=0;j<M;j++){const s=FROM+j*STEP,c=middle(s);for(let i=0;i<W;i++){const u=side(i),[h,r]=ground(u,s);X[j*W+i]=u+c;H[j*W+i]=h;K[j*W+i]=r}}
+ for(let j=0;j<M;j++){if(due())await breathe();const s=FROM+j*STEP,c=middle(s);for(let i=0;i<W;i++){const u=side(i),[h,r]=ground(u,s);X[j*W+i]=u+c;H[j*W+i]=h;K[j*W+i]=r}}
  const at=(i,j)=>clamp(j,0,M-1)*W+clamp(i,0,COL),dip=(i,j,r)=>(H[at(i-r,j)]+H[at(i+r,j)]+H[at(i,j-r)]+H[at(i,j+r)]+H[at(i-r,j-r)]+H[at(i+r,j+r)]+H[at(i-r,j+r)]+H[at(i+r,j-r)])/8-H[at(i,j)]
  for(let j0=0;j0+ROWS<M;j0+=ROWS){
    const n=(COL+1)*(ROWS+1),pos=new Float32Array(3*n),nor=new Float32Array(3*n),rock=new Float32Array(n),look=new Float32Array(3*n),idx=[]
-   for(let j=0,k=0;j<=ROWS;j++)for(let i=0;i<=COL;i++,k++){const J=j0+j,s=FROM+J*STEP,o=at(i,J),x=X[o],h=H[o],l0=at(i-1,J),l1=at(i+1,J),m0=at(i,J-1),m1=at(i,J+1)
+   for(let j=0,k=0;j<=ROWS;j++){if(due())await breathe();for(let i=0;i<=COL;i++,k++){const J=j0+j,s=FROM+J*STEP,o=at(i,J),x=X[o],h=H[o],l0=at(i-1,J),l1=at(i+1,J),m0=at(i,J-1),m1=at(i,J+1)
      // Slope across, then along, corrected for the winding of the course.
      const a=(H[l1]-H[l0])/(X[l1]-X[l0]),run=(m1-m0)/W*STEP,b=((H[m1]-H[m0])-a*(X[m1]-X[m0]))/run,l=hypot(a,b,1)
      pos.set([x,h,-s],3*k);nor.set([-a/l,1/l,b/l],3*k);rock[k]=max(K[o],smooth(.75,1.3,hypot(a,b)))
-     const steep=1/(1+hypot(a,b)),dark=.75*dip(i,J,2)*steep+.5*dip(i,J,6)*steep;look.set([clamp(1-dark*1.5,.38,1.28),fbm(x*.31,s*.31+h*.5,21,3),fbm(x*.23+9,s*.23+h*.4,22,3)],3*k);if(i<COL&&j<ROWS){const q=k+COL+1;idx.push(k,k+1,q,k+1,q+1,q)}}
+     const steep=1/(1+hypot(a,b)),dark=.75*dip(i,J,2)*steep+.5*dip(i,J,6)*steep;look.set([clamp(1-dark*1.5,.38,1.28),fbm(x*.31,s*.31+h*.5,21,3),fbm(x*.23+9,s*.23+h*.4,22,3)],3*k);if(i<COL&&j<ROWS){const q=k+COL+1;idx.push(k,k+1,q,k+1,q+1,q)}}}
    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('rock',new T.BufferAttribute(rock,1));g.setAttribute('look',new T.BufferAttribute(look,3));g.setIndex(idx)
    const m=new T.Mesh(g,mat);m.receiveShadow=true;group.add(m)
  }
  // Boulders: rounded lumps with ledges, holes and cracks.
- const shapes=[1,2,3,4].map(seed=>{const g=new T.IcosahedronGeometry(1,light?9:22);g.deleteAttribute('uv');g.deleteAttribute('normal');const p=g.attributes.position
-   for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const o=seed*13,r=.66+.62*fbm(x*1.15+o,y*1.15+o,z*1.15,3)+.24*(ridge(x*2.1+o,y*2.1,z*2.1+o,3)-.5)-.17*smooth(.62,.78,noise(x*3.1+o,y*3.1,z*3.1))+.05*(fbm(x*9,y*9,z*9+o,2)-.5);p.setXYZ(i,x*r,(y<0?.8:1)*y*r,z*r)}
-   return welded(g)})
+ const shapes=[];for(const seed of [1,2,3,4]){const g=new T.IcosahedronGeometry(1,light?9:22);g.deleteAttribute('uv');g.deleteAttribute('normal');const p=g.attributes.position
+   for(let i=0;i<p.count;i++){if(!(i%256)&&due())await breathe();let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const o=seed*13,r=.66+.62*fbm(x*1.15+o,y*1.15+o,z*1.15,3)+.24*(ridge(x*2.1+o,y*2.1,z*2.1+o,3)-.5)-.17*smooth(.62,.78,noise(x*3.1+o,y*3.1,z*3.1))+.05*(fbm(x*9,y*9,z*9+o,2)-.5);p.setXYZ(i,x*r,(y<0?.8:1)*y*r,z*r)}
+   await breathe();shapes.push(welded(g))}
  const rnd=random(11),lists=shapes.map(()=>[]),solids=[],q=new T.Quaternion(),e=new T.Euler()
  const put=(u,s,y,size,flat=[1,1,1],solid=false)=>{const x=middle(s)+u,k=Math.floor(rnd()*4);e.set((rnd()-.5)*.5,rnd()*6.28,(rnd()-.5)*.5);const m=new T.Matrix4().compose(new T.Vector3(x,y,-s),q.setFromEuler(e),new T.Vector3(size*flat[0],size*flat[1],size*flat[2]));m.shape=shapes[k];lists[k].push(m);if(solid)solids.push({x,y,s,r:size*.86*min(...flat)})}
- for(let s=-20;s<LENGTH+40;s+=2.1)for(const d of [-1,1]){
+ for(let s=-20;s<LENGTH+40;s+=2.1)for(const d of [-1,1]){if(due())await breathe();
    if(rnd()<.72+.25*max(canyon(s),d<0?drop(s):0)){const c=canyon(s),dr=drop(s),size=lerp(.45,2.5+.5*max(c,dr),rnd()**1.7),u=d*(lerp(4,3.2,max(c,dr))+1.15*size+rnd()**1.6*lerp(12,3,max(c,dr)));if((dr>.3&&d>0&&rnd()<.6)||atHome(u,s,size))continue;put(u,s,Math.min(...[[0,0],[.7,0],[-.7,0],[0,.7],[0,-.7]].map(([a,b])=>ground(u+a*size,s+b*size)[0]))+size*.12,size,[1.1,.9,1.1],abs(u)-size<4.2)}
    if(rnd()<.35){const u=d*(2.2+rnd()*3.5);const size=.12+.22*rnd()**2;put(u,s,ground(u,s)[0]-.2*size,size)}
  }
