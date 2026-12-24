@@ -15,7 +15,7 @@ import {createSpace} from './space.js'
 import {prepare} from './prepare.js'
 import {createWait} from './wait.js'
 import {createRest} from './fins.js'
-import {touch,light} from './device.js'
+import {touch,light,ios} from './device.js'
 import {createTurn} from './turn.js'
 import {crisp} from './crisp.js'
 import {createShoals} from './shoals.js'
@@ -40,8 +40,8 @@ lit(bloom);composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom
 
 // Sharpness: how many pixels are drawn for each pixel of the page, in both directions. Phones have very fine screens held close to
 // the eye: below 1.4 the picture looks coarse there. They begin with 2. After a swim with speed to spare the next one is
-// sharper, up to 2.75. A phone that was too slow at some sharpness stays below it. Both are remembered.
-const FINEST=min(devicePixelRatio||1,light?2.75:1.5),COARSEST=min(FINEST,light?1.4:.9),STEP=.3,SLOT='reef-sharp',swam={n:0,sum:0}
+// sharper, up to 2.75 (2 on an iPhone, see device.js). A phone that was too slow at some sharpness stays below it. Both are remembered.
+const FINEST=min(devicePixelRatio||1,light?(ios?2:2.75):1.5),COARSEST=min(FINEST,light?1.4:.9),STEP=.3,SLOT='reef-sharp',swam={n:0,sum:0}
 let known={at:light?2:1.5,limit:9};if(light)try{known={...known,...JSON.parse(localStorage.getItem(SLOT))}}catch{}
 let soften=false,sharp=clamp(+known.at||2,COARSEST,FINEST)
 function sharpen(to,limit=known.limit){sharp=clamp(to,COARSEST,FINEST);known={at:sharp,limit};if(light)try{localStorage.setItem(SLOT,JSON.stringify(known))}catch{};soften=true}

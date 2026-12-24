@@ -2,6 +2,8 @@
 
 [Folder map](../README.md) · [Workflow](WORKFLOW.md) · [Fin inspection](FIN-CHECKS.md)
 
+**iPhone memory, 25 December 2026** — The owner reported that the game does not run on an iPhone. Measured in an emulated iPhone 13: the phone version loads 160 model files (about 160 MB) whose pictures need about 770 MB of graphics memory, more than Safari allows a page, so iOS closes it. Model pictures are now reduced on phones while loading (`shrink` in game/src/reef.js): close models at most 512 px, mid-distance copies 256 px. Measured after the change: 49 megapixels of model pictures on the graphics card instead of about 144 (roughly 260 MB instead of 770). On iPhone and iPad (`ios` in game/src/device.js) the picture is at most twice as fine instead of 2.75. Model files are unchanged. **Not verified on a real iPhone**: no WebKit browser is available here, only Chromium with an iPhone screen and user agent. The 8 failing tests failed the same way before this change (fin roots, eye check, light models).
+
 This project started on 21 December 2026 with 81 approved concepts, 31 animated characters and 23 optimized candidates, along with their available studio models. That was 85 active GLBs.
 
 **Fin gaps repaired on 21 December 2026** — Eleven fish had visible breaks where the fin membranes meet the body. Body and membrane now share the same boundary vertices and skin weights, so the joint cannot open in any pose. Seventeen files were replaced through the versioned writer. The previous versions remain in the archive. [Hashes and scan results](evidence/fin-repair.json) · before/after close-ups are in evidence/fin-repair-*.jpg, for example the [giant puffer](evidence/fin-repair-giant-puffer.jpg).

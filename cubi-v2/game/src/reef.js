@@ -14,7 +14,22 @@ import {LIFE} from '../../reference/life.js'
 import {LOOKS,FINISH} from '../../reference/looks.js'
 
 const loader=new GLTFLoader()
-export const load=url=>loader.loadAsync(url,e=>received(url,e.loaded))
+export const load=url=>loader.loadAsync(url,e=>received(url,e.loaded)).then(g=>light?shrink(g,url):g)
+// Phones keep smaller pictures on the models. An iPhone gives a page little memory: with the full 1024 px pictures of every
+// animal and coral the reef needs about 770 MB of graphics memory, and iOS closes the page without a word. Close models keep
+// at most 512 px, the mid-distance copies 256 px, which the small screen cannot tell apart. The files stay unchanged.
+const SIDE=url=>/-mid\.glb$/.test(url)?256:/-(far|tiny)\.glb$/.test(url)?128:512
+async function shrink(gltf,url){
+ const most=SIDE(url),done=new Map(),maps=new Set()
+ gltf.scene.traverse(o=>{if(o.material)for(const m of [].concat(o.material))for(const k in m){const t=m[k];if(t&&t.isTexture&&t.image)maps.add(t)}})
+ for(const t of maps){const img=t.image,w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||Math.max(w,h)<=most)continue
+   if(!done.has(img))done.set(img,(async()=>{const k=most/Math.max(w,h),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k))
+     const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height)
+     // Kept as a picture of its own: Safari limits the memory all canvases may use together.
+     let out=c;try{out=await createImageBitmap(c,{premultiplyAlpha:'none',colorSpaceConversion:'none'});c.width=c.height=0}catch{}
+     img.close?.();return out})())
+   t.image=await done.get(img);t.needsUpdate=true}
+ return gltf}
 // Distance, for a colony one unit wide, at which the next simpler level takes over. The last three lie in the haze.
 const LEVELS=light?[3.6,8.5,19,60]:[7.5,17,38,84]
 // Small colonies change to simpler levels sooner, down to this size. They still stay in sight as far as larger ones.
